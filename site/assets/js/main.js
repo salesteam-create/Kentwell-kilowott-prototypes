@@ -131,7 +131,7 @@
     const letters = $$('.hero__word i');
     const mid = (letters.length - 1) / 2;
     const fs = parseFloat(getComputedStyle($('.hero__word')).fontSize);
-    gsap.set([...letters, '.hero__lede', '.hero__cta', '.hero__strip a', '.rail', '.nav__inner'], { opacity: 0 });
+    gsap.set([...letters, '.hero__lede', '.hero__cta', '.hero__strip a', '.nav__inner'], { opacity: 0 });
     document.documentElement.classList.add('is-intro');
     // Start two frames after the loader begins fading so layout work is out of the way
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -144,7 +144,6 @@
         .fromTo('.nav__inner', { y: -30 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, 0.2)
         .fromTo(['.hero__lede', '.hero__cta'], { y: 18 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1 }, 0.6)
         .fromTo('.hero__strip a', { y: 14 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.07 }, 0.9)
-        .to('.rail', { opacity: 1, duration: 1.4, ease: 'power2.out' }, 1.1);
     }));
   }
 
@@ -308,13 +307,6 @@
   const nav = $('[data-nav]');
   ScrollTrigger.create({ trigger: '#top', start: '30% top', end: 'max', onToggle: (st) => nav.classList.toggle('is-solid', st.isActive) });
 
-  // Chapter rail
-  const railLinks = $$('[data-rail] a');
-  railLinks.forEach((a) => {
-    const el = $(a.getAttribute('href'));
-    ScrollTrigger.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: (st) => { if (st.isActive) railLinks.forEach((x) => x.toggleAttribute('aria-current', x === a)); } });
-  });
-  railLinks[0].setAttribute('aria-current', 'true');
 
   const dock = $('[data-dock]');
   ScrollTrigger.create({ trigger: '#top', start: '35% top', end: 'max', onToggle: (s) => dock.classList.toggle('is-on', s.isActive) });
