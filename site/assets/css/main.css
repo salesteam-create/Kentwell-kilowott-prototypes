@@ -204,10 +204,10 @@ main { position: relative; z-index: 1; }
 /* Dark U-shaped haze for chapters over busy film: blurred and shaded from the bottom and sides,
    clear at top centre. One masked layer, so it stays cheap. */
 .chaze { position: absolute; inset: 0; z-index: 0; pointer-events: none;
-  -webkit-backdrop-filter: blur(10px) saturate(1.05); backdrop-filter: blur(10px) saturate(1.05);
-  background: linear-gradient(0deg, rgba(24, 12, 9, .58) 0%, rgba(24, 12, 9, .38) 45%, rgba(24, 12, 9, .12) 75%, rgba(24, 12, 9, 0) 92%);
-  -webkit-mask: radial-gradient(ellipse 78% 62% at 50% 0%, transparent 38%, #000 96%);
-  mask: radial-gradient(ellipse 78% 62% at 50% 0%, transparent 38%, #000 96%); }
+  -webkit-backdrop-filter: blur(10px) saturate(.9); backdrop-filter: blur(10px) saturate(.9);
+  background: linear-gradient(0deg, rgba(0, 0, 0, .62) 0%, rgba(0, 0, 0, .4) 28%, rgba(0, 0, 0, .14) 55%, rgba(0, 0, 0, 0) 72%);
+  -webkit-mask: radial-gradient(ellipse 92% 88% at 50% 0%, transparent 52%, #000 100%);
+  mask: radial-gradient(ellipse 92% 88% at 50% 0%, transparent 52%, #000 100%); }
 .sticky > .ch { position: relative; z-index: 1; }
 .ch { width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(22px, 3.4vh, 40px); }
 .ch h3 { font-size: clamp(1.5rem, 2vw, 1.95rem); line-height: 1.1; letter-spacing: -.015em; margin-bottom: 14px; }
