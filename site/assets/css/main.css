@@ -98,8 +98,9 @@ em { font-style: italic; }
 body.is-finale .stage__finale { opacity: 1; }
 .stage__veil {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
-  background: rgba(246, 241, 234, .78);
-  -webkit-backdrop-filter: blur(18px) saturate(1.1); backdrop-filter: blur(18px) saturate(1.1);
+  /* Dark, softly blurred veil for the content sections: the film stays faintly visible */
+  background: linear-gradient(180deg, rgba(14, 10, 9, .66), rgba(14, 10, 9, .74));
+  -webkit-backdrop-filter: blur(10px) saturate(.95); backdrop-filter: blur(10px) saturate(.95);
   will-change: opacity;
 }
 body.is-content .stage__grade { opacity: 0; }
@@ -691,3 +692,16 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 
 /* Eyebrows: no letter spacing */
 .kicker, .hp__kicker, .eyebrow, .visit__card .kicker, .visit__card .eyebrow, .sheet__panel .eyebrow, .event__meta, .tcard small, .plan__scope, .glance dt, .footer h4, .living__quote cite { letter-spacing: 0; }
+
+/* Content sections on the dark veil: light text on the background, cards stay light paper */
+.section .stitle { color: #fffdf8; }
+.section .section__sub, .section .section__lede { color: rgba(255, 252, 246, .74); }
+.section > .wrap > .note, #membership .note { color: rgba(255, 252, 246, .62); }
+.section .glass { background: rgba(250, 247, 242, .93); border-color: rgba(255, 255, 255, .1); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); }
+.section .event { background: rgba(250, 247, 242, .95); border-color: rgba(255, 255, 255, .08); box-shadow: 0 24px 50px -30px rgba(0, 0, 0, .6); }
+.section .plan--feature { background: #fffcf8; }
+.carousel__arrow { background: rgba(255, 255, 255, .1); border-color: rgba(255, 255, 255, .28); color: #fff; }
+.carousel__arrow:hover { background: #fff; border-color: #fff; color: var(--brick); }
+.carousel__dots button::before { background: rgba(255, 255, 255, .28); }
+.carousel__dots button[aria-current="true"]::before { background: #fff; }
+.empty { color: rgba(255, 252, 246, .7); border-color: rgba(255, 255, 255, .2); }
