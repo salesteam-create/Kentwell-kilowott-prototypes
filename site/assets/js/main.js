@@ -393,7 +393,7 @@
 
   const eventsEl = $('[data-events]');
   const monthsEl = $('[data-month-filter]');
-  let fType = 'all', fMonth = -1;
+  let fType = 'all', fMonth = -1, evExpanded = false;
   monthsEl.innerHTML = `<button type="button" role="radio" aria-checked="true" data-value="-1">Any</button>` +
     MONTHS.map((m, i) => `<button type="button" role="radio" aria-checked="false" data-value="${i}" ${EVENTS.some((e) => e.m === i) ? '' : 'data-empty'} aria-label="${m}">${m}</button>`).join('');
 
@@ -404,32 +404,42 @@
       eventsEl.innerHTML = `<p class="empty">Nothing in ${esc(MONTHS[fMonth])} yet for this filter. Sign up below and we'll tell you when dates are announced.</p>`;
       return;
     }
-    eventsEl.innerHTML = list.map((e) => `
-      <article class="event">
-        <div class="event__img">
-          <img src="assets/img/${e.img}-sm.webp" alt="" loading="lazy" ${e.dark ? 'style="filter:brightness(.55) saturate(.6) hue-rotate(-10deg)"' : ''}>
-          <div class="event__date"><b>${MONTHS[e.m]}</b><span>2027</span></div>
-        </div>
-        <div class="event__body">
-          <div class="event__meta">
-            <span>${{ living: 'Living history', family: 'Family', seasonal: 'Gardens & seasons', schools: 'Schools' }[e.type]}</span>
-            <span class="status status--${e.status}">${e.status === 'open' ? 'Booking open' : 'Dates soon'}</span>
-          </div>
+    // Large two-column tiles: image, title, one short line and the month. Four show at first;
+    // "View all events" reveals the rest.
+    const LIMIT = 4;
+    const shown = evExpanded ? list : list.slice(0, LIMIT);
+    const label = { living: 'Living history', family: 'Family', seasonal: 'Gardens & seasons', schools: 'Schools' };
+    eventsEl.innerHTML = shown.map((e) => `
+      <article class="etile">
+        <img src="assets/img/${e.img}-sm.webp" srcset="assets/img/${e.img}-sm.webp 900w, assets/img/${e.img}.webp 1600w"
+          sizes="(max-width: 820px) 92vw, 560px" alt="" loading="lazy" ${e.dark ? 'style="filter:brightness(.55) saturate(.6) hue-rotate(-10deg)"' : ''}>
+        <div class="etile__text">
           <h3>${esc(e.t)}</h3>
-          <p>${esc(e.d)}</p>
-          ${e.date ? `<p><strong>${esc(e.date)}</strong></p>` : ''}
-          <div class="event__cta">${e.status === 'open'
-            ? `<a href="${e.url}" target="_blank" rel="noopener">Book now <span aria-hidden="true">→</span></a>`
-            : `<button type="button" data-notify="${esc(e.t)}">Tell me when dates are out <span aria-hidden="true">→</span></button>`}</div>
+          <p>${e.status === 'open' ? `Booking open · ${esc(e.date)}` : label[e.type]}</p>
         </div>
+        <span class="etile__date">${MONTHS[e.m]} 2027</span>
+        ${e.status === 'open'
+          ? `<a class="etile__hit" href="${e.url}" target="_blank" rel="noopener" aria-label="${esc(e.t)}: book now"></a>`
+          : `<button class="etile__hit" type="button" data-notify="${esc(e.t)}" aria-label="${esc(e.t)}: tell me when dates are out"></button>`}
       </article>`).join('');
-    if (!reduced) gsap.from($$('.event', eventsEl), { y: 20, opacity: 0, duration: 0.6, stagger: 0.04, ease: 'power2.out' });
+    const more = $('[data-events-more]');
+    if (more) {
+      more.hidden = list.length <= LIMIT;
+      more.textContent = evExpanded ? 'Show fewer events' : `View all events (${list.length})`;
+      more.setAttribute('aria-expanded', String(evExpanded));
+    }
+    if (!reduced) gsap.from($$('.etile', eventsEl), { y: 20, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out' });
   }
   const bindRadio = (group, cb) => group.addEventListener('click', (e) => {
     const btn = e.target.closest('button[role="radio"]');
     if (!btn) return;
     $$('button[role="radio"]', group).forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
     cb(btn.dataset.value);
+  });
+  $('[data-events-more]')?.addEventListener('click', () => {
+    evExpanded = !evExpanded;
+    renderEvents();
+    if (!evExpanded) scrollToTarget('#whats-on');
   });
   bindRadio($('[data-type-filter]'), (v) => { fType = v; renderEvents(); });
   bindRadio(monthsEl, (v) => { fMonth = +v; renderEvents(); });
