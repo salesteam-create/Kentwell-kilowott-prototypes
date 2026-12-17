@@ -688,3 +688,6 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 .glass--smoke .seasons span { color: #F2C3B3; }
 .hg__counter.glass--smoke { background: rgba(42, 25, 21, .52); }
 .reasons__text.glass { border-color: transparent; }
+
+/* Eyebrows: no letter spacing */
+.kicker, .hp__kicker, .eyebrow, .visit__card .kicker, .visit__card .eyebrow, .sheet__panel .eyebrow, .event__meta, .tcard small, .plan__scope, .glance dt, .footer h4, .living__quote cite { letter-spacing: 0; }
