@@ -590,17 +590,8 @@
     b.innerHTML = `<span class="btn__roll"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
   });
 
-  // Magnetic pull on buttons and arrow controls (mouse only)
+  // Soft light that follows the pointer across glass panels (mouse only)
   if (!reduced && matchMedia('(pointer: fine)').matches) {
-    $$('.btn, .carousel__arrow, .hg__arrow, .linkarrow .arw, .acc__btn .arw').forEach((el) => {
-      const k = el.classList.contains('arw') ? 0.35 : 0.2;
-      el.addEventListener('pointermove', (e) => {
-        const r = el.getBoundingClientRect();
-        el.style.translate = `${(e.clientX - r.left - r.width / 2) * k}px ${(e.clientY - r.top - r.height / 2) * k * 1.3}px`;
-      });
-      el.addEventListener('pointerleave', () => { el.style.translate = '0px 0px'; });
-    });
-    // Soft light that follows the pointer across glass panels
     $$('.spot').forEach((el) => {
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
@@ -657,6 +648,7 @@
     const pics = $$('[data-photo]', vPhotos), caps = $$('[data-cap]', vPhotos);
     const btns = $$('.acc__btn', vAcc);
     let shown = 0;
+    let lastHoverOpen = -1e9;
     const show = (n) => {
       if (n === shown || n < 0) return;
       shown = n;
@@ -665,7 +657,22 @@
     };
     const openIdx = () => btns.findIndex((b) => b.getAttribute('aria-expanded') === 'true');
     btns.forEach((b, i) => {
-      b.addEventListener('mouseenter', () => show(i));
+      // Hover opens the topic. After an open, the rows shift while the panel animates,
+      // so hover-opens pause briefly to stop the shift from opening the next row.
+      let hoverT = 0;
+      const tryOpen = () => {
+        if (hoverT || b.getAttribute('aria-expanded') === 'true' || performance.now() - lastHoverOpen < 800) return;
+        hoverT = setTimeout(() => {
+          hoverT = 0;
+          if (b.matches(':hover') && b.getAttribute('aria-expanded') !== 'true' && performance.now() - lastHoverOpen >= 800) {
+            lastHoverOpen = performance.now();
+            b.click();
+          }
+        }, 160);
+      };
+      b.addEventListener('mouseenter', () => { show(i); tryOpen(); });
+      b.addEventListener('pointermove', tryOpen);
+      b.addEventListener('mouseleave', () => { clearTimeout(hoverT); hoverT = 0; });
       b.addEventListener('focus', () => show(i));
       b.addEventListener('click', () => requestAnimationFrame(() => show(openIdx() < 0 ? i : openIdx())));
     });

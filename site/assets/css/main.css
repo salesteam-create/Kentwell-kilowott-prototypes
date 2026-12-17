@@ -999,3 +999,11 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 .tcard b { font-size: 16px; letter-spacing: 0; line-height: 1.25; }
 .tcard small { font-size: 11px; letter-spacing: 0; margin-top: 4px; }
 .visit__photo .vcap small { margin-top: 6px; line-height: 1.4; }
+
+/* Buttons and hero links: sentence case, no letter spacing */
+.btn, .btn--sm, .btn--lg, .linkarrow, .hero__strip a, .hero__strip span, .hero__strip b, .dock .btn, .nav .btn { text-transform: none; letter-spacing: 0; }
+.btn { font-size: 14px; font-weight: 600; }
+.btn--sm { font-size: 13px; }
+.linkarrow { font-size: 14px; font-weight: 600; }
+.hero__strip a { font-size: 14px; font-weight: 600; }
+.btn, .carousel__arrow, .hg__arrow { translate: none; }
