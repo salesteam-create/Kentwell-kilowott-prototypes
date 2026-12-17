@@ -207,17 +207,17 @@ main { position: relative; z-index: 1; }
   --shape: ellipse 88% 64% at 50% 0%; }
 .hero__haze i { position: absolute; inset: 0; }
 .hero__haze i:nth-child(1) {
-  -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px);
-  -webkit-mask: radial-gradient(var(--shape), transparent 78%, #000 90%); mask: radial-gradient(var(--shape), transparent 78%, #000 90%);
+  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
+  -webkit-mask: radial-gradient(var(--shape), transparent 76%, #000 94%); mask: radial-gradient(var(--shape), transparent 76%, #000 94%);
 }
 .hero__haze i:nth-child(2) {
-  -webkit-backdrop-filter: blur(12px); backdrop-filter: blur(12px);
-  -webkit-mask: radial-gradient(var(--shape), transparent 86%, #000 102%); mask: radial-gradient(var(--shape), transparent 86%, #000 102%);
+  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
+  -webkit-mask: radial-gradient(var(--shape), transparent 84%, #000 108%); mask: radial-gradient(var(--shape), transparent 84%, #000 108%);
 }
 .hero__haze i:nth-child(3) {
-  -webkit-backdrop-filter: blur(24px) saturate(1.1); backdrop-filter: blur(24px) saturate(1.1);
-  background: linear-gradient(180deg, rgba(30, 14, 10, 0) 40%, rgba(30, 14, 10, .28) 100%);
-  -webkit-mask: radial-gradient(var(--shape), transparent 94%, #000 116%); mask: radial-gradient(var(--shape), transparent 94%, #000 116%);
+  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
+  background: linear-gradient(180deg, rgba(30, 14, 10, 0) 45%, rgba(30, 14, 10, .16) 100%);
+  -webkit-mask: radial-gradient(var(--shape), transparent 92%, #000 124%); mask: radial-gradient(var(--shape), transparent 92%, #000 124%);
 }
 .hero__title { margin: 0; line-height: 1; }
 .hero__word {
