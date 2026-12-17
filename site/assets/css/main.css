@@ -938,3 +938,20 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .vstats div { opacity: 1; transform: none; }
   .hp__hint .arw--bare svg:first-child { animation: none; }
 }
+
+/* Arrows: no box, just a larger line arrow in the surrounding text colour */
+.arw, :is(a, button, .tcard, .etile):hover .arw, .arw:hover { background: none; box-shadow: none; color: inherit; border-radius: 0; }
+.arw { width: 40px; height: 40px; }
+.arw svg { width: 26px; height: 26px; stroke-width: 1.4; }
+.arw--sm { width: 32px; height: 32px; }
+.arw--sm svg { width: 22px; height: 22px; }
+.arw--bare svg { width: 20px; height: 20px; }
+.hg__arrow .arw { width: 34px; height: 34px; }
+.hg__arrow .arw svg { width: 22px; height: 22px; }
+.carousel__arrow .arw { width: 48px; height: 48px; }
+.carousel__arrow .arw svg { width: 32px; height: 32px; }
+.carousel__arrow:hover { color: #fff; }
+.etile__go { color: #fff; filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .45)); }
+.tcard .arw { filter: drop-shadow(0 1px 6px rgba(0, 0, 0, .35)); }
+.acc__btn[aria-expanded="true"] .arw { background: none; color: #F2C3B3; }
+@media (max-width: 820px) { .carousel__arrow .arw { width: 44px; height: 44px; } }
