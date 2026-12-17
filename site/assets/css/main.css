@@ -2,11 +2,8 @@
    Palette from kentwell.co.uk: brick #A74D4A, oxblood #3A0E0E, on warm cream.
    Layout rhythm and flat smoky glass follow the client reference. */
 
-@font-face { font-family: "Cormorant"; src: url(../fonts/cormorant-garamond-latin-400-normal.woff2) format("woff2"); font-weight: 400; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(../fonts/cormorant-garamond-latin-400-italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(../fonts/cormorant-garamond-latin-500-normal.woff2) format("woff2"); font-weight: 500; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(../fonts/cormorant-garamond-latin-500-italic.woff2) format("woff2"); font-weight: 500; font-style: italic; font-display: swap; }
-@font-face { font-family: "Cormorant"; src: url(../fonts/cormorant-garamond-latin-600-normal.woff2) format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(../fonts/playfair-display-latin-wght-normal.woff2) format("woff2"); font-weight: 400 900; font-display: swap; }
+@font-face { font-family: "Playfair Display"; src: url(../fonts/playfair-display-latin-wght-italic.woff2) format("woff2"); font-weight: 400 900; font-style: italic; font-display: swap; }
 @font-face { font-family: "Manrope"; src: url(../fonts/manrope-latin-wght-normal.woff2) format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
@@ -29,7 +26,7 @@
   --smoke-bg: rgba(46, 30, 26, .3);
   --smoke-border: rgba(255, 255, 255, .22);
 
-  --serif: "Cormorant", "Cormorant Garamond", Georgia, serif;
+  --serif: "Playfair Display", Georgia, serif;
   --sans: "Manrope", system-ui, -apple-system, "Segoe UI", sans-serif;
 
   /* Sharp, architectural corners */
@@ -48,7 +45,7 @@ body {
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; }
 button { font: inherit; color: inherit; cursor: pointer; }
-h1, h2, h3, h4 { margin: 0; font-weight: 500; }
+h1, h2, h3, h4 { margin: 0; font-weight: 400; }
 h3 { font-family: var(--serif); font-size: 1.65rem; line-height: 1.15; }
 p { margin: 0; }
 em { font-style: italic; }
@@ -273,7 +270,7 @@ main { position: relative; z-index: 1; }
 .reasons__list li.is-active span { max-height: 80px; opacity: 1; margin-top: 4px; }
 .reasons__foot { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-top: 22px; }
 .count { font-size: 12px; letter-spacing: .18em; color: var(--ink-3); }
-.count b { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0; color: var(--ink); font-weight: 500; }
+.count b { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0; color: var(--ink); font-weight: 400; }
 .reasons__media { position: relative; height: clamp(320px, 50vh, 480px); margin: -60px 0; }
 .stack { position: relative; height: 100%; }
 .scard { position: absolute; top: 50%; left: 50%; width: 52%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; border-radius: var(--r); box-shadow: 0 30px 60px -28px rgba(20, 8, 6, .6); border: 1px solid rgba(255, 255, 255, .4); opacity: 0; transform: translate(-50%, -50%) translateX(40%) scale(.8); transition: transform .9s var(--ease), opacity .7s var(--ease), filter .7s; }
@@ -306,7 +303,7 @@ main { position: relative; z-index: 1; }
 .hp__over { position: absolute; z-index: 1; left: clamp(26px, 3.4vw, 56px); right: clamp(26px, 3.4vw, 56px); bottom: clamp(26px, 4.4vh, 52px); max-width: 560px; }
 .hp__kicker { font-size: 11px; font-weight: 700; letter-spacing: .24em; text-transform: uppercase; margin-bottom: 14px; color: var(--brick); }
 .hp--image .hp__kicker, .hp--dark .hp__kicker { color: rgba(255, 255, 255, .78); }
-.hp__title { font-family: var(--serif); font-weight: 500; font-size: clamp(2rem, 3.3vw, 3.4rem); line-height: 1.02; letter-spacing: -.01em; }
+.hp__title { font-family: var(--serif); font-weight: 400; font-size: clamp(2rem, 3.3vw, 3.4rem); line-height: 1.12; letter-spacing: -.01em; }
 .hp--wide .hp__title { font-size: clamp(2.4rem, 4.2vw, 4.4rem); }
 .hp__lead { margin-top: 14px; max-width: 42ch; font-size: clamp(.95rem, 1.1vw, 1.08rem); line-height: 1.55; }
 .hp--image .hp__lead { color: rgba(255, 255, 255, .9); }
@@ -412,7 +409,7 @@ main { position: relative; z-index: 1; }
 .event__img img { width: 100%; height: 100%; object-fit: cover; transition: transform 1.2s var(--ease); }
 .event:hover .event__img img { transform: scale(1.05); }
 .event__date { position: absolute; left: 12px; top: 12px; min-width: 56px; padding: 8px 10px; border-radius: var(--r-sm); text-align: center; background: rgba(248, 245, 240, .88); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); line-height: 1; }
-.event__date b { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 500; color: var(--brick); }
+.event__date b { display: block; font-family: var(--serif); font-size: 1.5rem; font-weight: 400; color: var(--brick); }
 .event__date span { font-size: 10px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--ink-2); }
 .event__body { display: flex; flex-direction: column; gap: 8px; padding: 18px 20px 20px; flex: 1; }
 .event__meta { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 11px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-3); }
@@ -498,7 +495,7 @@ main { position: relative; z-index: 1; }
 /* Finale: big capitals left, underlined form right (reference "Send us a request") */
 .chapter--finale .sticky { padding-bottom: 60px; }
 .finale { width: 100%; max-width: 1160px; margin: 0 auto; display: grid; grid-template-columns: 1.1fr .9fr; align-items: center; gap: clamp(32px, 6vw, 90px); color: #fff; }
-.finale__title { font-family: var(--serif); font-weight: 500; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.08; letter-spacing: .12em; text-shadow: 0 2px 30px rgba(20, 8, 6, .35); }
+.finale__title { font-family: var(--serif); font-weight: 400; text-transform: uppercase; font-size: clamp(2.4rem, 5vw, 4.6rem); line-height: 1.08; letter-spacing: .12em; text-shadow: 0 2px 30px rgba(20, 8, 6, .35); }
 .finale__form { display: grid; gap: 26px; }
 .finale__lede { font-size: 15px; color: rgba(255, 255, 255, .88); }
 .line-field { display: grid; gap: 2px; }
