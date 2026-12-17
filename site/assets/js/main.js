@@ -266,8 +266,8 @@
         scrollTrigger: { trigger: '.footer--scene', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
       gsap.fromTo('.fscene__quote > *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.12, ease: 'power2.out',
         scrollTrigger: { trigger: '.footer--scene', start: 'top 70%', end: 'top 15%', scrub: 0.6 } });
-      gsap.fromTo(['.footer__crest', '.footer__cols > *', '.footer--scene .footer__base'], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, stagger: 0.07, ease: 'power2.out',
-        scrollTrigger: { trigger: '.footer__panel', start: 'top 95%', end: 'top 45%', scrub: 0.6 } });
+      gsap.fromTo(['.footer__row > *', '.footer--scene .footer__base'], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, stagger: 0.07, ease: 'power2.out',
+        scrollTrigger: { trigger: '.footer--scene', start: 'top 40%', end: 'bottom bottom', scrub: 0.6 } });
     }
 
     // Content reveals

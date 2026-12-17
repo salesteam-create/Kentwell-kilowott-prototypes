@@ -1386,3 +1386,36 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
 .footer__crest::after { right: var(--pad); width: calc(50% - 170px - var(--pad)); }
 .footer--scene .footer__base { margin-left: max(var(--pad), calc((100% - 1600px) / 2 + var(--pad))); margin-right: max(var(--pad), calc((100% - 1600px) / 2 + var(--pad))); padding-left: 0; padding-right: 0; }
 .fscene { margin-bottom: 0; }
+
+/* Footer, compact: one slim row of links so the Hall gets most of the screen */
+.fscene { min-height: 0; }
+.fscene__img { background-position: center 42%; }
+.fscene {
+  -webkit-mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.3) 6vh, rgba(0,0,0,.75) 14vh, #000 21vh);
+  mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.3) 6vh, rgba(0,0,0,.75) 14vh, #000 21vh);
+}
+.footer__panel { padding-bottom: 18px; }
+.footer__panel::before { height: 14vh; background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .7) 60%, #fff); }
+.footer__row { display: grid; grid-template-columns: 1.25fr repeat(3, auto); gap: clamp(24px, 4vw, 72px); align-items: start; padding-top: 6px; }
+.footer__brand2 .logo-mark { width: 150px; background: var(--oxblood); }
+.footer__brand2 p { margin-top: 10px; font-size: 13.5px; line-height: 1.5; color: var(--ink-2); }
+.footer__brand2 a { color: var(--ink); text-decoration: none; border-bottom: 1px solid rgba(58, 14, 14, .25); transition: color .3s, border-color .3s; }
+.footer__brand2 a:hover { color: var(--brick); border-color: var(--brick); }
+.footer--scene .footer__brand2 .social { margin-top: 14px; }
+.footer--scene .footer__brand2 .social__a { width: 36px; height: 36px; border-bottom: 1px solid rgba(58, 14, 14, .18); }
+.footer--scene .footer__brand2 .social__a svg { width: 16px; height: 16px; }
+/* Each link group runs in two short columns: three lines tall instead of six */
+.footer__row nav { display: grid; grid-auto-flow: column; grid-template-rows: auto repeat(3, auto); column-gap: 30px; }
+.footer__row nav h4 { grid-column: 1 / span 2; margin-bottom: 8px; }
+.footer--scene .footer__row nav a { padding: 3px 0; font-size: 14px; }
+.footer--scene .footer__base { margin-top: 18px; padding-top: 14px; font-size: 12.5px; }
+@media (max-width: 1100px) {
+  .footer__row { grid-template-columns: 1fr 1fr; row-gap: 26px; }
+  .footer__brand2 { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+  .fscene { min-height: 46svh; }
+  .footer__row nav { grid-auto-flow: row; grid-template-rows: none; }
+  .footer__row nav h4 { grid-column: auto; }
+  .footer--scene .footer__panel { padding-bottom: 104px; }
+}
