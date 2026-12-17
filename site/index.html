@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=6.1">
+  <link rel="stylesheet" href="assets/css/main.css?v=6.2">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -430,7 +430,6 @@
           <h2 class="stitle stitle--rule stitle--center" id="stories-title">Stories from the estate</h2>
         </header>
         <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Stories from the estate">
-          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous story" data-prev><span class="arw arw--prev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
           <div class="carousel__viewport">
             <div class="carousel__track" data-ctrack>
               <article class="story glass" aria-roledescription="slide" aria-label="1 of 5">
@@ -455,8 +454,11 @@
               </article>
             </div>
           </div>
-          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next story" data-next><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
-          <div class="carousel__dots" data-dots></div>
+          <div class="carousel__nav">
+            <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous story" data-prev><span class="arw arw--prev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
+            <div class="carousel__dots" data-dots role="group" aria-label="Choose a story"></div>
+            <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next story" data-next><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
+          </div>
         </div>
       </div>
     </section>
@@ -556,6 +558,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=6.1" defer></script>
+  <script src="assets/js/main.js?v=6.2" defer></script>
 </body>
 </html>

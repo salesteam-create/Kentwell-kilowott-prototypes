@@ -539,7 +539,7 @@
     const sl = slides[cIdx];
     ctrack.style.transform = `translateX(${car.clientWidth / 2 - (sl.offsetLeft + sl.offsetWidth / 2)}px)`;
     slides.forEach((x, j) => { x.classList.toggle('is-active', j === cIdx); x.setAttribute('aria-hidden', String(j !== cIdx)); });
-    dots.forEach((d, j) => d.toggleAttribute('aria-current', j === cIdx));
+    dots.forEach((d, j) => { if (j === cIdx) d.setAttribute('aria-current', 'true'); else d.removeAttribute('aria-current'); });
   };
   $('[data-prev]', car).addEventListener('click', () => goTo(cIdx - 1));
   $('[data-next]', car).addEventListener('click', () => goTo(cIdx + 1));
