@@ -1,0 +1,394 @@
+/* Kentwell Hall · scroll-film prototype */
+(() => {
+  'use strict';
+
+  const $ = (s, el = document) => el.querySelector(s);
+  const $$ = (s, el = document) => [...el.querySelectorAll(s)];
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const isSmall = matchMedia('(max-width: 820px)').matches;
+  if (reduced) document.documentElement.classList.add('reduced');
+
+  const video = $('.stage__video');
+  const veil = $('.stage__veil');
+  const loader = $('.loader');
+  const bar = $('.loader__bar span');
+
+  /* ---------------------------------------------------------------
+     1. Load the film fully into memory so scrubbing is instant
+  --------------------------------------------------------------- */
+  const src = isSmall ? video.dataset.srcMobile : video.dataset.srcDesktop;
+  let loaderDone = false;
+  const finishLoader = () => {
+    if (loaderDone) return;
+    loaderDone = true;
+    loader.classList.add('is-done');
+    document.body.classList.add('is-ready');
+    introAnimation();
+  };
+
+  async function loadFilm() {
+    try {
+      const res = await fetch(src);
+      if (!res.ok || !res.body) throw new Error('fetch failed');
+      const total = +res.headers.get('content-length') || 0;
+      const reader = res.body.getReader();
+      const chunks = [];
+      let got = 0;
+      for (;;) {
+        const { done, value } = await reader.read();
+        if (done) break;
+        chunks.push(value);
+        got += value.length;
+        if (total) bar.style.width = Math.min(100, (got / total) * 100) + '%';
+      }
+      video.src = URL.createObjectURL(new Blob(chunks, { type: 'video/mp4' }));
+    } catch (e) {
+      video.src = src; // stream as a fallback
+    }
+    video.load();
+    video.addEventListener('loadeddata', () => { video.currentTime = 1.0; finishLoader(); }, { once: true });
+  }
+  loadFilm();
+  setTimeout(finishLoader, 9000); // never hold visitors at the gate for long
+
+  /* ---------------------------------------------------------------
+     2. Smooth scroll + ScrollTrigger
+  --------------------------------------------------------------- */
+  gsap.registerPlugin(ScrollTrigger);
+  let lenis = null;
+  if (!reduced) {
+    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis.on('scroll', ScrollTrigger.update);
+    gsap.ticker.add((t) => lenis.raf(t * 1000));
+    gsap.ticker.lagSmoothing(0);
+  }
+
+  const scrollToTarget = (target) => {
+    const el = typeof target === 'string' ? $(target) : target;
+    if (!el) return;
+    if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.6 });
+    else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
+  };
+  $$('a[href^="#"]').forEach((a) => a.addEventListener('click', (e) => {
+    const id = a.getAttribute('href');
+    if (id.length < 2) return;
+    e.preventDefault();
+    closeMenu();
+    scrollToTarget(id);
+    history.replaceState(null, '', id);
+  }));
+
+  /* ---------------------------------------------------------------
+     3. Scroll drives the film. Each section owns a slice of it.
+  --------------------------------------------------------------- */
+  let target = 1.0, current = 1.0;
+  const sections = $$('[data-v]');
+  sections.forEach((sec, i) => {
+    const [a, b] = sec.dataset.v.split(',').map(Number);
+    const isLast = sec.id === 'finale';
+    ScrollTrigger.create({
+      trigger: sec,
+      start: 'top top',
+      end: isLast ? 'bottom bottom' : 'bottom top',
+      onUpdate: (self) => { target = a + (b - a) * self.progress; },
+      onEnter: () => { target = a; },
+      onEnterBack: () => { target = b; },
+    });
+    if (i === 0) ScrollTrigger.create({ trigger: sec, start: 'top top', onLeaveBack: () => { target = a; } });
+  });
+
+  gsap.ticker.add(() => {
+    if (!video.duration) return;
+    current += (target - current) * (reduced ? 1 : 0.14);
+    if (Math.abs(video.currentTime - current) > 0.012 && !video.seeking) {
+      video.currentTime = Math.min(current, video.duration - 0.05);
+    }
+  });
+
+  /* Veil: clear for film chapters, soft frosted cream for content */
+  let veilState = -1;
+  const setVeil = (v) => {
+    if (v === veilState) return;
+    veilState = v;
+    gsap.to(veil, { opacity: v, duration: reduced ? 0 : 0.9, ease: 'power2.out' });
+    document.body.classList.toggle('is-content', v > 0.5);
+  };
+  $$('[data-veil]').forEach((sec) => {
+    const v = parseFloat(sec.dataset.veil);
+    ScrollTrigger.create({
+      trigger: sec, start: 'top 55%', end: 'bottom 55%',
+      onToggle: (self) => { if (self.isActive) setVeil(v); },
+    });
+  });
+
+  /* ---------------------------------------------------------------
+     4. Choreography
+  --------------------------------------------------------------- */
+  function introAnimation() {
+    if (reduced) return;
+    gsap.from('.hero__title .line > span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
+    gsap.from(['.hero__eyebrow', '.hero__lede', '.hero__actions', '.hero__foot'], { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.35 });
+    gsap.from('.nav__inner', { y: -30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.2 });
+  }
+
+  if (!reduced) {
+    // Hero copy lifts away as we walk through the gates
+    gsap.to('.hero, .hero__foot', {
+      y: -80, opacity: 0, filter: 'blur(6px)', ease: 'none',
+      scrollTrigger: { trigger: '#top', start: 'top top', end: '45% top', scrub: true },
+    });
+
+    // Film chapters: glass panel glides in, holds, then steps aside for the film
+    $$('.chapter:not(.chapter--hero):not(.chapter--living):not(.chapter--finale)').forEach((sec) => {
+      const panel = $('.panel', sec);
+      const fromX = sec.querySelector('.sticky--right') ? 60 : -60;
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 } })
+        .fromTo(panel, { autoAlpha: 0, x: fromX, y: 20 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.out' })
+        .to(panel, { duration: 0.58 })
+        .to(panel, { autoAlpha: 0, y: -30, duration: 0.2, ease: 'power1.in' });
+    });
+
+    // Living history: horizontal walk through the re-creations
+    const track = $('[data-track]');
+    const living = $('#living-history');
+    const head = $('.living__head');
+    const dist = () => Math.max(0, track.scrollWidth - innerWidth);
+    gsap.timeline({ scrollTrigger: { trigger: living, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true } })
+      .to(track, { x: () => -dist(), ease: 'none' }, 0);
+    gsap.fromTo(head, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: living, start: 'top 70%', end: 'top 10%', scrub: true } });
+    gsap.fromTo(track, { autoAlpha: 0 }, { autoAlpha: 1, scrollTrigger: { trigger: living, start: 'top 60%', end: 'top 10%', scrub: true } });
+    $$('.card-img img', track).forEach((img) => {
+      gsap.to(img, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: living, start: 'top top', end: 'bottom bottom', scrub: true } });
+    });
+
+    // Finale
+    gsap.fromTo('.finale > *', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '#finale', start: 'top 60%', end: 'top top', scrub: 0.6 } });
+
+    // Content reveals
+    $$('.section .reveal').forEach((el) => {
+      gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+    });
+  } else {
+    $$('.reveal').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
+  }
+
+  // Estate list: scroll walks you through each place; hover/focus also works
+  const estateItems = $$('.estate-list li');
+  const preview = $('.estate-preview img');
+  const setEstate = (idx) => {
+    estateItems.forEach((li, i) => li.classList.toggle('is-active', i === idx));
+    const next = estateItems[idx]?.dataset.img;
+    if (preview && next && !preview.src.endsWith(next)) {
+      gsap.to(preview, { opacity: 0, duration: 0.2, onComplete: () => { preview.src = next; gsap.to(preview, { opacity: 1, duration: 0.35 }); } });
+    }
+  };
+  setEstate(0);
+  ScrollTrigger.create({
+    trigger: '#estate', start: 'top top', end: 'bottom bottom',
+    onUpdate: (self) => setEstate(Math.min(estateItems.length - 1, Math.floor(self.progress * 1.25 * estateItems.length))),
+  });
+  estateItems.forEach((li, i) => { li.tabIndex = 0; li.addEventListener('mouseenter', () => setEstate(i)); li.addEventListener('focus', () => setEstate(i)); });
+
+  /* ---------------------------------------------------------------
+     5. Nav, menu and dock
+  --------------------------------------------------------------- */
+  const menuBtn = $('[data-menu]');
+  const menu = $('#mobile-menu');
+  function closeMenu() { menuBtn.setAttribute('aria-expanded', 'false'); menu.hidden = true; }
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') === 'true';
+    menuBtn.setAttribute('aria-expanded', String(!open));
+    menu.hidden = open;
+  });
+
+  const navMap = { visit: '#visit', 'whats-on': '#whats-on', house: '#house', estate: '#house', gardens: '#house', 'living-history': '#house', groups: '#groups', membership: '#membership' };
+  Object.keys(navMap).forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    ScrollTrigger.create({
+      trigger: el, start: 'top 50%', end: 'bottom 50%',
+      onToggle: (self) => {
+        $$('.nav__links a').forEach((a) => a.toggleAttribute('aria-current', false));
+        if (self.isActive) $(`.nav__links a[href="${navMap[id]}"]`)?.setAttribute('aria-current', 'true');
+      },
+    });
+  });
+
+  const dock = $('[data-dock]');
+  ScrollTrigger.create({ trigger: '#top', start: '35% top', end: 'max', onToggle: (s) => dock.classList.toggle('is-on', s.isActive) });
+
+  /* ---------------------------------------------------------------
+     6. What's On: filterable calendar
+  --------------------------------------------------------------- */
+  const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  const K = 'https://www.kentwell.co.uk';
+  const EVENTS = [
+    { t: 'Snowdrops', m: 1, type: 'seasonal', img: 'garden-door', d: 'Winter walks as carpets of snowdrops and the last yellow aconites light up the woods.', status: 'soon' },
+    { t: 'Lambs & Spring Bulbs', m: 2, type: 'family', img: 'lambs', d: 'Newborn lambs in the paddocks and massed daffodils. You might even see a lamb being born.', status: 'soon' },
+    { t: 'Easter', m: 3, type: 'family', img: 'easter', d: 'Egg hunts, egg-themed challenges and the lambing pens, with Tudors in the House and grounds.', status: 'soon', url: K + '/easter' },
+    { t: 'Tudor May Day', m: 4, type: 'living', img: 'may-day', d: 'Music, plays and costumed characters celebrating the most joyous festival of the Tudor year.', status: 'soon' },
+    { t: 'Magic Weekend', m: 4, type: 'family', img: 'tudor-garden-walk', d: 'Fairies, wizards, mermaids and gnomes. Bring your little witches and wizards to meet ours.', status: 'soon' },
+    { t: 'History Festival · Schools & Home Ed', m: 4, type: 'schools', img: 'home-ed', d: 'Over 2,000 years of history in one day, reserved for schools and home educators.', status: 'soon', url: K + '/home-ed' },
+    { t: 'WW1 · Bringing the Boys Home', m: 5, type: 'living', img: 'house-bridge', d: 'Follow British soldiers from the trenches of France back home to Blighty.', status: 'soon', url: K + '/warevent' },
+    { t: 'Hands-On History Days', m: 5, type: 'living', img: 'tudor-hands-on', d: 'The whole manor back in the 16th century, with activities visitors can try for themselves.', status: 'soon', url: K + '/handsonhistory' },
+    { t: 'Tudor Midsummer · Kentwell 1553', m: 5, type: 'living', img: 'midsummer', d: 'Everyday life on the manor in the year of three sovereigns, re-created in remarkable depth.', status: 'soon', url: K + '/midsummer' },
+    { t: "Schools' Tudor Days · Midsummer", m: 5, type: 'schools', img: 'schools-moat', d: 'A cross-curricular day meeting a Tudor community of up to 200 interpreters.', status: 'open', date: '29 Jun to 2 Jul 2027', url: K + '/midsummer-schools' },
+    { t: 'Through the Ages', m: 7, type: 'living', img: 'through-the-ages', d: 'The ultimate day of time travel, with pockets of history from many eras across the estate.', status: 'soon', url: K + '/thrutheages' },
+    { t: 'Through the Ages II', m: 7, type: 'living', img: 'roman-soldier', d: 'A second chance to travel through time in the gardens, farm and woodlands.', status: 'soon', url: K + '/thrutheages2' },
+    { t: 'Tudor Michaelmas', m: 8, type: 'living', img: 'tudor-pair', d: 'An autumn day in Tudor Suffolk, from the Clopton family in the Hall to the craftspeople.', status: 'soon', url: K + '/michaelmas' },
+    { t: "Schools' Tudor Days · Michaelmas", m: 8, type: 'schools', img: 'tudor-children', d: 'Autumn on the Tudor manor for school groups, hands-on throughout.', status: 'open', date: '27 & 28 Sep 2027', url: K + '/michaelmasschools' },
+    { t: 'ScaresVille', m: 9, type: 'seasonal', img: 'moat-reflection', d: 'A haunted village appears in darkest Suffolk. Ghosts, ghouls and intrepid adventurers only.', status: 'soon', dark: true },
+    { t: 'Dickensian Christmas', m: 11, type: 'family', img: 'dickensian', d: 'Back to 1869: Father Christmas, carols, readings of A Christmas Carol and mulled wine in the Tavern.', status: 'soon', url: K + '/dickensian' },
+  ];
+
+  const eventsEl = $('[data-events]');
+  const monthsEl = $('[data-month-filter]');
+  let fType = 'all', fMonth = -1;
+  monthsEl.innerHTML = `<button type="button" role="radio" aria-checked="true" data-value="-1">Any</button>` +
+    MONTHS.map((m, i) => `<button type="button" role="radio" aria-checked="false" data-value="${i}" ${EVENTS.some((e) => e.m === i) ? '' : 'data-empty'} aria-label="${m}">${m}</button>`).join('');
+
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  function renderEvents() {
+    const list = EVENTS.filter((e) => (fType === 'all' || e.type === fType) && (fMonth < 0 || e.m === fMonth));
+    if (!list.length) {
+      eventsEl.innerHTML = `<p class="empty">Nothing in ${esc(MONTHS[fMonth])} yet for this filter. Sign up below and we'll tell you when dates are announced.</p>`;
+      return;
+    }
+    eventsEl.innerHTML = list.map((e) => `
+      <article class="event">
+        <div class="event__img">
+          <img src="assets/img/${e.img}-sm.webp" alt="" loading="lazy" ${e.dark ? 'style="filter:brightness(.55) saturate(.6) hue-rotate(-10deg)"' : ''}>
+          <div class="event__date"><b>${MONTHS[e.m]}</b><span>2027</span></div>
+        </div>
+        <div class="event__body">
+          <div class="event__meta">
+            <span>${{ living: 'Living history', family: 'Family', seasonal: 'Gardens & seasons', schools: 'Schools' }[e.type]}</span>
+            <span class="status status--${e.status}">${e.status === 'open' ? 'Booking open' : 'Dates soon'}</span>
+          </div>
+          <h3>${esc(e.t)}</h3>
+          <p>${esc(e.d)}</p>
+          ${e.date ? `<p><strong>${esc(e.date)}</strong></p>` : ''}
+          <div class="event__cta">${e.status === 'open'
+            ? `<a href="${e.url}" target="_blank" rel="noopener">Book now <span aria-hidden="true">→</span></a>`
+            : `<button type="button" data-notify="${esc(e.t)}">Tell me when dates are out <span aria-hidden="true">→</span></button>`}</div>
+        </div>
+      </article>`).join('');
+    if (!reduced) gsap.from($$('.event', eventsEl), { y: 20, opacity: 0, duration: 0.6, stagger: 0.04, ease: 'power2.out' });
+  }
+  const bindRadio = (group, cb) => group.addEventListener('click', (e) => {
+    const btn = e.target.closest('button[role="radio"]');
+    if (!btn) return;
+    $$('button[role="radio"]', group).forEach((b) => b.setAttribute('aria-checked', String(b === btn)));
+    cb(btn.dataset.value);
+  });
+  bindRadio($('[data-type-filter]'), (v) => { fType = v; renderEvents(); });
+  bindRadio(monthsEl, (v) => { fMonth = +v; renderEvents(); });
+  eventsEl.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-notify]');
+    if (!b) return;
+    scrollToTarget('#finale');
+    setTimeout(() => $('#nl-email').focus({ preventScroll: true }), 1400);
+  });
+  renderEvents();
+
+  /* ---------------------------------------------------------------
+     7. Visit tabs (WAI-ARIA tabs pattern)
+  --------------------------------------------------------------- */
+  const tabs = $$('[role="tab"]');
+  const selectTab = (tab) => {
+    tabs.forEach((t) => {
+      const on = t === tab;
+      t.setAttribute('aria-selected', String(on));
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden = !on;
+    });
+    tab.focus();
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener('click', () => selectTab(t));
+    t.addEventListener('keydown', (e) => {
+      const n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (n) { e.preventDefault(); selectTab(tabs[(i + n + tabs.length) % tabs.length]); }
+    });
+  });
+
+  /* ---------------------------------------------------------------
+     8. Membership toggle
+  --------------------------------------------------------------- */
+  bindRadio($('[data-seg]'), (k) => {
+    $$('[data-price]').forEach((p) => {
+      const val = JSON.parse(p.dataset.price)[k];
+      p.classList.toggle('is-na', !val);
+      p.innerHTML = val ? `<span>${val}</span><small>per year</small>` : '<span>Child memberships are Gold only</span>';
+    });
+  });
+
+  /* ---------------------------------------------------------------
+     9. Sheets (book + enquire) with focus management
+  --------------------------------------------------------------- */
+  let lastFocus = null, openSheet = null;
+  const focusables = (el) => $$('a[href], button:not([disabled]), input, select, textarea', el).filter((x) => !x.closest('[hidden]'));
+  function open(id, topic) {
+    const sheet = document.getElementById(id);
+    if (!sheet) return;
+    lastFocus = document.activeElement;
+    sheet.hidden = false;
+    openSheet = sheet;
+    lenis?.stop();
+    document.body.style.overflow = 'hidden';
+    if (topic) { const sel = $('#f-topic'); [...sel.options].forEach((o) => { if (o.text === topic) sel.value = o.value; }); }
+    setTimeout(() => focusables(sheet)[0]?.focus(), 30);
+  }
+  function close() {
+    if (!openSheet) return;
+    openSheet.hidden = true;
+    openSheet = null;
+    lenis?.start();
+    document.body.style.overflow = '';
+    lastFocus?.focus({ preventScroll: true });
+  }
+  document.addEventListener('click', (e) => {
+    const o = e.target.closest('[data-open]');
+    if (o) { e.preventDefault(); open(o.dataset.open, o.dataset.topic); return; }
+    if (e.target.closest('[data-close]') && openSheet) close();
+  });
+  document.addEventListener('keydown', (e) => {
+    if (!openSheet) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'Tab') {
+      const f = focusables(openSheet);
+      if (!f.length) return;
+      if (e.shiftKey && document.activeElement === f[0]) { e.preventDefault(); f[f.length - 1].focus(); }
+      else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
+    }
+  });
+
+  /* ---------------------------------------------------------------
+     10. Forms (front-end only in this prototype)
+  --------------------------------------------------------------- */
+  const validate = (form) => {
+    let ok = true;
+    $$('[required]', form).forEach((f) => {
+      const bad = f.type === 'checkbox' ? !f.checked : !f.value.trim() || (f.type === 'email' && !/^\S+@\S+\.\S+$/.test(f.value));
+      f.setAttribute('aria-invalid', String(bad));
+      if (bad && ok) { f.focus(); ok = false; }
+    });
+    return ok;
+  };
+  $('[data-newsletter]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = $('.form-msg', e.target);
+    if (!validate(e.target)) { msg.className = 'form-msg is-err'; msg.textContent = 'Please enter a valid email address.'; return; }
+    msg.className = 'form-msg is-ok'; msg.textContent = "You're on the list. We'll be in touch when new dates are announced.";
+    e.target.reset();
+  });
+  $('[data-enquiry]').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = $('.form-msg', e.target);
+    if (!validate(e.target)) { msg.className = 'form-msg is-err'; msg.textContent = 'Please complete the highlighted fields.'; return; }
+    msg.className = 'form-msg is-ok'; msg.textContent = 'Thank you. The Kentwell team will reply by email.';
+    e.target.reset();
+  });
+
+  addEventListener('load', () => ScrollTrigger.refresh());
+})();

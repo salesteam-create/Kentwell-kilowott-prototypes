@@ -1,0 +1,471 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Kentwell Hall · A moated Tudor manor in Long Melford, Suffolk</title>
+  <meta name="description" content="Step through the gates of one of England's finest moated Tudor houses. Award-winning gardens, a rare breed farm and living history re-creations in Long Melford, Suffolk.">
+  <meta name="theme-color" content="#F6F1EA">
+  <link rel="icon" href="https://images.squarespace-cdn.com/content/v1/65e724093607251b3b6ae388/ac835d3b-e59f-45c9-9f21-030ae0dbf30a/favicon.ico?format=100w">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-latin-500-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/video/poster-hero.webp" as="image">
+  <link rel="stylesheet" href="assets/vendor/lenis.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <!-- Fixed cinematic stage: the film plays behind the whole page as you scroll -->
+  <div class="stage" aria-hidden="true">
+    <video class="stage__video" muted playsinline preload="auto" poster="assets/video/poster-hero.webp"
+      data-src-desktop="assets/video/kentwell-desktop.mp4" data-src-mobile="assets/video/kentwell-mobile.mp4"></video>
+    <div class="stage__grade"></div>
+    <div class="stage__veil"></div>
+  </div>
+
+  <div class="loader" role="status" aria-live="polite">
+    <div class="loader__mark">K</div>
+    <div class="loader__bar"><span></span></div>
+    <p class="loader__label">Opening the gates</p>
+  </div>
+
+  <!-- Navigation -->
+  <header class="nav" data-nav>
+    <div class="nav__inner glass">
+      <a class="nav__logo" href="#top" aria-label="Kentwell Hall, back to top"><span class="logo-mark" role="img" aria-hidden="true"></span></a>
+      <nav class="nav__links" aria-label="Primary">
+        <a href="#visit">Visit</a>
+        <a href="#whats-on">What's On</a>
+        <a href="#house">Explore</a>
+        <a href="#groups">Schools &amp; Groups</a>
+        <a href="#membership">Membership</a>
+      </nav>
+      <button class="btn btn--brick nav__cta" type="button" data-open="book">Book tickets</button>
+      <button class="nav__menu" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu>
+        <span></span><span></span><span class="sr-only">Menu</span>
+      </button>
+    </div>
+    <div class="mobile-menu glass" id="mobile-menu" hidden>
+      <a href="#visit">Plan your visit</a>
+      <a href="#whats-on">What's On</a>
+      <a href="#house">Explore Kentwell</a>
+      <a href="#groups">Schools, Groups &amp; Venue Hire</a>
+      <a href="#membership">Membership</a>
+    </div>
+  </header>
+
+  <main id="main">
+
+    <!-- 01 · HERO · film 0.0s to 5.4s : the gates and the Avenue -->
+    <section class="chapter chapter--hero" id="top" data-v="1.0,5.35" data-veil="0" aria-labelledby="hero-title">
+      <div class="sticky">
+        <div class="hero">
+          <p class="eyebrow hero__eyebrow"><span>Long Melford, Suffolk</span><span class="dot"></span><span>Built c.1490</span></p>
+          <h1 class="hero__title" id="hero-title">
+            <span class="line"><span>Step through the gates</span></span>
+            <span class="line"><span>of <em>Tudor England</em></span></span>
+          </h1>
+          <p class="hero__lede">A moated Tudor manor, award-winning gardens and living history, cared for by one family for over fifty years.</p>
+          <div class="hero__actions">
+            <button class="btn btn--brick btn--lg" type="button" data-open="book">Book tickets</button>
+            <a class="btn btn--glass btn--lg" href="#whats-on">See what's on</a>
+          </div>
+        </div>
+        <div class="hero__foot">
+          <a class="award-chip glass" href="#gardens">
+            <img src="assets/img/award-garden-of-the-year-2026.png" alt="" width="44" height="35">
+            <span><strong>Garden of the Year</strong>Historic Houses · Judges' Choice 2026</span>
+          </a>
+          <div class="scroll-cue" aria-hidden="true"><span>Scroll to walk the Avenue</span><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 · THE HOUSE · film 5.4s to 8.5s : the west front with wisteria -->
+    <section class="chapter" id="house" data-v="5.45,8.5" data-veil="0" aria-labelledby="house-title">
+      <div class="sticky sticky--left">
+        <article class="panel glass reveal">
+          <p class="eyebrow"><span class="num">01</span>The House</p>
+          <h2 id="house-title">One of England's earliest brick houses, and still a family home.</h2>
+          <p>Built by the Clopton family between about 1490 and 1530, Kentwell keeps its Tudor layout behind an exterior that has barely changed. Inside, Gothic rooms of 1825 meet fifty years of the Phillips family's own, wonderfully idiosyncratic additions.</p>
+          <dl class="facts">
+            <div><dt>c.1490</dt><dd>Built by John Clopton</dd></div>
+            <div><dt>1825</dt><dd>Thomas Hopper's Gothic interiors</dd></div>
+            <div><dt>1971</dt><dd>The Phillips family begin restoring</dd></div>
+          </dl>
+          <div class="thumbs">
+            <figure><img src="assets/img/interior-dining-sm.webp" alt="The Gothic dining room with red walls and carved panelling" loading="lazy"></figure>
+            <figure><img src="assets/img/interior-library-sm.webp" alt="The library with a billiard table and book-lined walls" loading="lazy"></figure>
+            <figure><img src="assets/img/house-doorway-sm.webp" alt="A Tudor doorway with stone steps beneath mullioned windows" loading="lazy"></figure>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 03 · THE ESTATE · film 8.5s to 11.5s : aerial over the moat -->
+    <section class="chapter" id="estate" data-v="8.55,11.45" data-veil="0" aria-labelledby="estate-title">
+      <div class="sticky sticky--right">
+        <article class="panel glass reveal">
+          <p class="eyebrow"><span class="num">02</span>The Estate</p>
+          <h2 id="estate-title">A moat older than the house it guards.</h2>
+          <ul class="estate-list" role="list">
+            <li data-img="assets/img/moat-house-sm.webp"><span class="estate-list__k">15th century</span><span class="estate-list__v">The Moat House</span><span class="estate-list__d">A rare service building rising sheer from the water, with a working dairy, bakery, brewhouse and stillroom.</span></li>
+            <li data-img="assets/img/moat-reflection-sm.webp"><span class="estate-list__k">1480s</span><span class="estate-list__v">The Moats</span><span class="estate-list__d">Brick-lined in the 1480s and alive with fish, they still wrap the Hall and the Walled Garden.</span></li>
+            <li data-img="assets/img/farm-sm.webp"><span class="estate-list__k">Rare breeds</span><span class="estate-list__v">The Farm</span><span class="estate-list__d">Oak-framed farm buildings, spring lambs and piglets, and Percy the Peacock patrolling his kingdom.</span></li>
+            <li data-img="assets/img/walled-garden-sm.webp"><span class="estate-list__k">30+ acres</span><span class="estate-list__v">Gardens &amp; Parkland</span><span class="estate-list__d">Avenues, a walled garden, an ice house and a cedar lawn planted in 1800.</span></li>
+          </ul>
+          <figure class="estate-preview" aria-hidden="true"><img src="assets/img/moat-house-sm.webp" alt=""></figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- 04 · THE GARDENS · film 11.5s to 14.8s : the Pied Piper topiary -->
+    <section class="chapter" id="gardens" data-v="11.5,14.72" data-veil="0" aria-labelledby="gardens-title">
+      <div class="sticky sticky--left">
+        <article class="panel glass reveal">
+          <p class="eyebrow"><span class="num">03</span>The Award-Winning Gardens</p>
+          <h2 id="gardens-title">Garden of the Year. Clipped by hand for over thirty years.</h2>
+          <p>Behind you is the Pied Piper hedge, designed, created and still clipped by Judith Phillips. Ancient yews and cedars, a Greek temple-inspired rose garden and surprises at almost every turn earned Kentwell the Historic Houses Garden of the Year, Judges' Choice 2026.</p>
+          <div class="seasons" role="list" aria-label="The gardens through the year">
+            <div role="listitem"><span>Feb</span>Snowdrops &amp; aconites</div>
+            <div role="listitem"><span>Mar</span>Daffodils &amp; new lambs</div>
+            <div role="listitem"><span>May</span>Bluebells &amp; cowslips</div>
+            <div role="listitem"><span>Jun</span>Roses on the Moat Wall</div>
+          </div>
+          <div class="award-inline">
+            <img src="assets/img/award-garden-of-the-year-2026.png" alt="Historic Houses Garden of the Year Award, Judges' Choice 2026" width="92" height="74" loading="lazy">
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 · LIVING HISTORY · film 14.8s to 17.6s : the Temple rose garden -->
+    <section class="chapter chapter--living" id="living-history" data-v="14.8,17.55" data-veil="0.15" aria-labelledby="living-title">
+      <div class="sticky">
+        <div class="living">
+          <header class="living__head glass reveal">
+            <p class="eyebrow"><span class="num">04</span>Living History</p>
+            <h2 id="living-title">Not actors. A whole Tudor community.</h2>
+            <p>On Re-creation days, up to 200 living historians fill the house, gardens and farm. They talk, cook, brew and work as people of their time, and they will answer any question you have about life in 1553.</p>
+          </header>
+          <div class="living__track" data-track>
+            <figure class="card-img card-img--tall"><img src="assets/img/tudor-kitchen.webp" alt="A cook in Tudor dress works in the Great Kitchen as sunlight streams through the window" loading="lazy"><figcaption>The Great Kitchen</figcaption></figure>
+            <figure class="card-img"><img src="assets/img/recreation-courtyard.webp" alt="Costumed gentry stroll across the courtyard in front of the Hall" loading="lazy"><figcaption>Gentry in the courtyard</figcaption></figure>
+            <figure class="card-img card-img--tall"><img src="assets/img/tudor-archer-sm.webp" alt="A Tudor archer draws his longbow" loading="lazy"><figcaption>Archery on the green</figcaption></figure>
+            <figure class="card-img"><img src="assets/img/tudor-gossip-sm.webp" alt="Tudor women share food and conversation around a table" loading="lazy"><figcaption>Village gossip</figcaption></figure>
+            <figure class="card-img card-img--tall"><img src="assets/img/tudor-horse.webp" alt="A woman leads a horse and young rider along the drive with the Hall behind" loading="lazy"><figcaption>Life on the manor</figcaption></figure>
+            <figure class="card-img"><img src="assets/img/tudor-hands-on-sm.webp" alt="A living historian shows a child how to work with wool" loading="lazy"><figcaption>Hands-on crafts</figcaption></figure>
+            <figure class="card-img card-img--tall"><img src="assets/img/craft-wood-sm.webp" alt="A woodworker carves at his bench" loading="lazy"><figcaption>The craftsman's bench</figcaption></figure>
+            <blockquote class="living__quote glass">
+              <p>“There is nothing that I could have done in the classroom that could have brought history to life like this visit.”</p>
+              <cite>A visiting teacher</cite>
+            </blockquote>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 06 · WHAT'S ON · video holds behind a soft veil -->
+    <section class="section" id="whats-on" data-v="17.55,17.55" data-veil="1" aria-labelledby="whatson-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow"><span class="num">05</span>What's On</p>
+          <h2 id="whatson-title">A year of reasons to come back.</h2>
+          <p class="section__lede">From snowdrop walks to a Dickensian Christmas. Filter by month or by the kind of day you're after.</p>
+        </header>
+
+        <div class="filters glass reveal" role="group" aria-label="Filter events">
+          <div class="chips" role="radiogroup" aria-label="Event type" data-type-filter>
+            <button type="button" role="radio" aria-checked="true" data-value="all">All</button>
+            <button type="button" role="radio" aria-checked="false" data-value="living">Living history</button>
+            <button type="button" role="radio" aria-checked="false" data-value="family">Family</button>
+            <button type="button" role="radio" aria-checked="false" data-value="seasonal">Gardens &amp; seasons</button>
+            <button type="button" role="radio" aria-checked="false" data-value="schools">Schools</button>
+          </div>
+          <div class="months" role="radiogroup" aria-label="Month" data-month-filter></div>
+        </div>
+
+        <div class="events" data-events aria-live="polite"></div>
+        <p class="note">Months follow Kentwell's 2026 programme. 2027 dates are confirmed as they are announced; schools dates are already open for booking.</p>
+      </div>
+    </section>
+
+    <!-- 07 · PLAN YOUR VISIT -->
+    <section class="section" id="visit" data-v="17.55,17.55" data-veil="1" aria-labelledby="visit-title">
+      <div class="wrap visit">
+        <header class="section__head reveal">
+          <p class="eyebrow"><span class="num">06</span>Plan your visit</p>
+          <h2 id="visit-title">Everything you need, in one place.</h2>
+        </header>
+        <div class="visit__grid">
+          <div class="tabs glass reveal">
+            <div class="tabs__list" role="tablist" aria-label="Visitor information">
+              <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="true">Opening &amp; tickets</button>
+              <button role="tab" id="t-travel" aria-controls="p-travel" aria-selected="false" tabindex="-1">Getting here</button>
+              <button role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Accessibility</button>
+              <button role="tab" id="t-food" aria-controls="p-food" aria-selected="false" tabindex="-1">Food &amp; drink</button>
+              <button role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1">Good to know</button>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="p-tickets" aria-labelledby="t-tickets">
+              <h3>Opening &amp; tickets</h3>
+              <p>Re-creation events run on selected dates. On other open days the House, Gardens and Farm are open for quieter, unhurried visits. 2027 opening dates are published in What's On.</p>
+              <ul class="ticks">
+                <li>Book online and save the £2 charge for buying at the gate.</li>
+                <li>Discounted tickets for disabled visitors and carers.</li>
+                <li>Groups of 16 or more save 5%, and 31 or more save 10%.</li>
+                <li>Tickets can't be refunded or moved to other days, so please check opening before you travel.</li>
+              </ul>
+              <button class="btn btn--brick" type="button" data-open="book">Book tickets</button>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="p-travel" aria-labelledby="t-travel" hidden>
+              <h3>Getting here</h3>
+              <p>The visitor entrance is on the High Street, Long Melford, CO10 9BA. what3words: <strong>///september.remembers.raven</strong></p>
+              <ul class="ticks">
+                <li><strong>By car:</strong> free parking at the top of the Avenue, with accessible parking closer to the entrance.</li>
+                <li><strong>By train:</strong> Sudbury station is about 4 miles away.</li>
+                <li><strong>By bus:</strong> routes 41, 42, 43, 43A, 43B, X43 and 45 run between Sudbury and Bury St Edmunds via Long Melford.</li>
+              </ul>
+              <a class="btn btn--glass" href="https://www.google.com/maps/search/?api=1&amp;query=Kentwell+Hall+Long+Melford+CO10+9BA" target="_blank" rel="noopener">Open in Maps</a>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="p-access" aria-labelledby="t-access" hidden>
+              <h3>Accessibility</h3>
+              <ul class="ticks">
+                <li>Most of the gardens are reasonably accessible by wheelchair in good weather. Hard paths are best.</li>
+                <li>The House ground floor is on one level, with nine rooms before the grand staircase.</li>
+                <li>Three manual wheelchairs to borrow, first come first served. Call the shop on 01787 310207.</li>
+                <li>Motorised wheelchairs, scooters and pushchairs can't go inside the House.</li>
+                <li>Not sure about the House? Buy a Gardens Only ticket and see for yourself.</li>
+              </ul>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="p-food" aria-labelledby="t-food" hidden>
+              <h3>Food &amp; drink</h3>
+              <p>The Paddocks Tea Garden and Tearoom serve a changing seasonal menu with speciality teas and coffees, looking out over the parkland. Open until 15 minutes before closing. Card and cash welcome.</p>
+              <p>Bringing a picnic? There's a picnic area just outside the front gates with a view of the house.</p>
+            </div>
+            <div class="tabs__panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" hidden>
+              <h3>Good to know</h3>
+              <ul class="ticks">
+                <li>Assistance dogs only, because of the working farm.</li>
+                <li>No bikes or scooters in the Grade I listed gardens.</li>
+                <li>Photography welcome for personal use. No flash, tripods or selfie sticks in the House.</li>
+                <li>No smoking or vaping anywhere in the grounds.</li>
+                <li>Kentwell is privately owned and a Historic Houses member, so Historic Houses cards are welcome. It is not National Trust or English Heritage.</li>
+              </ul>
+            </div>
+          </div>
+          <aside class="visit__card glass reveal">
+            <img src="assets/img/food-sm.webp" alt="Fresh bread, fruit and salad laid out on a table by a leaded window" loading="lazy">
+            <div>
+              <p class="eyebrow">At a glance</p>
+              <dl class="glance">
+                <div><dt>Where</dt><dd>Long Melford, Suffolk CO10 9BA</dd></div>
+                <div><dt>Parking</dt><dd>Free, at the top of the Avenue</dd></div>
+                <div><dt>Allow</dt><dd>3 to 4 hours, or a full day on event days</dd></div>
+                <div><dt>Call</dt><dd><a href="tel:+441787310207">01787 310207</a></dd></div>
+              </dl>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- 08 · MEMBERSHIP -->
+    <section class="section" id="membership" data-v="17.55,17.55" data-veil="1" aria-labelledby="member-title">
+      <div class="wrap">
+        <header class="section__head section__head--split reveal">
+          <div>
+            <p class="eyebrow"><span class="num">07</span>Membership</p>
+            <h2 id="member-title">Come back all year.</h2>
+          </div>
+          <div class="seg glass" role="radiogroup" aria-label="Membership type" data-seg>
+            <button type="button" role="radio" aria-checked="true" data-value="single">Single</button>
+            <button type="button" role="radio" aria-checked="false" data-value="joint">Joint</button>
+            <button type="button" role="radio" aria-checked="false" data-value="child">Child</button>
+          </div>
+        </header>
+        <div class="plans">
+          <article class="plan glass reveal">
+            <p class="plan__tier">Silver</p>
+            <p class="plan__scope">Gardens &amp; Farm</p>
+            <p class="plan__price" data-price='{"single":"£35","joint":"£62.50","child":null}'><span>£35</span><small>per year</small></p>
+            <ul class="ticks">
+              <li>Unlimited garden and farm visits on general open days</li>
+              <li>Accompanying children always free</li>
+              <li>Members-only garden tours, days and talks</li>
+              <li>Reduced prices for garden plays, concerts and cinema</li>
+              <li>Seasonal I-Spy activity sheets for children</li>
+            </ul>
+            <a class="btn btn--glass btn--block" href="https://www.kentwell.co.uk/memberships" target="_blank" rel="noopener">Join Silver</a>
+          </article>
+          <article class="plan plan--feature glass reveal">
+            <p class="plan__badge">Includes the House</p>
+            <p class="plan__tier">Gold</p>
+            <p class="plan__scope">House, Gardens &amp; Farm</p>
+            <p class="plan__price" data-price='{"single":"£45","joint":"£80","child":"£20"}'><span>£45</span><small>per year</small></p>
+            <ul class="ticks">
+              <li>Unlimited House and garden visits on general open days</li>
+              <li>10% off special events, plays, concerts and cinema (excluding ScaresVille)</li>
+              <li>Members-only House and garden tours and talks</li>
+              <li>Extra exclusive ticket offers</li>
+              <li>Seasonal I-Spy activity sheets for children</li>
+            </ul>
+            <a class="btn btn--brick btn--block" href="https://www.kentwell.co.uk/memberships" target="_blank" rel="noopener">Join Gold</a>
+          </article>
+        </div>
+        <p class="note">Prices from kentwell.co.uk, plus a booking fee. Some members' events carry an extra charge.</p>
+      </div>
+    </section>
+
+    <!-- 09 · SCHOOLS, GROUPS & VENUE HIRE -->
+    <section class="section" id="groups" data-v="17.55,17.55" data-veil="1" aria-labelledby="groups-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <p class="eyebrow"><span class="num">08</span>Schools, Groups &amp; Venue Hire</p>
+          <h2 id="groups-title">Bring your people.</h2>
+        </header>
+        <div class="audiences">
+          <article class="aud glass reveal">
+            <figure><img src="assets/img/schools-sm.webp" alt="Children in Tudor dress sitting together against a brick wall" loading="lazy"></figure>
+            <div class="aud__body">
+              <h3>Schools &amp; home education</h3>
+              <p>A cross-curricular day meeting a whole Tudor community, from high gentry to the lesser sorts.</p>
+              <ul class="dates">
+                <li><span>Schools' Tudor Days · Midsummer</span><time datetime="2027-06-29">29 Jun to 2 Jul 2027</time></li>
+                <li><span>Schools' Tudor Days · Michaelmas</span><time datetime="2027-09-27">27 &amp; 28 Sep 2027</time></li>
+              </ul>
+              <div class="aud__actions">
+                <a class="btn btn--brick" href="https://www.kentwell.co.uk/schools" target="_blank" rel="noopener">Book a school day</a>
+                <button class="btn btn--ghost" type="button" data-open="enquire" data-topic="School visit">Ask a question</button>
+              </div>
+            </div>
+          </article>
+          <article class="aud glass reveal">
+            <figure><img src="assets/img/groups-sm.webp" alt="The Moat House framed by trees" loading="lazy"></figure>
+            <div class="aud__body">
+              <h3>Groups &amp; private tours</h3>
+              <p>Groups of 15 or more are welcomed with a talk by the owners. Groups of 25 or more can book a private owner-led tour of the House. Car rallies welcome too.</p>
+              <div class="aud__actions">
+                <button class="btn btn--brick" type="button" data-open="enquire" data-topic="Group visit">Plan a group visit</button>
+              </div>
+            </div>
+          </article>
+          <article class="aud glass reveal">
+            <figure><img src="assets/img/corporate-sm.webp" alt="A large corporate group gathered on the lawn at Kentwell" loading="lazy"></figure>
+            <div class="aud__body">
+              <h3>Venue hire &amp; filming</h3>
+              <p>History, grandeur and exclusivity for corporate events, hospitality and functions, plus a much-filmed location for TV, film and photography.</p>
+              <div class="aud__actions">
+                <button class="btn btn--brick" type="button" data-open="enquire" data-topic="Corporate event">Enquire about hire</button>
+                <button class="btn btn--ghost" type="button" data-open="enquire" data-topic="Filming &amp; photography">Filming</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10 · FINALE · film 17.6s to 20.0s : rising aerial over the parterre -->
+    <section class="chapter chapter--finale" id="finale" data-v="17.6,20" data-veil="0" aria-labelledby="finale-title">
+      <div class="sticky">
+        <div class="finale">
+          <h2 id="finale-title" class="finale__title reveal">Your visit begins<br>at the end of the <em>Avenue</em>.</h2>
+          <form class="newsletter glass reveal" novalidate data-newsletter>
+            <div>
+              <h3>Be first to hear about new dates</h3>
+              <p>Event announcements and seasonal highlights, a few times a year.</p>
+            </div>
+            <div class="newsletter__row">
+              <label class="sr-only" for="nl-email">Email address</label>
+              <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
+              <button class="btn btn--brick" type="submit">Sign up</button>
+            </div>
+            <p class="form-msg" role="status"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer glass-strong">
+    <div class="wrap footer__grid">
+      <div class="footer__brand">
+        <span class="logo-mark logo-mark--lg" role="img" aria-label="Kentwell Hall"></span>
+        <p>Kentwell Hall, Long Melford,<br>Suffolk CO10 9BA</p>
+        <p><a href="mailto:enquiries@kentwell.co.uk">enquiries@kentwell.co.uk</a><br><a href="tel:+441787310207">01787 310207</a></p>
+      </div>
+      <nav aria-label="Visit"><h4>Visit</h4><a href="#visit">Plan your visit</a><a href="#whats-on">What's On</a><a href="#membership">Membership</a><a href="https://checkout.beyonk.com/77lnugii/form/gift-voucher?experience=hw6ont8k" target="_blank" rel="noopener">Gift vouchers</a></nav>
+      <nav aria-label="Explore"><h4>Explore</h4><a href="#house">The House</a><a href="#gardens">The Gardens</a><a href="#living-history">Living History</a><a href="https://www.kentwell.co.uk/blog" target="_blank" rel="noopener">Blog</a></nav>
+      <nav aria-label="Work with us"><h4>Work with us</h4><a href="#groups">Schools &amp; Groups</a><a href="#groups">Venue Hire</a><a href="https://www.kentwell.co.uk/volunteer" target="_blank" rel="noopener">Volunteer</a><a href="https://www.kentwell.co.uk/vacancies" target="_blank" rel="noopener">Vacancies</a></nav>
+      <div class="footer__social">
+        <h4>Follow</h4>
+        <a href="https://www.instagram.com/kentwellhall" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://www.facebook.com/KentwellHall" target="_blank" rel="noopener">Facebook</a>
+        <a href="https://www.tiktok.com/@kentwell_hall" target="_blank" rel="noopener">TikTok</a>
+      </div>
+    </div>
+    <div class="wrap footer__base">
+      <p>© 2026 Kentwell Hall. All rights reserved.</p>
+      <p><a href="https://www.kentwell.co.uk/accessibility">Accessibility</a><a href="https://www.kentwell.co.uk/privacy">Privacy</a><a href="https://www.kentwell.co.uk/bookingterms">Booking terms</a><a href="https://www.kentwell.co.uk/cookies">Cookies</a></p>
+    </div>
+  </footer>
+
+  <!-- Mobile booking bar (thumb zone) -->
+  <div class="dock glass" data-dock>
+    <a class="btn btn--glass" href="#visit">Plan visit</a>
+    <button class="btn btn--brick" type="button" data-open="book">Book tickets</button>
+  </div>
+
+  <!-- Book sheet -->
+  <div class="sheet" id="book" role="dialog" aria-modal="true" aria-labelledby="book-title" hidden>
+    <div class="sheet__scrim" data-close></div>
+    <div class="sheet__panel glass-strong">
+      <button class="sheet__close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow">Book</p>
+      <h2 id="book-title">What would you like to book?</h2>
+      <div class="book-options">
+        <a class="book-opt" href="#whats-on" data-close><span class="book-opt__t">Events &amp; Re-creations</span><span class="book-opt__d">Living history days, seasonal and family events</span></a>
+        <a class="book-opt" href="https://www.kentwell.co.uk/generaladmisson" target="_blank" rel="noopener"><span class="book-opt__t">House, Gardens &amp; Farm</span><span class="book-opt__d">A quieter day exploring at your own pace</span></a>
+        <a class="book-opt" href="#membership" data-close><span class="book-opt__t">Membership</span><span class="book-opt__d">Unlimited visits from £35 a year</span></a>
+        <a class="book-opt" href="https://checkout.beyonk.com/77lnugii/form/gift-voucher?experience=hw6ont8k" target="_blank" rel="noopener"><span class="book-opt__t">Gift vouchers</span><span class="book-opt__d">Give a day at Kentwell</span></a>
+        <a class="book-opt" href="#groups" data-close><span class="book-opt__t">Schools &amp; groups</span><span class="book-opt__d">School days, group visits and private tours</span></a>
+      </div>
+      <p class="note">Secure booking by Beyonk. Save £2 per ticket compared with buying at the gate.</p>
+    </div>
+  </div>
+
+  <!-- Enquiry sheet -->
+  <div class="sheet" id="enquire" role="dialog" aria-modal="true" aria-labelledby="enq-title" hidden>
+    <div class="sheet__scrim" data-close></div>
+    <div class="sheet__panel glass-strong">
+      <button class="sheet__close" type="button" data-close aria-label="Close">×</button>
+      <p class="eyebrow">Enquiry</p>
+      <h2 id="enq-title">Tell us what you have in mind</h2>
+      <form class="form" novalidate data-enquiry>
+        <div class="field field--full">
+          <label for="f-topic">I'm enquiring about</label>
+          <select id="f-topic" name="topic" required>
+            <option>School visit</option><option>Home education day</option><option>Group visit</option><option>Private guided tour</option><option>Car rally</option><option>Corporate event</option><option>Filming &amp; photography</option><option>Something else</option>
+          </select>
+        </div>
+        <div class="field"><label for="f-name">Your name</label><input id="f-name" name="name" autocomplete="name" required></div>
+        <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required></div>
+        <div class="field"><label for="f-org">Organisation <span class="opt">(optional)</span></label><input id="f-org" name="org" autocomplete="organization"></div>
+        <div class="field"><label for="f-size">Group size <span class="opt">(approx.)</span></label><input id="f-size" name="size" inputmode="numeric"></div>
+        <div class="field field--full"><label for="f-date">Preferred dates <span class="opt">(optional)</span></label><input id="f-date" name="date" placeholder="e.g. late June 2027"></div>
+        <div class="field field--full"><label for="f-msg">Anything else we should know?</label><textarea id="f-msg" name="message" rows="3"></textarea></div>
+        <div class="field field--full field--check"><input id="f-consent" type="checkbox" name="consent" required><label for="f-consent">I'm happy for Kentwell to contact me about this enquiry.</label></div>
+        <div class="field--full form__foot">
+          <button class="btn btn--brick btn--lg" type="submit">Send enquiry</button>
+          <p class="form-msg" role="status"></p>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="assets/vendor/gsap.min.js" defer></script>
+  <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
+  <script src="assets/vendor/lenis.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+</body>
+</html>
