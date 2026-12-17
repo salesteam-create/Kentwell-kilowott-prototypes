@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=7.8">
+  <link rel="stylesheet" href="assets/css/main.css?v=8.1">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -24,11 +24,12 @@
     <div class="stage__grade"></div>
     <div class="stage__finale"></div>
     <div class="stage__mist" aria-hidden="true"></div>
+    <div class="stage__grain" aria-hidden="true"></div>
     <div class="stage__veil"></div>
   </div>
 
   <div class="loader" role="status" aria-live="polite">
-    <div class="loader__mark">K</div>
+    <span class="logo-mark loader__logo" role="img" aria-label="Kentwell"></span>
     <div class="loader__bar"><span></span></div>
     <p class="loader__label">Opening the gates</p>
   </div>
@@ -250,8 +251,7 @@
       <div class="wrap">
         <header class="section__head reveal">
           <h2 class="stitle stitle--rule stitle--center" id="whatson-title">What's on</h2>
-          <p class="section__sub">A year of reasons to come back.</p>
-          <p class="section__lede">From snowdrop walks to a Dickensian Christmas. Filter by month or by the kind of day you're after.</p>
+          <p class="section__lede">From snowdrop walks to a Dickensian Christmas.</p>
         </header>
 
         <div class="filters glass reveal" role="group" aria-label="Filter events">
@@ -279,7 +279,6 @@
       <div class="wrap visit">
         <header class="section__head reveal">
           <h2 class="stitle stitle--rule stitle--center" id="visit-title">Plan your visit</h2>
-          <p class="section__sub">Everything you need, in one place.</p>
         </header>
         <div class="visit__grid">
           <div class="visit__panel glass glass--smoke spot reveal">
@@ -334,7 +333,6 @@
       <div class="wrap">
         <header class="section__head reveal">
             <h2 class="stitle stitle--rule stitle--center" id="member-title">Membership</h2>
-          <p class="section__sub">Come back all year.</p>
           <div class="seg glass" role="radiogroup" aria-label="Membership type" data-seg>
             <button type="button" role="radio" aria-checked="true" data-value="single">Single</button>
             <button type="button" role="radio" aria-checked="false" data-value="joint">Joint</button>
@@ -381,7 +379,6 @@
       <div class="wrap">
         <header class="section__head reveal">
           <h2 class="stitle stitle--rule stitle--center" id="groups-title">Schools, groups &amp; venue hire</h2>
-          <p class="section__sub">Bring your people.</p>
         </header>
         <div class="audiences">
           <article class="aud glass reveal">
@@ -559,6 +556,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=7.8" defer></script>
+  <script src="assets/js/main.js?v=8.1" defer></script>
 </body>
 </html>

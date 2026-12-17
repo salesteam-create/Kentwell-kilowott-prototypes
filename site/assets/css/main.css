@@ -1106,3 +1106,130 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   display: flex; flex-direction: column; justify-content: center;
 }
 .has-hpan .hpan__track > .section > .wrap { width: 100%; transform-origin: 50% 50%; }
+
+/* =================================================================
+   PREMIUM PASS (one block, easy to remove)
+   1. Two surfaces only: smoky glass over the film, solid white cards
+   2. One type scale: display, card title, body, label
+   3. More breathing room
+   4. Slower, softer motion: masked photo unveils
+   5. Finishing touches: film grain, logo intro
+   ================================================================= */
+:root {
+  --t-display: clamp(2.2rem, 3.3vw, 3.3rem);
+  --t-title: clamp(1.45rem, 1.75vw, 1.8rem);
+  --t-body: 16px;
+  --t-small: 13px;
+  --paper-card: #fff;
+  --card-shadow: 0 30px 60px -36px rgba(10, 4, 3, .55), 0 2px 8px rgba(10, 4, 3, .06);
+  --slow: cubic-bezier(.16, 1, .3, 1);
+}
+
+/* ---- 1a. Smoky glass: the nav always uses it (no light frosted state) ---- */
+.nav.is-solid .nav__inner {
+  background: linear-gradient(180deg, rgba(52, 32, 27, .34), rgba(40, 24, 20, .44));
+  border-color: rgba(255, 255, 255, .2);
+  box-shadow: 0 18px 40px -28px rgba(10, 4, 3, .6), inset 0 1px 0 rgba(255, 255, 255, .1);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+}
+.nav.is-solid .logo-mark { background: #fff; }
+.nav.is-solid .nav__links a { color: #fff; }
+.nav.is-solid .nav__menu span:not(.sr-only) { background: #fff; }
+
+/* The What's on filter bar is a control on the dark background: smoky glass, light text */
+.section .filters.glass {
+  background: linear-gradient(180deg, rgba(52, 32, 27, .2), rgba(40, 24, 20, .3));
+  border: 1px solid rgba(255, 255, 255, .16); box-shadow: none;
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+}
+.filters .chips button, .filters .months button { color: rgba(255, 252, 246, .78); }
+.filters .chips button:hover, .filters .months button:hover { background: rgba(255, 255, 255, .08); color: #fff; }
+.filters .chips button[aria-checked="true"], .filters .months button[aria-checked="true"] { background: #fff; color: var(--oxblood); }
+
+/* Living history intro: plain text on the veil, no box */
+.living__lede.glass--smoke {
+  background: none; border: 0; box-shadow: none; padding: 0;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  font-size: var(--t-body); line-height: 1.65; color: rgba(255, 252, 246, .82); max-width: 40ch;
+}
+
+/* ---- 1b. Solid white: every content card, one colour, one shadow ---- */
+.section .glass:not(.glass--smoke):not(.filters), .section .event, .section .plan--feature,
+.hp.glass--smoke, .hg__counter.glass--smoke, .sheet__panel.glass-strong {
+  background: var(--paper-card); border-color: transparent; box-shadow: var(--card-shadow);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.section .plan--feature { box-shadow: var(--card-shadow), inset 0 3px 0 var(--brick); }
+.etile__date, .event__date, .why__award { background: var(--paper-card); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.dates li { background: var(--paper-card); }
+
+/* ---- 2. One type scale ---- */
+.stitle, .hp__title, .hp--wide .hp__title, .hp--history .hp__title, .finale .finale__title {
+  font-size: var(--t-display); line-height: 1.08; letter-spacing: -.02em;
+}
+.finale .finale__title { max-width: 14ch; }
+h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why__card h3, .etile h3, .plan__tier {
+  font-size: var(--t-title); line-height: 1.12; letter-spacing: -.015em;
+}
+.aud__body p, .story p:not(.kicker), .event p, .ch article p:not(.kicker), .hp__lead, .tabs__panel p, .acc__panel p {
+  font-size: var(--t-body); line-height: 1.65;
+}
+.section__lede, .section__sub { font-size: 17px; line-height: 1.6; }
+.note, .event__meta, .glance dt, .plan__scope, .dates li { font-size: var(--t-small); }
+/* Small links read like the buttons: sentence case */
+.event__cta a, .event__cta button { text-transform: none; letter-spacing: 0; font-size: 14px; }
+
+/* ---- 3. Breathing room ---- */
+.section { padding: clamp(130px, 15vw, 220px) 0 clamp(80px, 9vw, 140px); }
+.has-hpan .hpan .section { padding: clamp(90px, 12vw, 150px) 0 clamp(40px, 6vw, 80px); }
+.section__head { margin-bottom: clamp(44px, 5vw, 72px); }
+.section__lede { max-width: 52ch; margin-top: 18px; }
+.audiences, .events, .plans { gap: clamp(20px, 2vw, 32px); }
+.aud__body { padding: clamp(26px, 2.4vw, 36px); gap: 14px; }
+.story { padding: 22px 34px 22px 22px; gap: 32px; }
+.plan { padding: clamp(32px, 3vw, 44px); }
+.section .note { margin-top: 32px; }
+.events__more { margin-top: 36px; }
+@media (max-width: 820px) {
+  .section { padding: 110px 0 70px; }
+  .aud__body { padding: 24px; }
+  .story { padding: 16px; gap: 18px; }
+}
+
+/* ---- 4. Slower, softer motion ---- */
+.reveal { transform: translateY(40px); }
+.wr > span { transition-duration: 1.5s; transition-timing-function: var(--slow); transition-delay: calc(var(--w) * 90ms); }
+.wr-fade { transition: opacity 1.4s .35s, filter 1.4s .35s, transform 1.5s var(--slow) .35s; }
+/* Photos unveil through a mask that opens upward, settling from a slight zoom.
+   The container is watched; only the photo is masked (Chrome ignores fully masked targets). */
+.unv img { clip-path: inset(100% 0 0 0); scale: 1.14; transition: clip-path 1.6s var(--slow), scale 2.2s var(--slow), transform 1.4s var(--ease), opacity .9s var(--ease); }
+.unv.is-unveiled img { clip-path: inset(0 0 0 0); scale: 1; }
+.unv .etile__text, .unv .etile__date, .unv .etile__go { opacity: 0; transition: opacity 1s var(--slow) .55s; }
+.unv.is-unveiled .etile__text, .unv.is-unveiled .etile__date, .unv.is-unveiled .etile__go { opacity: 1; }
+.aud figure img, .etile img { transition: scale 2.2s var(--slow), transform 1.6s var(--slow); }
+.reduced .unv img { clip-path: none; scale: 1; }
+
+/* ---- 5a. Film grain over the film (very light, moves like real film) ---- */
+.stage__grain {
+  position: absolute; inset: -50%; width: 200%; height: 200%; z-index: 6; pointer-events: none;
+  opacity: .085; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 240px 240px;
+  animation: grain 0.9s steps(6) infinite;
+  will-change: transform;
+}
+@keyframes grain {
+  0% { transform: translate(0, 0); } 17% { transform: translate(-3%, 2%); } 33% { transform: translate(2%, -4%); }
+  50% { transform: translate(-4%, -1%); } 67% { transform: translate(3%, 3%); } 83% { transform: translate(-1%, 4%); } 100% { transform: translate(1%, -2%); }
+}
+.reduced .stage__grain { animation: none; }
+
+/* ---- 5b. Logo intro on a dark screen ---- */
+.loader { background: #120a08; gap: 26px; transition: opacity 1.1s var(--slow), visibility 1.1s; }
+.loader__logo { width: min(300px, 62vw); background: #fff; clip-path: inset(0 100% 0 0); animation: logo-in 1.6s var(--slow) .15s forwards; transition: transform 1.4s var(--slow), opacity 1s; }
+@keyframes logo-in { to { clip-path: inset(0 0 0 0); } }
+.loader.is-done .loader__logo { transform: scale(1.06); opacity: 0; }
+.loader__bar { width: 120px; background: rgba(255, 255, 255, .14); }
+.loader__bar span { background: rgba(255, 255, 255, .8); }
+.loader__label { font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255, 252, 246, .55); }
+.reduced .loader__logo { animation: none; clip-path: none; }

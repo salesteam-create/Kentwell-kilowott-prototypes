@@ -57,7 +57,7 @@
   gsap.registerPlugin(ScrollTrigger);
   let lenis = null;
   if (!reduced) {
-    lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.9, smoothWheel: true });
+    lenis = new Lenis({ lerp: 0.075, wheelMultiplier: 0.9, smoothWheel: true });
     lenis.on('scroll', ScrollTrigger.update);
     gsap.ticker.add((t) => lenis.raf(t * 1000));
     gsap.ticker.lagSmoothing(0);
@@ -261,7 +261,7 @@
 
     // Content reveals
     $$('.section .reveal').forEach((el) => {
-      gsap.to(el, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      gsap.to(el, { opacity: 1, y: 0, scale: 1, duration: 1.7, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 90%', once: true } });
     });
   } else {
     $$('.reveal').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
@@ -406,6 +406,23 @@
   monthsEl.innerHTML = `<button type="button" role="radio" aria-checked="true" data-value="-1">Any</button>` +
     MONTHS.map((m, i) => `<button type="button" role="radio" aria-checked="false" data-value="${i}" ${EVENTS.some((e) => e.m === i) ? '' : 'data-empty'} aria-label="${m}">${m}</button>`).join('');
 
+  // Photos unveil through a mask the first time they come into view
+  const unveilIO = (!reduced && 'IntersectionObserver' in window) ? new IntersectionObserver((entries) => entries.forEach((en) => {
+    if (!en.isIntersecting) return;
+    const el = en.target;
+    const idx = el.parentElement ? [...el.parentElement.children].indexOf(el) : 0;
+    setTimeout(() => el.classList.add('is-unveiled'), Math.max(0, idx % 4) * 110);
+    unveilIO.unobserve(el);
+  }), { threshold: 0.12, rootMargin: '0px 0px -6% 0px' }) : null;
+  function unveil(els) {
+    els.forEach((el) => {
+      if (!unveilIO) return;
+      el.classList.add('unv');
+      unveilIO.observe(el);
+    });
+  }
+  unveil($$('.aud figure, .story, .visit__photo'));
+
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function renderEvents() {
     const list = EVENTS.filter((e) => (fType === 'all' || e.type === fType) && (fMonth < 0 || e.m === fMonth));
@@ -438,7 +455,7 @@
       more.textContent = evExpanded ? 'Show fewer events' : `View all events (${list.length})`;
       more.setAttribute('aria-expanded', String(evExpanded));
     }
-    if (!reduced) gsap.from($$('.etile', eventsEl), { y: 20, opacity: 0, duration: 0.6, stagger: 0.05, ease: 'power2.out' });
+    unveil($$('.etile', eventsEl));
   }
   const bindRadio = (group, cb) => group.addEventListener('click', (e) => {
     const btn = e.target.closest('button[role="radio"]');
