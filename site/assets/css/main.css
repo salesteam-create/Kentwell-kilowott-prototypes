@@ -1050,3 +1050,16 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 .finale .finale__title { text-transform: none; letter-spacing: -.02em; line-height: 1.06; max-width: 12ch; font-size: clamp(2.6rem, 5.2vw, 5rem); }
 @media (max-width: 820px) { .finale .finale__title { font-size: clamp(2.2rem, 10vw, 3rem); } }
 .line-field label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
+
+/* House gallery glass: white frosted, not brown-tinted */
+.hp.glass--smoke {
+  background: linear-gradient(180deg, rgba(255, 255, 255, .16), rgba(255, 255, 255, .08));
+  border: 1px solid rgba(255, 255, 255, .34);
+  box-shadow: 0 30px 60px -36px rgba(20, 8, 6, .45), inset 0 1px 0 rgba(255, 255, 255, .3);
+  -webkit-backdrop-filter: blur(24px) saturate(1.1) brightness(.86); backdrop-filter: blur(24px) saturate(1.1) brightness(.86);
+  text-shadow: 0 1px 14px rgba(10, 6, 4, .35);
+}
+.hp.glass--smoke .hp__kicker, .hp.glass--smoke .hp__rows dt { color: #fff; }
+.hp.glass--smoke .hp__lead, .hp.glass--smoke .hp__rows dd, .hp.glass--smoke .hp__tags li { color: rgba(255, 255, 255, .9); }
+.hp.glass--smoke .hp__rows div, .hp.glass--smoke .hp__tags, .hp.glass--smoke .hp__tags li { border-color: rgba(255, 255, 255, .3); }
+.hg__counter.glass--smoke { background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .1)); border-color: rgba(255, 255, 255, .34); -webkit-backdrop-filter: blur(20px) brightness(.86); backdrop-filter: blur(20px) brightness(.86); }
