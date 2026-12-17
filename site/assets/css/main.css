@@ -146,6 +146,11 @@ body.is-content .stage__grade { opacity: 0; }
 .nav__menu span:nth-child(1) { top: 17px; } .nav__menu span:nth-child(2) { top: 25px; }
 .nav__menu[aria-expanded="true"] span:nth-child(1) { transform: translateY(4px) rotate(45deg); }
 .nav__menu[aria-expanded="true"] span:nth-child(2) { transform: translateY(-4px) rotate(-45deg); }
+.nav:not(.is-solid) .nav__inner {
+  background: rgba(40, 24, 20, .2); border-color: rgba(255, 255, 255, .24);
+  box-shadow: 0 18px 40px -28px rgba(20, 8, 6, .5), inset 0 1px 0 rgba(255, 255, 255, .12);
+  -webkit-backdrop-filter: blur(16px) saturate(1.2); backdrop-filter: blur(16px) saturate(1.2);
+}
 .nav:not(.is-solid) .logo-mark { background: #fff; }
 .nav:not(.is-solid) .nav__links a { color: #fff; text-shadow: 0 1px 12px rgba(20, 8, 6, .3); }
 .nav:not(.is-solid) .nav__menu span:not(.sr-only) { background: #fff; }
