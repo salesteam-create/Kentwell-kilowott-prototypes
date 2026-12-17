@@ -113,11 +113,18 @@
     gsap.to(veil, { opacity: v, duration: reduced ? 0 : 0.9, ease: 'power2.out' });
     document.body.classList.toggle('is-content', v > 0.5);
   };
-  $$('[data-veil]').forEach((sec) => {
+  // Each section boundary sets the veil explicitly: crossing it downwards applies this section's
+  // value, crossing it back up restores the previous section's. Content sections darken early
+  // (as soon as they enter view) so their light headings never sit on bright film.
+  const veilSecs = $$('[data-veil]');
+  veilSecs.forEach((sec, i) => {
     const v = parseFloat(sec.dataset.veil);
+    const prev = i ? parseFloat(veilSecs[i - 1].dataset.veil) : 0;
     ScrollTrigger.create({
-      trigger: sec, start: 'top 55%', end: 'bottom 55%',
-      onToggle: (self) => { if (self.isActive) setVeil(v); },
+      trigger: sec, start: v > 0.5 ? 'top 92%' : 'top 55%',
+      onEnter: () => setVeil(v),
+      onLeaveBack: () => setVeil(prev),
+      onRefresh: (self) => { if (self.progress > 0 || self.scroll() > self.start) setVeil(v); },
     });
   });
 
