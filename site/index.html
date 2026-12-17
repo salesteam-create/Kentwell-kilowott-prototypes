@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=4.6">
+  <link rel="stylesheet" href="assets/css/main.css?v=4.7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -280,13 +280,13 @@
           <p class="section__sub">Everything you need, in one place.</p>
         </header>
         <div class="visit__grid">
-          <div class="tabs glass reveal">
-            <div class="tabs__list" role="tablist" aria-label="Visitor information">
-              <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="true">Opening &amp; tickets</button>
-              <button role="tab" id="t-travel" aria-controls="p-travel" aria-selected="false" tabindex="-1">Getting here</button>
-              <button role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1">Accessibility</button>
-              <button role="tab" id="t-food" aria-controls="p-food" aria-selected="false" tabindex="-1">Food &amp; drink</button>
-              <button role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1">Good to know</button>
+          <div class="tabs glass glass--smoke reveal">
+            <div class="tabs__list" role="tablist" aria-orientation="vertical" aria-label="Visitor information">
+              <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="true"><span>01</span>Opening &amp; tickets</button>
+              <button role="tab" id="t-travel" aria-controls="p-travel" aria-selected="false" tabindex="-1"><span>02</span>Getting here</button>
+              <button role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1"><span>03</span>Accessibility</button>
+              <button role="tab" id="t-food" aria-controls="p-food" aria-selected="false" tabindex="-1"><span>04</span>Food &amp; drink</button>
+              <button role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1"><span>05</span>Good to know</button>
             </div>
             <div class="tabs__panel" role="tabpanel" id="p-tickets" aria-labelledby="t-tickets">
               <h3>Opening &amp; tickets</h3>
@@ -335,9 +335,9 @@
               </ul>
             </div>
           </div>
-          <aside class="visit__card glass reveal">
+          <aside class="visit__card reveal">
             <img src="assets/img/food-sm.webp" alt="Fresh bread, fruit and salad laid out on a table by a leaded window" loading="lazy">
-            <div>
+            <div class="visit__glance glass glass--smoke">
               <p class="eyebrow">At a glance</p>
               <dl class="glance">
                 <div><dt>Where</dt><dd>Long Melford, Suffolk CO10 9BA</dd></div>
@@ -577,6 +577,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=4.6" defer></script>
+  <script src="assets/js/main.js?v=4.7" defer></script>
 </body>
 </html>
