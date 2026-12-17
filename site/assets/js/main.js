@@ -97,9 +97,46 @@
     if (i === 0) ScrollTrigger.create({ trigger: sec, start: 'top top', onLeaveBack: () => { target = a; } });
   });
 
+  /* Shot changes dissolve through a quick blur instead of hard-cutting.
+     The film's cuts (found by scene detection) sit on the section boundaries. When the
+     scroll asks for a different shot, the film is held on its current shot while it blurs
+     and hazes over, the jump happens fully blurred, then the new shot sharpens in. */
+  const CUTS = [5.4, 8.533, 11.467, 14.733, 17.6];
+  const shotOf = (t) => CUTS.filter((c) => t >= c).length;
+  const shotRange = (n) => [n ? CUTS[n - 1] + 0.005 : 0, n < CUTS.length ? CUTS[n] - 0.06 : 99];
+  const mist = $('.stage__mist');
+  const fx = { k: 0 };
+  const applyFx = () => {
+    const k = fx.k;
+    video.style.filter = k > 0.001 ? `contrast(1.1) blur(${(k * 22).toFixed(2)}px) brightness(${(1 + k * 0.08).toFixed(3)})` : '';
+    video.style.transform = k > 0.001 ? `scale(${(1 + k * 0.05).toFixed(4)})` : '';
+    if (mist) mist.style.opacity = (k * 0.42).toFixed(3);
+  };
+  let shown = shotOf(target);
+  let cutting = false;
+
   gsap.ticker.add(() => {
     if (!video.duration) return;
-    current += (target - current) * (reduced ? 1 : 0.14);
+    let next = current + (target - current) * (reduced ? 1 : 0.14);
+    const want = shotOf(next);
+    if (want !== shown && !reduced) {
+      if (!cutting) {
+        cutting = true;
+        gsap.killTweensOf(fx);
+        gsap.to(fx, { k: 1, duration: 0.2, ease: 'power2.in', onUpdate: applyFx, onComplete: () => {
+          shown = shotOf(target);
+          current = target;
+          gsap.to(fx, { k: 0, duration: 0.55, ease: 'power2.out', onUpdate: applyFx, onComplete: () => { cutting = false; } });
+          cutting = false;
+        } });
+      }
+      // Hold on the current shot until the blur has covered it
+      const [lo, hi] = shotRange(shown);
+      next = Math.min(Math.max(next, lo), hi);
+    } else if (reduced) {
+      shown = want;
+    }
+    current = next;
     if (Math.abs(video.currentTime - current) > 0.012 && !video.seeking) {
       video.currentTime = Math.min(current, video.duration - 0.05);
     }

@@ -96,6 +96,13 @@ em { font-style: italic; }
 }
 .stage__finale { position: absolute; inset: 0; pointer-events: none; opacity: 0; transition: opacity .8s var(--ease); background: linear-gradient(90deg, rgba(30, 12, 10, .6) 0%, rgba(30, 12, 10, .42) 55%, rgba(30, 12, 10, .5) 100%); }
 body.is-finale .stage__finale { opacity: 1; }
+/* Haze that rises with the blur during a shot change */
+.stage__mist { position: absolute; inset: 0; pointer-events: none; opacity: 0;
+  background:
+    radial-gradient(60% 50% at 30% 60%, rgba(238, 234, 226, .9), transparent 70%),
+    radial-gradient(55% 45% at 72% 40%, rgba(232, 228, 220, .85), transparent 70%),
+    rgba(226, 222, 214, .45); }
+.stage__video { will-change: filter, transform; }
 .stage__veil {
   position: absolute; inset: 0; opacity: 0; pointer-events: none;
   /* Dark, softly blurred veil for the content sections: the film stays faintly visible */
