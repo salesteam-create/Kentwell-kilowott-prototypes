@@ -126,16 +126,16 @@
   --------------------------------------------------------------- */
   function introAnimation() {
     if (reduced) return;
-    gsap.from('.hero__word', { opacity: 0, letterSpacing: '.42em', duration: 2, ease: 'expo.out', delay: 0.1 });
-    gsap.from(['.hero__eyebrow', '.hero__tag'], { y: 18, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.45 });
-    gsap.from('.hcard', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.7 });
-    gsap.from(['.hero__foot', '.hero__social', '.rail'], { opacity: 0, duration: 1.4, ease: 'power2.out', delay: 1 });
+    gsap.from('.hero__word', { opacity: 0, letterSpacing: '.4em', duration: 2, ease: 'expo.out', delay: 0.1 });
+    gsap.from(['.hero__lede', '.hero__cta'], { y: 18, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.5 });
+    gsap.from('.hero__strip a', { y: 14, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.07, delay: 0.8 });
+    gsap.from('.rail', { opacity: 0, duration: 1.4, ease: 'power2.out', delay: 1 });
     gsap.from('.nav__inner', { y: -30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.2 });
   }
 
   if (!reduced) {
     // Hero copy lifts away as we walk through the gates
-    gsap.to('.hero, .hero__foot, .hero__social', {
+    gsap.to('.hero, .hero__strip', {
       y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
       scrollTrigger: { trigger: '#top', start: 'top top', end: '45% top', scrub: true },
     });
