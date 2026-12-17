@@ -181,7 +181,7 @@
     const letters = $$('.hero__word i');
     const mid = (letters.length - 1) / 2;
     const fs = parseFloat(getComputedStyle($('.hero__word')).fontSize);
-    gsap.set([...letters, '.hero__lede', '.hero__cta', '.hero__strip a', '.nav__inner'], { opacity: 0 });
+    gsap.set([...letters, '.hero__eyebrow', '.hero__lede', '.hero__cta', '.hero__strip a', '.nav__inner'], { opacity: 0 });
     document.documentElement.classList.add('is-intro');
     // Start two frames after the loader begins fading so layout work is out of the way
     requestAnimationFrame(() => requestAnimationFrame(() => {
@@ -192,7 +192,7 @@
       tl.fromTo(letters, { x: (i) => (i - mid) * fs * 0.2, opacity: 0 },
           { x: 0, opacity: 1, duration: 2.2, ease: 'expo.out', stagger: { each: 0.03, from: 'center' } }, 0.1)
         .fromTo('.nav__inner', { y: -30 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out' }, 0.2)
-        .fromTo(['.hero__lede', '.hero__cta'], { y: 18 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1 }, 0.6)
+        .fromTo(['.hero__eyebrow', '.hero__lede', '.hero__cta'], { y: 18 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.1 }, 0.6)
         .fromTo('.hero__strip a', { y: 14 }, { y: 0, opacity: 1, duration: 1.2, ease: 'expo.out', stagger: 0.07 }, 0.9)
     }));
   }
@@ -382,6 +382,7 @@
   const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
   const K = 'https://www.kentwell.co.uk';
   const EVENTS = [
+    { t: 'House, Gardens & Farm', m: -1, allYear: true, type: 'seasonal', img: 'aerial', d: 'On non-event days the House, gardens and rare breed farm open for calm, unhurried visits.', status: 'open', date: 'non-event days', url: K + '/generaladmisson' },
     { t: 'Snowdrops', m: 1, type: 'seasonal', img: 'garden-door', d: 'Winter walks as carpets of snowdrops and the last yellow aconites light up the woods.', status: 'soon' },
     { t: 'Lambs & Spring Bulbs', m: 2, type: 'family', img: 'lambs', d: 'Newborn lambs in the paddocks and massed daffodils. You might even see a lamb being born.', status: 'soon' },
     { t: 'Easter', m: 3, type: 'family', img: 'easter', d: 'Egg hunts, egg-themed challenges and the lambing pens, with Tudors in the House and grounds.', status: 'soon', url: K + '/easter' },
@@ -425,7 +426,7 @@
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   function renderEvents() {
-    const list = EVENTS.filter((e) => (fType === 'all' || e.type === fType) && (fMonth < 0 || e.m === fMonth));
+    const list = EVENTS.filter((e) => (fType === 'all' || e.type === fType) && (fMonth < 0 || e.m === fMonth || e.allYear));
     if (!list.length) {
       eventsEl.innerHTML = `<p class="empty">Nothing in ${esc(MONTHS[fMonth])} yet for this filter. Sign up below and we'll tell you when dates are announced.</p>`;
       return;
@@ -444,7 +445,7 @@
           <p>${e.status === 'open' ? `Booking open · ${esc(e.date)}` : label[e.type]}</p>
         </div>
         <span class="etile__go"><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></span>
-        <span class="etile__date">${MONTHS[e.m]} 2027</span>
+        <span class="etile__date">${e.allYear ? 'All year' : MONTHS[e.m] + ' 2027'}</span>
         ${e.status === 'open'
           ? `<a class="etile__hit" href="${e.url}" target="_blank" rel="noopener" aria-label="${esc(e.t)}: book now"></a>`
           : `<button class="etile__hit" type="button" data-notify="${esc(e.t)}" aria-label="${esc(e.t)}: tell me when dates are out"></button>`}

@@ -1233,3 +1233,15 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
 .loader__bar span { background: rgba(255, 255, 255, .8); }
 .loader__label { font-size: 12px; letter-spacing: 0; text-transform: none; color: rgba(255, 252, 246, .55); }
 .reduced .loader__logo { animation: none; clip-path: none; }
+
+/* 50+ years line above the hero title */
+.hero__eyebrow { display: inline-flex; align-items: center; gap: 14px; margin-bottom: 14px; font-size: 13px; font-weight: 600; letter-spacing: 0; color: rgba(255, 252, 246, .92); text-shadow: 0 1px 14px rgba(0, 0, 0, .45); }
+.hero__eyebrow::before, .hero__eyebrow::after { content: ""; width: 28px; height: 1px; background: rgba(255, 255, 255, .55); }
+@media (max-width: 820px) { .hero__eyebrow { font-size: 12px; gap: 10px; } .hero__eyebrow::before, .hero__eyebrow::after { width: 18px; } }
+/* Footer social: brand logos in place of names */
+.footer .social { display: flex; gap: 10px; flex-wrap: wrap; }
+.footer .social__a { display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border-radius: 50%; border: 1px solid rgba(58, 14, 14, .18); color: var(--ink); transition: background .35s var(--slow), color .35s, border-color .35s, translate .45s var(--slow); }
+.footer .social__a svg { width: 18px; height: 18px; }
+.footer .social__a:hover { background: var(--brick); color: #fff; border-color: var(--brick); translate: 0 -2px; }
+@media (min-width: 1101px) { .footer__grid { grid-template-columns: 1.45fr repeat(3, 1fr) 1.2fr; } .footer .social { flex-wrap: nowrap; } }
+@media (max-width: 1100px) { .footer__grid > :has(.social) { grid-column: 1 / -1; } }
