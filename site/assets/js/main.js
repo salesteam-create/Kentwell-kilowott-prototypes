@@ -317,7 +317,7 @@
       },
     });
     gsap.fromTo('[data-hg]', { x: () => innerWidth * 0.12 }, { x: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
-    gsap.fromTo(['.hg__counter', '.hg__track'], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
+    gsap.fromTo(['.hg__counter', ...hgPanels], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
     $$('.hp img', hgTrack).forEach((img) => gsap.fromTo(img, { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: true } }));
   }
   const hgGo = (i) => {

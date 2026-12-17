@@ -1026,3 +1026,27 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .carousel .carousel__dots button[aria-current="true"] { width: 38px; }
 }
 
+
+/* House gallery: solid cards become smoky glass, matching the rest of the site */
+.hp.glass--smoke { background: linear-gradient(180deg, rgba(44, 28, 24, .42), rgba(30, 18, 15, .54)); border: 1px solid rgba(255, 255, 255, .2); color: var(--ink); text-shadow: none; }
+.hp.glass--smoke .hp__kicker { color: #F2C3B3; }
+.hp.glass--smoke .hp__lead { color: var(--ink-2); }
+.hp.glass--smoke .hp__rows div { border-top-color: rgba(255, 255, 255, .18); }
+.hp.glass--smoke .hp__rows dt { color: #F2C3B3; }
+.hp.glass--smoke .hp__rows dd { color: var(--ink-2); }
+.hp.glass--smoke .hp__tags { border-top-color: rgba(255, 255, 255, .18); }
+.hp.glass--smoke .hp__tags li { border-bottom-color: rgba(255, 255, 255, .18); color: var(--ink-2); }
+
+/* History: big aerial photo across the top, story and timeline beneath */
+.hp--history { width: min(58vw, 1020px); grid-template-columns: 1fr minmax(240px, .9fr); grid-template-rows: minmax(0, 1fr) auto; align-items: end; row-gap: clamp(22px, 3.2vh, 36px); }
+.hp--history .hp__hero { grid-column: 1 / -1; height: 100%; min-height: 0; }
+.hp--history .hp__title { font-size: clamp(1.7rem, 2.4vw, 2.6rem); }
+@media (max-width: 820px) {
+  .hp--history { width: 84vw; grid-template-columns: 1fr; grid-template-rows: minmax(0, 1fr) auto; }
+  .hp--history .hp__rows { display: none; }
+}
+
+/* Finale heading: sentence case, tight spacing like the other section titles */
+.finale .finale__title { text-transform: none; letter-spacing: -.02em; line-height: 1.06; max-width: 12ch; font-size: clamp(2.6rem, 5.2vw, 5rem); }
+@media (max-width: 820px) { .finale .finale__title { font-size: clamp(2.2rem, 10vw, 3rem); } }
+.line-field label { text-transform: none; letter-spacing: 0; font-size: 13px; font-weight: 600; }
