@@ -338,7 +338,8 @@
   hgNext.addEventListener('click', () => hgGo(hgIdx + 1));
 
   // Finale grade
-  ScrollTrigger.create({ trigger: '#finale', start: 'top 40%', end: 'max', onToggle: (st) => document.body.classList.toggle('is-finale', st.isActive) });
+  // The finale shade stays on from the form all the way to the footer; it only lifts when scrolling back up
+  ScrollTrigger.create({ trigger: '#finale', start: 'top 40%', onEnter: () => document.body.classList.add('is-finale'), onLeaveBack: () => document.body.classList.remove('is-finale'), onRefresh: (st) => document.body.classList.toggle('is-finale', st.scroll() > st.start) });
 
   /* ---------------------------------------------------------------
      5. Nav, menu and dock
