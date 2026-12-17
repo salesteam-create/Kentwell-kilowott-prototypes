@@ -135,6 +135,7 @@
 
   if (!reduced) {
     // Hero copy lifts away as we walk through the gates
+    gsap.to('.hero__haze', { autoAlpha: 0, ease: 'none', scrollTrigger: { trigger: '#top', start: '10% top', end: '45% top', scrub: true } });
     gsap.to('.hero, .hero__strip', {
       y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
       scrollTrigger: { trigger: '#top', start: 'top top', end: '45% top', scrub: true },
