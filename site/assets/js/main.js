@@ -158,7 +158,7 @@
     const v = parseFloat(sec.dataset.veil);
     const prev = i ? parseFloat(veilSecs[i - 1].dataset.veil) : 0;
     ScrollTrigger.create({
-      trigger: sec, start: v > 0.5 ? 'top 92%' : 'top 55%',
+      trigger: sec, start: v > 0.9 ? 'top 92%' : v > 0 ? 'top 70%' : 'top 55%',
       onEnter: () => setVeil(v),
       onLeaveBack: () => setVeil(prev),
       onRefresh: (self) => { if (self.progress > 0 || self.scroll() > self.start) setVeil(v); },
