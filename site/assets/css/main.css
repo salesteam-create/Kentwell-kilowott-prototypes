@@ -223,7 +223,14 @@ main { position: relative; z-index: 1; }
 .hero__word {
   display: block; font-family: var(--serif); font-weight: 500; text-transform: uppercase;
   font-size: clamp(2.6rem, 5.4vw, 5.2rem); letter-spacing: .22em; margin-right: -.22em;
-  text-shadow: 0 2px 30px rgba(20, 8, 6, .35);
+  color: #fffdf8;
+  /* Soft luminous glow: tight bright edge, then a wide warm halo */
+  text-shadow:
+    0 0 2px rgba(255, 255, 255, .9),
+    0 0 8px rgba(255, 255, 255, .65),
+    0 0 18px rgba(255, 252, 244, .45),
+    0 0 36px rgba(255, 246, 230, .32),
+    0 0 72px rgba(255, 240, 220, .22);
 }
 .hero__lede { max-width: 470px; margin-top: 16px; font-size: clamp(.95rem, 1.15vw, 1.05rem); line-height: 1.55; color: rgba(255, 255, 255, .92); text-shadow: 0 1px 14px rgba(20, 8, 6, .45); }
 .hero__cta { margin-top: 24px; }
