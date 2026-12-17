@@ -107,7 +107,7 @@
      The film's cuts (found by scene detection) sit on the section boundaries. When the
      scroll asks for a different shot, the film is held on its current shot while it blurs
      and hazes over, the jump happens fully blurred, then the new shot sharpens in. */
-  const CUTS = [5.4, 8.533, 11.467, 14.733, 17.6];
+  const CUTS = [5.4, 8.52, 11.48, 14.76, 17.56];
   const shotOf = (t) => CUTS.filter((c) => t >= c).length;
   const shotRange = (n) => [n ? CUTS[n - 1] + 0.005 : 0, n < CUTS.length ? CUTS[n] - 0.06 : 99];
   const mist = $('.stage__mist');
