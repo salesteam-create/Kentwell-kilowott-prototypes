@@ -1330,3 +1330,59 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
 .footer--scene::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 26vh; pointer-events: none; background: linear-gradient(180deg, rgba(18, 10, 8, 0), rgba(18, 10, 8, .7) 60%, var(--f-bg)); }
 .fscene__quote::before { content: ""; position: absolute; z-index: -1; left: 50%; top: 50%; width: min(760px, 92vw); height: 200%; transform: translate(-50%, -50%); background: radial-gradient(ellipse at 50% 50%, rgba(18, 10, 8, .5), rgba(18, 10, 8, 0) 68%); }
 .fscene__quote figcaption { color: rgba(255, 252, 246, .82); }
+/* Footer seam: the fade into the photo has a fixed length, so it stays soft on short screens too */
+.fscene {
+  -webkit-mask: linear-gradient(180deg, transparent 0, transparent 3vh, rgba(0,0,0,.22) 12vh, rgba(0,0,0,.6) 21vh, #000 30vh, #000 calc(100% - 22vh), rgba(0,0,0,.45) calc(100% - 9vh), transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, transparent 3vh, rgba(0,0,0,.22) 12vh, rgba(0,0,0,.6) 21vh, #000 30vh, #000 calc(100% - 22vh), rgba(0,0,0,.45) calc(100% - 9vh), transparent 100%);
+  min-height: max(50svh, 380px);
+}
+.fscene::before { background:
+  linear-gradient(180deg, rgba(18, 10, 8, .85) 0, rgba(18, 10, 8, .35) 18vh, rgba(18, 10, 8, 0) 34vh),
+  radial-gradient(ellipse 75% 85% at 50% 55%, rgba(18, 10, 8, 0) 45%, rgba(18, 10, 8, .55) 100%); }
+/* Footer: no dark layer between the film and the photo. The top of the footer is see-through,
+   so the Hall photo melts straight into the film as it comes up; dark only under the links. */
+.footer--scene { background: linear-gradient(180deg, rgba(18, 10, 8, 0) 0, rgba(18, 10, 8, 0) 42%, var(--f-bg) 68%); }
+.footer--scene::before { display: none; }
+.fscene::before { background: radial-gradient(ellipse 80% 90% at 50% 60%, rgba(18, 10, 8, 0) 55%, rgba(18, 10, 8, .4) 100%); }
+.fscene {
+  -webkit-mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.15) 8vh, rgba(0,0,0,.5) 18vh, rgba(0,0,0,.85) 28vh, #000 36vh, #000 calc(100% - 22vh), rgba(0,0,0,.45) calc(100% - 9vh), transparent 100%);
+  mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.15) 8vh, rgba(0,0,0,.5) 18vh, rgba(0,0,0,.85) 28vh, #000 36vh, #000 calc(100% - 22vh), rgba(0,0,0,.45) calc(100% - 9vh), transparent 100%);
+}
+/* Footer panel: white, not dark. The photo melts into the film at the top and into white at the bottom. */
+.footer--scene { --f-bg: #fff; color: var(--ink-2); background: linear-gradient(180deg, rgba(255, 255, 255, 0) 0, rgba(255, 255, 255, 0) 40%, #fff 66%); }
+.fscene { margin-bottom: -7vh; }
+.fscene::before { background: none; }
+.footer__panel::before { background: radial-gradient(ellipse at 50% 45%, rgba(255, 255, 255, .7), rgba(255, 255, 255, 0) 70%); }
+.footer__crest .logo-mark { background: var(--oxblood); }
+.footer__crest p { color: var(--ink-2); }
+.footer__crest::before, .footer__crest::after { background: linear-gradient(90deg, rgba(58, 14, 14, 0), rgba(58, 14, 14, .2)); }
+.footer__cols > * { border-left-color: rgba(58, 14, 14, .12); }
+.footer--scene h4 { color: var(--ink-3); }
+.footer--scene nav a { color: var(--ink); }
+.footer--scene nav a:hover { color: var(--brick); }
+.footer__contact p { color: var(--ink-2); }
+.footer__contact a { color: var(--ink); border-bottom-color: rgba(58, 14, 14, .25); }
+.footer__contact a:hover { color: var(--brick); border-color: var(--brick); }
+.footer--scene .social__a { border-color: rgba(58, 14, 14, .18); color: var(--ink); }
+.footer--scene .social__a:hover { background: var(--brick); color: #fff; border-color: var(--brick); }
+.footer--scene .footer__base { border-top-color: rgba(58, 14, 14, .12); color: var(--ink-3); }
+.footer--scene .footer__base a { color: var(--ink-2); }
+.footer--scene .footer__base a:hover { color: var(--brick); }
+/* White panel: solid white under the links, fading softly up into the photo (the film never shows through) */
+.footer--scene { background: none; }
+.fscene {
+  -webkit-mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.15) 8vh, rgba(0,0,0,.5) 18vh, rgba(0,0,0,.85) 28vh, #000 36vh);
+  mask: linear-gradient(180deg, transparent 0, rgba(0,0,0,.15) 8vh, rgba(0,0,0,.5) 18vh, rgba(0,0,0,.85) 28vh, #000 36vh);
+}
+.footer__panel { background: #fff; }
+.footer__panel::before {
+  left: 0; right: 0; width: auto; transform: none; top: auto; bottom: 100%; height: 30vh; z-index: 0;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0), rgba(255, 255, 255, .55) 45%, rgba(255, 255, 255, .9) 78%, #fff);
+}
+.footer--scene .footer__panel { max-width: none; padding-left: 0; padding-right: 0; }
+.footer__panel > * { max-width: 1600px; margin-left: auto; margin-right: auto; padding-left: var(--pad); padding-right: var(--pad); position: relative; z-index: 1; }
+.footer__crest { margin-top: -12vh; }
+.footer__crest::before { left: var(--pad); width: calc(50% - 170px - var(--pad)); }
+.footer__crest::after { right: var(--pad); width: calc(50% - 170px - var(--pad)); }
+.footer--scene .footer__base { margin-left: max(var(--pad), calc((100% - 1600px) / 2 + var(--pad))); margin-right: max(var(--pad), calc((100% - 1600px) / 2 + var(--pad))); padding-left: 0; padding-right: 0; }
+.fscene { margin-bottom: 0; }
