@@ -1063,3 +1063,20 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 .hp.glass--smoke .hp__lead, .hp.glass--smoke .hp__rows dd, .hp.glass--smoke .hp__tags li { color: rgba(255, 255, 255, .9); }
 .hp.glass--smoke .hp__rows div, .hp.glass--smoke .hp__tags, .hp.glass--smoke .hp__tags li { border-color: rgba(255, 255, 255, .3); }
 .hg__counter.glass--smoke { background: linear-gradient(180deg, rgba(255, 255, 255, .18), rgba(255, 255, 255, .1)); border-color: rgba(255, 255, 255, .34); -webkit-backdrop-filter: blur(20px) brightness(.86); backdrop-filter: blur(20px) brightness(.86); }
+
+/* House gallery cards: solid white, dark text (no glass) */
+.hp.glass--smoke {
+  --ink: #2A1816; --ink-2: #5A4642; --ink-3: #7D6A65; --line: rgba(58, 14, 14, .12);
+  background: #fff; border: 0; color: var(--ink); text-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  box-shadow: 0 30px 60px -36px rgba(20, 8, 6, .45);
+}
+.hp.glass--smoke .hp__kicker, .hp.glass--smoke .hp__rows dt { color: var(--brick); }
+.hp.glass--smoke .hp__lead, .hp.glass--smoke .hp__rows dd, .hp.glass--smoke .hp__tags li { color: var(--ink-2); }
+.hp.glass--smoke .hp__rows div, .hp.glass--smoke .hp__tags, .hp.glass--smoke .hp__tags li { border-color: var(--line); }
+.hg__counter.glass--smoke {
+  --ink: #2A1816; --ink-3: #7D6A65;
+  background: #fff; border-color: transparent; color: var(--ink); text-shadow: none;
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+}
+.hg__counter.glass--smoke .hg__arrow { color: var(--ink); }
