@@ -273,7 +273,7 @@
     reasons.forEach((li, i) => li.classList.toggle('is-active', i === idx));
     stackCards.forEach((c, i) => { const o = i - idx; c.dataset.o = o < 0 ? 'p' : o > 2 ? 'h' : String(o); });
     rNum.textContent = String(idx + 1).padStart(2, '0');
-    rBar.style.width = ((idx + 1) / reasons.length) * 100 + '%';
+    if (rBar) rBar.style.width = ((idx + 1) / reasons.length) * 100 + '%';
   };
   setReason(0);
   ScrollTrigger.create({

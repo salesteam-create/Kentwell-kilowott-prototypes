@@ -1026,10 +1026,3 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .carousel .carousel__dots button[aria-current="true"] { width: 38px; }
 }
 
-/* Five reasons: full-section dark blur (matches Living history), replaces the U-shaped haze.
-   It fades in with the chapter and fades out as you scroll on, so the house shows through again. */
-.chapter--reasons .chaze {
-  background: linear-gradient(180deg, rgba(14, 10, 9, .56), rgba(14, 10, 9, .64));
-  -webkit-backdrop-filter: blur(10px) saturate(.95); backdrop-filter: blur(10px) saturate(.95);
-  -webkit-mask: none; mask: none;
-}
