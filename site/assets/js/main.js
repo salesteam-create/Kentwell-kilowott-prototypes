@@ -152,14 +152,19 @@
     $$('.chapter [data-ch]').forEach((ch) => {
       const sec = ch.closest('.chapter');
       const title = $('.stitle', ch);
-      const parts = [...ch.children].filter((c) => c !== title);
-      const cards = $$('.glass', ch);
+      // Fade the leaf elements, never a container of glass: a parent with opacity < 1
+      // stops Chrome blurring the film behind the glass, so the blur would vanish early.
+      const leaves = [...ch.children].filter((c) => c !== title).flatMap((c) => [...c.children]);
+      const cards = leaves.filter((el) => el.classList.contains('glass'));
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 } })
         .fromTo(title, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0)
-        .fromTo(parts, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.04)
+        .fromTo(leaves, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power2.out' }, 0.04)
+        .fromTo(ch, { y: 50 }, { y: 0, duration: 0.2, ease: 'power2.out' }, 0.04)
         .fromTo(cards, { y: 40 }, { y: 0, duration: 0.24, ease: 'power2.out' }, 0.06)
         .to(ch, { duration: 0.56 })
-        .to(ch, { autoAlpha: 0, y: -40, duration: 0.2, ease: 'power1.in' });
+        .addLabel('out')
+        .to([title, ...leaves], { autoAlpha: 0, duration: 0.2, ease: 'power1.in' }, 'out')
+        .to(ch, { y: -40, duration: 0.2, ease: 'power1.in' }, 'out');
     });
 
     // Living history: horizontal walk through the re-creations
@@ -169,8 +174,8 @@
     const dist = () => Math.max(0, track.scrollWidth - innerWidth);
     gsap.timeline({ scrollTrigger: { trigger: living, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true } })
       .to(track, { x: () => -dist(), ease: 'none' }, 0);
-    gsap.fromTo(head, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: living, start: 'top 70%', end: 'top 10%', scrub: true } });
-    gsap.fromTo(track, { autoAlpha: 0 }, { autoAlpha: 1, scrollTrigger: { trigger: living, start: 'top 60%', end: 'top 10%', scrub: true } });
+    gsap.fromTo([...head.children], { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: living, start: 'top 70%', end: 'top 10%', scrub: true } });
+    gsap.fromTo([...track.children], { autoAlpha: 0 }, { autoAlpha: 1, scrollTrigger: { trigger: living, start: 'top 60%', end: 'top 10%', scrub: true } });
     $$('.tcard img', track).forEach((img) => {
       gsap.to(img, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: living, start: 'top top', end: 'bottom bottom', scrub: true } });
     });
@@ -241,7 +246,8 @@
         onUpdate: (self) => hgSet(hgActive(-hgDist() * self.progress)),
       },
     });
-    gsap.fromTo('[data-hg]', { autoAlpha: 0, x: () => innerWidth * 0.12 }, { autoAlpha: 1, x: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
+    gsap.fromTo('[data-hg]', { x: () => innerWidth * 0.12 }, { x: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
+    gsap.fromTo(['.hg__counter', '.hg__track'], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
     $$('.hp img', hgTrack).forEach((img) => gsap.fromTo(img, { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: true } }));
   }
   const hgGo = (i) => {
