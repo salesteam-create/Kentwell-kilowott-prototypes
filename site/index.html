@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=4.8">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.3">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -132,9 +132,9 @@
       <div class="sticky">
         <div class="hg" data-hg>
           <div class="hg__counter glass glass--smoke" aria-hidden="false">
-            <button type="button" class="hg__arrow" data-hg-prev aria-label="Previous room">‹</button>
+            <button type="button" class="hg__arrow" data-hg-prev aria-label="Previous room"><span class="arw arw--prev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
             <p><b data-hg-num>01</b> / 05 <span data-hg-label>The House</span></p>
-            <button type="button" class="hg__arrow" data-hg-next aria-label="Next room">›</button>
+            <button type="button" class="hg__arrow" data-hg-next aria-label="Next room"><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
           </div>
           <div class="hg__track" data-hg-track>
 
@@ -144,7 +144,7 @@
                 <p class="hp__kicker">01 · The House</p>
                 <h2 class="hp__title" id="house-title">One of England's earliest brick houses</h2>
                 <p class="hp__lead">Still a family home, five centuries on.</p>
-                <div class="hp__actions"><a class="btn btn--light btn--sm" href="#visit">Plan your visit</a><span class="hp__hint">Scroll to step inside <i aria-hidden="true">→</i></span></div>
+                <div class="hp__actions"><a class="btn btn--light btn--sm" href="#visit">Plan your visit</a><span class="hp__hint">Scroll to step inside <span class="arw arw--bare" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></span></div>
               </div>
             </article>
 
@@ -204,21 +204,24 @@
         <div class="ch why" data-ch>
           <h2 class="stitle stitle--rule" id="gardens-title">The Gardens</h2>
           <div class="why__grid">
-            <article class="why__card glass glass--smoke">
-              <p class="kicker">Garden of the Year · Judges' Choice 2026</p>
-              <h3>Clipped by hand for over thirty years.</h3>
-              <p>Behind you is the Pied Piper hedge, designed, created and still clipped by Judith Phillips. Ancient yews and cedars, a Greek temple-inspired rose garden and surprises at almost every turn.</p>
-              <div class="seasons" role="list" aria-label="The gardens through the year">
-                <div role="listitem"><span>Feb</span>Snowdrops</div>
-                <div role="listitem"><span>Mar</span>Daffodils</div>
-                <div role="listitem"><span>May</span>Bluebells</div>
-                <div role="listitem"><span>Jun</span>Roses</div>
+            <article class="why__card glass glass--smoke spot">
+              <div class="why__badge">
+                <img src="assets/img/award-garden-of-the-year-2026.png" alt="" width="84" height="67" loading="lazy">
+                <p class="kicker">Garden of the Year<span>Judges' Choice 2026</span></p>
               </div>
-              <a class="btn btn--brick btn--sm" href="#whats-on">See the season</a>
+              <h3>Clipped by hand for over thirty years.</h3>
+              <p class="why__lede">The Pied Piper hedge, still shaped by Judith Phillips, among ancient yews, cedars and a temple-inspired rose garden.</p>
+              <ol class="bloom" aria-label="The gardens through the year">
+                <li><span>Feb</span>Snowdrops</li>
+                <li><span>Mar</span>Daffodils</li>
+                <li><span>May</span>Bluebells</li>
+                <li><span>Jun</span>Roses</li>
+              </ol>
+              <a class="linkarrow" href="#whats-on"><span>See the season</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></a>
             </article>
             <figure class="why__img">
               <img src="assets/img/walled-garden.webp" alt="The Walled Garden with an urn among lavender and clipped hedges" loading="lazy">
-              <img class="why__award" src="assets/img/award-garden-of-the-year-2026.png" alt="Historic Houses Garden of the Year Award, Judges' Choice 2026" width="84" height="67" loading="lazy">
+              <figcaption class="why__cap">The Walled Garden</figcaption>
             </figure>
           </div>
         </div>
@@ -234,13 +237,13 @@
             <p class="living__lede glass glass--smoke">Not actors. A whole Tudor community of up to 200 living historians who will answer any question about life in 1553.</p>
           </header>
           <div class="living__track" data-track>
-            <figure class="tcard"><img src="assets/img/tudor-kitchen.webp" alt="A cook in Tudor dress works in the Great Kitchen as sunlight streams through the window" loading="lazy"><figcaption><span><b>The Great Kitchen</b><small>Tudor Midsummer</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/recreation-courtyard.webp" alt="Costumed gentry stroll across the courtyard in front of the Hall" loading="lazy"><figcaption><span><b>Gentry in the courtyard</b><small>Through the Ages</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/tudor-archer.webp" alt="A Tudor archer draws his longbow" loading="lazy"><figcaption><span><b>Archery on the green</b><small>Hands-On History</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/tudor-gossip.webp" alt="Tudor women share food and conversation around a table" loading="lazy"><figcaption><span><b>Village gossip</b><small>Tudor Michaelmas</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/tudor-horse.webp" alt="A woman leads a horse and young rider along the drive with the Hall behind" loading="lazy"><figcaption><span><b>Life on the manor</b><small>Tudor Midsummer</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/tudor-hands-on.webp" alt="A living historian shows a child how to work with wool" loading="lazy"><figcaption><span><b>Hands-on crafts</b><small>Schools' Tudor Days</small></span><i aria-hidden="true">→</i></figcaption></figure>
-            <figure class="tcard"><img src="assets/img/craft-wood.webp" alt="A woodworker carves at his bench" loading="lazy"><figcaption><span><b>The craftsman's bench</b><small>Hands-On History</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-kitchen.webp" alt="A cook in Tudor dress works in the Great Kitchen as sunlight streams through the window" loading="lazy"><figcaption><span><b>The Great Kitchen</b><small>Tudor Midsummer</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/recreation-courtyard.webp" alt="Costumed gentry stroll across the courtyard in front of the Hall" loading="lazy"><figcaption><span><b>Gentry in the courtyard</b><small>Through the Ages</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-archer.webp" alt="A Tudor archer draws his longbow" loading="lazy"><figcaption><span><b>Archery on the green</b><small>Hands-On History</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-gossip.webp" alt="Tudor women share food and conversation around a table" loading="lazy"><figcaption><span><b>Village gossip</b><small>Tudor Michaelmas</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-horse.webp" alt="A woman leads a horse and young rider along the drive with the Hall behind" loading="lazy"><figcaption><span><b>Life on the manor</b><small>Tudor Midsummer</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-hands-on.webp" alt="A living historian shows a child how to work with wool" loading="lazy"><figcaption><span><b>Hands-on crafts</b><small>Schools' Tudor Days</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/craft-wood.webp" alt="A woodworker carves at his bench" loading="lazy"><figcaption><span><b>The craftsman's bench</b><small>Hands-On History</small></span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></figcaption></figure>
           </div>
         </div>
       </div>
@@ -280,73 +283,39 @@
           <p class="section__sub">Everything you need, in one place.</p>
         </header>
         <div class="visit__grid">
-          <div class="tabs glass glass--smoke reveal">
-            <div class="tabs__list" role="tablist" aria-orientation="vertical" aria-label="Visitor information">
-              <button role="tab" id="t-tickets" aria-controls="p-tickets" aria-selected="true"><span>01</span>Opening &amp; tickets</button>
-              <button role="tab" id="t-travel" aria-controls="p-travel" aria-selected="false" tabindex="-1"><span>02</span>Getting here</button>
-              <button role="tab" id="t-access" aria-controls="p-access" aria-selected="false" tabindex="-1"><span>03</span>Accessibility</button>
-              <button role="tab" id="t-food" aria-controls="p-food" aria-selected="false" tabindex="-1"><span>04</span>Food &amp; drink</button>
-              <button role="tab" id="t-faq" aria-controls="p-faq" aria-selected="false" tabindex="-1"><span>05</span>Good to know</button>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="p-tickets" aria-labelledby="t-tickets">
-              <h3>Opening &amp; tickets</h3>
-              <p>Re-creation events run on selected dates. On other open days the House, Gardens and Farm are open for quieter, unhurried visits. 2027 opening dates are published in What's On.</p>
-              <ul class="ticks">
-                <li>Book online and save the £2 charge for buying at the gate.</li>
-                <li>Discounted tickets for disabled visitors and carers.</li>
-                <li>Groups of 16 or more save 5%, and 31 or more save 10%.</li>
-                <li>Tickets can't be refunded or moved to other days, so please check opening before you travel.</li>
-              </ul>
-              <button class="btn btn--brick" type="button" data-open="book">Book tickets</button>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="p-travel" aria-labelledby="t-travel" hidden>
-              <h3>Getting here</h3>
-              <p>The visitor entrance is on the High Street, Long Melford, CO10 9BA. what3words: <strong>///september.remembers.raven</strong></p>
-              <ul class="ticks">
-                <li><strong>By car:</strong> free parking at the top of the Avenue, with accessible parking closer to the entrance.</li>
-                <li><strong>By train:</strong> Sudbury station is about 4 miles away.</li>
-                <li><strong>By bus:</strong> routes 41, 42, 43, 43A, 43B, X43 and 45 run between Sudbury and Bury St Edmunds via Long Melford.</li>
-              </ul>
-              <a class="btn btn--glass" href="https://www.google.com/maps/search/?api=1&amp;query=Kentwell+Hall+Long+Melford+CO10+9BA" target="_blank" rel="noopener">Open in Maps</a>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="p-access" aria-labelledby="t-access" hidden>
-              <h3>Accessibility</h3>
-              <ul class="ticks">
-                <li>Most of the gardens are reasonably accessible by wheelchair in good weather. Hard paths are best.</li>
-                <li>The House ground floor is on one level, with nine rooms before the grand staircase.</li>
-                <li>Three manual wheelchairs to borrow, first come first served. Call the shop on 01787 310207.</li>
-                <li>Motorised wheelchairs, scooters and pushchairs can't go inside the House.</li>
-                <li>Not sure about the House? Buy a Gardens Only ticket and see for yourself.</li>
-              </ul>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="p-food" aria-labelledby="t-food" hidden>
-              <h3>Food &amp; drink</h3>
-              <p>The Paddocks Tea Garden and Tearoom serve a changing seasonal menu with speciality teas and coffees, looking out over the parkland. Open until 15 minutes before closing. Card and cash welcome.</p>
-              <p>Bringing a picnic? There's a picnic area just outside the front gates with a view of the house.</p>
-            </div>
-            <div class="tabs__panel" role="tabpanel" id="p-faq" aria-labelledby="t-faq" hidden>
-              <h3>Good to know</h3>
-              <ul class="ticks">
-                <li>Assistance dogs only, because of the working farm.</li>
-                <li>No bikes or scooters in the Grade I listed gardens.</li>
-                <li>Photography welcome for personal use. No flash, tripods or selfie sticks in the House.</li>
-                <li>No smoking or vaping anywhere in the grounds.</li>
-                <li>Kentwell is privately owned and a Historic Houses member, so Historic Houses cards are welcome. It is not National Trust or English Heritage.</li>
-              </ul>
+          <div class="visit__panel glass glass--smoke spot reveal">
+            <dl class="vstats">
+              <div><dt>Allow</dt><dd>3 to 4 hrs</dd></div>
+              <div><dt>Parking</dt><dd>Free</dd></div>
+              <div><dt>Find us</dt><dd>CO10 9BA</dd></div>
+            </dl>
+            <div class="acc" data-acc>
+              <div class="acc__item">
+                <h3><button class="acc__btn" type="button" aria-expanded="true" aria-controls="acc-1" id="acc-b1"><span class="acc__n">01</span><span class="acc__t">Opening &amp; tickets</span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button></h3>
+                <div class="acc__panel" id="acc-1" role="region" aria-labelledby="acc-b1"><div><p>Re-creation events run on selected dates; other open days are calm and unhurried. Book online to skip the £2 gate charge. Groups of 16+ save 5%, and 31+ save 10%.</p><button class="btn btn--brick btn--sm" type="button" data-open="book">Book tickets</button></div></div>
+              </div>
+              <div class="acc__item">
+                <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-2" id="acc-b2"><span class="acc__n">02</span><span class="acc__t">Getting here</span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button></h3>
+                <div class="acc__panel" id="acc-2" role="region" aria-labelledby="acc-b2"><div><p>High Street, Long Melford, CO10 9BA, with free parking at the top of the Avenue. Sudbury station is 4 miles away, and buses 41 to 45 stop in the village.</p><a class="linkarrow" href="https://www.google.com/maps/search/?api=1&amp;query=Kentwell+Hall+Long+Melford+CO10+9BA" target="_blank" rel="noopener"><span>Open in Maps</span><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></a></div></div>
+              </div>
+              <div class="acc__item">
+                <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-3" id="acc-b3"><span class="acc__n">03</span><span class="acc__t">Accessibility</span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button></h3>
+                <div class="acc__panel" id="acc-3" role="region" aria-labelledby="acc-b3"><div><p>Most of the gardens suit wheelchairs on hard paths, and nine House rooms sit on one level. Three wheelchairs can be borrowed: call <a href="tel:+441787310207">01787 310207</a>.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-4" id="acc-b4"><span class="acc__n">04</span><span class="acc__t">Food &amp; drink</span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button></h3>
+                <div class="acc__panel" id="acc-4" role="region" aria-labelledby="acc-b4"><div><p>The Paddocks Tea Garden serves a seasonal menu looking over the parkland. Picnics are welcome just outside the front gates.</p></div></div>
+              </div>
+              <div class="acc__item">
+                <h3><button class="acc__btn" type="button" aria-expanded="false" aria-controls="acc-5" id="acc-b5"><span class="acc__n">05</span><span class="acc__t">Good to know</span><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button></h3>
+                <div class="acc__panel" id="acc-5" role="region" aria-labelledby="acc-b5"><div><p>Assistance dogs only, because of the working farm. No flash or tripods in the House. Historic Houses cards are welcome.</p></div></div>
+              </div>
             </div>
           </div>
-          <aside class="visit__card reveal">
+          <figure class="visit__photo reveal">
             <img src="assets/img/food-sm.webp" alt="Fresh bread, fruit and salad laid out on a table by a leaded window" loading="lazy">
-            <div class="visit__glance glass glass--smoke">
-              <p class="eyebrow">At a glance</p>
-              <dl class="glance">
-                <div><dt>Where</dt><dd>Long Melford, Suffolk CO10 9BA</dd></div>
-                <div><dt>Parking</dt><dd>Free, at the top of the Avenue</dd></div>
-                <div><dt>Allow</dt><dd>3 to 4 hours, or a full day on event days</dd></div>
-                <div><dt>Call</dt><dd><a href="tel:+441787310207">01787 310207</a></dd></div>
-              </dl>
-            </div>
-          </aside>
+            <figcaption><span>The Paddocks Tearoom</span><small>Seasonal menu, every open day</small></figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -451,7 +420,7 @@
           <h2 class="stitle stitle--rule stitle--center" id="stories-title">Stories from the estate</h2>
         </header>
         <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Stories from the estate">
-          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous story" data-prev>←</button>
+          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous story" data-prev><span class="arw arw--prev" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
           <div class="carousel__viewport">
             <div class="carousel__track" data-ctrack>
               <article class="story glass" aria-roledescription="slide" aria-label="1 of 5">
@@ -476,7 +445,7 @@
               </article>
             </div>
           </div>
-          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next story" data-next>→</button>
+          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next story" data-next><span class="arw" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></button>
           <div class="carousel__dots" data-dots></div>
         </div>
       </div>
@@ -577,6 +546,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=4.8" defer></script>
+  <script src="assets/js/main.js?v=5.3" defer></script>
 </body>
 </html>

@@ -255,7 +255,7 @@
 
     // Content reveals
     $$('.section .reveal').forEach((el) => {
-      gsap.to(el, { opacity: 1, y: 0, duration: 1.1, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
+      gsap.to(el, { opacity: 1, y: 0, scale: 1, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: el, start: 'top 88%', once: true } });
     });
   } else {
     $$('.reveal').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
@@ -417,6 +417,7 @@
           <h3>${esc(e.t)}</h3>
           <p>${e.status === 'open' ? `Booking open · ${esc(e.date)}` : label[e.type]}</p>
         </div>
+        <span class="etile__go"><span class="arw arw--sm" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg><svg viewBox="0 0 24 24"><path d="M4.5 12h15M13.5 6l6 6-6 6"/></svg></span></span>
         <span class="etile__date">${MONTHS[e.m]} 2027</span>
         ${e.status === 'open'
           ? `<a class="etile__hit" href="${e.url}" target="_blank" rel="noopener" aria-label="${esc(e.t)}: book now"></a>`
@@ -576,6 +577,76 @@
     if (!validate(e.target)) { msg.className = 'form-msg is-err'; msg.textContent = 'Please complete the highlighted fields.'; return; }
     msg.className = 'form-msg is-ok'; msg.textContent = 'Thank you. The Kentwell team will reply by email.';
     e.target.reset();
+  });
+
+
+  /* ---------------------------------------------------------------
+     Micro interactions
+  --------------------------------------------------------------- */
+  // Button labels roll up on hover (a second, hidden copy slides in from below)
+  $$('.btn').forEach((b) => {
+    if (b.matches('[data-events-more]') || b.children.length || !b.textContent.trim()) return;
+    const label = esc(b.textContent.trim());
+    b.innerHTML = `<span class="btn__roll"><span>${label}</span><span aria-hidden="true">${label}</span></span>`;
+  });
+
+  // Magnetic pull on buttons and arrow controls (mouse only)
+  if (!reduced && matchMedia('(pointer: fine)').matches) {
+    $$('.btn, .carousel__arrow, .hg__arrow, .linkarrow .arw, .acc__btn .arw').forEach((el) => {
+      const k = el.classList.contains('arw') ? 0.35 : 0.2;
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.translate = `${(e.clientX - r.left - r.width / 2) * k}px ${(e.clientY - r.top - r.height / 2) * k * 1.3}px`;
+      });
+      el.addEventListener('pointerleave', () => { el.style.translate = '0px 0px'; });
+    });
+    // Soft light that follows the pointer across glass panels
+    $$('.spot').forEach((el) => {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        el.style.setProperty('--mx', `${e.clientX - r.left}px`);
+        el.style.setProperty('--my', `${e.clientY - r.top}px`);
+      });
+    });
+  }
+
+  // Section titles rise word by word; subtitles sharpen in
+  if (!reduced) {
+    $$('.section .stitle').forEach((h) => {
+      const words = h.textContent.trim().split(/\s+/);
+      h.innerHTML = `<span class="wr-line">${words.map((w, i) => `<span class="wr"><span style="--w:${i}">${esc(w)}</span></span>`).join(' ')}</span>`;
+    });
+    $$('.section .section__sub').forEach((el) => el.classList.add('wr-fade'));
+  }
+  const inView = $$('.section__head, .why__card, .acc, .vstats, .bloom');
+  if (reduced || !('IntersectionObserver' in window)) {
+    inView.forEach((el) => el.classList.add('is-in'));
+  } else {
+    const io = new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+    }), { threshold: 0.3 });
+    inView.forEach((el) => io.observe(el));
+  }
+
+  // Visit accordion: one open at a time, smooth height, closed panels are inert
+  $$('[data-acc]').forEach((acc) => {
+    const items = $$('.acc__item', acc);
+    let refreshT;
+    const set = (it, open) => {
+      it.classList.toggle('is-open', open);
+      $('.acc__btn', it).setAttribute('aria-expanded', String(open));
+      $('.acc__panel', it).inert = !open;
+    };
+    items.forEach((it) => {
+      set(it, $('.acc__btn', it).getAttribute('aria-expanded') === 'true');
+      $('.acc__btn', it).addEventListener('click', () => {
+        const open = !it.classList.contains('is-open');
+        items.forEach((o) => set(o, false));
+        set(it, open);
+        clearTimeout(refreshT);
+        refreshT = setTimeout(() => ScrollTrigger.refresh(), 700);
+      });
+    });
   });
 
   addEventListener('load', () => ScrollTrigger.refresh());
