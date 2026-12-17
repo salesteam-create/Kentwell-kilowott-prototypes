@@ -543,7 +543,7 @@
     const [panA, panB] = $$(':scope > .section', hpanTrack);
     let panNav = '';
     const setPanNav = (self) => {
-      const want = self.progress >= 1 ? '#membership' : self.isActive ? (self.progress < 0.5 ? '#visit' : '#membership') : '';
+      const want = self.isActive ? (self.progress < 0.5 ? '#visit' : '#membership') : '';
       if (want === panNav) return;
       panNav = want;
       $$('.nav__links a').forEach((a) => a.toggleAttribute('aria-current', false));
