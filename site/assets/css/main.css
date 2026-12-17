@@ -218,23 +218,22 @@ main { position: relative; z-index: 1; }
    deepening linearly behind the title, button and quick links */
 .hero, .hero__strip { position: relative; z-index: 1; }
 .hero__strip { position: absolute; }
-.hero__haze { position: absolute; inset: 0 0 -120px; pointer-events: none; z-index: 0;
-  --shape: ellipse 88% 64% at 50% 0%; }
+/* Soft U-shaped haze behind the hero copy. One masked blur layer (not three) and cropped
+   to the area it covers: backdrop blur is recomputed whenever anything above it animates,
+   so a single, smaller layer keeps the intro at 60fps. Geometry matches the earlier full-height
+   version: centre and radius are expressed against the old (100vh + 120px) box. */
+.hero__haze { position: absolute; top: 30vh; left: 0; right: 0; bottom: -120px; pointer-events: none; z-index: 0;
+  --shape: ellipse 88% calc(.64 * (100vh + 120px)) at 50% -30vh; }
 .hero__haze i { position: absolute; inset: 0; }
-.hero__haze i:nth-child(1) {
-  -webkit-backdrop-filter: blur(2px); backdrop-filter: blur(2px);
-  -webkit-mask: radial-gradient(var(--shape), transparent 76%, #000 94%); mask: radial-gradient(var(--shape), transparent 76%, #000 94%);
-}
-.hero__haze i:nth-child(2) {
-  -webkit-backdrop-filter: blur(5px); backdrop-filter: blur(5px);
-  -webkit-mask: radial-gradient(var(--shape), transparent 84%, #000 108%); mask: radial-gradient(var(--shape), transparent 84%, #000 108%);
-}
+.hero__haze i:nth-child(1), .hero__haze i:nth-child(2) { display: none; }
 .hero__haze i:nth-child(3) {
-  -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px);
-  background: linear-gradient(180deg, rgba(30, 14, 10, 0) 45%, rgba(30, 14, 10, .16) 100%);
-  -webkit-mask: radial-gradient(var(--shape), transparent 92%, #000 124%); mask: radial-gradient(var(--shape), transparent 92%, #000 124%);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  background: linear-gradient(180deg, rgba(30, 14, 10, 0) 25%, rgba(30, 14, 10, .16) 100%);
+  -webkit-mask: radial-gradient(var(--shape), transparent 74%, #000 100%); mask: radial-gradient(var(--shape), transparent 74%, #000 100%);
 }
 .hero__title { margin: 0; line-height: 1; }
+.hero__word i { display: inline-block; font-style: normal; backface-visibility: hidden; }
+.is-intro .hero__word i, .is-intro .hero__lede, .is-intro .hero__cta, .is-intro .hero__strip a, .is-intro .nav__inner { will-change: transform, opacity; }
 .hero__word {
   display: block; font-family: var(--serif); font-weight: 500; text-transform: uppercase;
   font-size: clamp(2.6rem, 5.4vw, 5.2rem); letter-spacing: .22em; margin-right: -.22em;
@@ -608,7 +607,7 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 
   /* Hero */
   .chapter--hero .sticky { padding-bottom: calc(132px + env(safe-area-inset-bottom)); }
-  .hero__haze { --shape: ellipse 150% 56% at 50% 0%; }
+  .hero__haze { --shape: ellipse 150% calc(.56 * (100vh + 120px)) at 50% -30vh; }
   .hero__word { font-size: clamp(2.2rem, 11vw, 3.4rem); letter-spacing: .16em; margin-right: -.16em; }
   .hero__lede { font-size: 14px; max-width: 320px; }
   .hero__strip { bottom: calc(18px + env(safe-area-inset-bottom)); flex-wrap: wrap; gap: 4px 18px; }
