@@ -126,26 +126,32 @@
   --------------------------------------------------------------- */
   function introAnimation() {
     if (reduced) return;
-    gsap.from('.hero__title .line > span', { yPercent: 110, duration: 1.4, ease: 'expo.out', stagger: 0.12, delay: 0.1 });
-    gsap.from(['.hero__eyebrow', '.hero__lede', '.hero__actions', '.hero__foot'], { y: 24, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.35 });
+    gsap.from('.hero__word', { opacity: 0, letterSpacing: '.42em', duration: 2, ease: 'expo.out', delay: 0.1 });
+    gsap.from(['.hero__eyebrow', '.hero__tag'], { y: 18, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.1, delay: 0.45 });
+    gsap.from('.hcard', { y: 30, opacity: 0, duration: 1.2, ease: 'expo.out', stagger: 0.08, delay: 0.7 });
+    gsap.from(['.hero__foot', '.hero__social', '.rail'], { opacity: 0, duration: 1.4, ease: 'power2.out', delay: 1 });
     gsap.from('.nav__inner', { y: -30, opacity: 0, duration: 1.2, ease: 'expo.out', delay: 0.2 });
   }
 
   if (!reduced) {
     // Hero copy lifts away as we walk through the gates
-    gsap.to('.hero, .hero__foot', {
-      y: -80, opacity: 0, filter: 'blur(6px)', ease: 'none',
+    gsap.to('.hero, .hero__foot, .hero__social', {
+      y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
       scrollTrigger: { trigger: '#top', start: 'top top', end: '45% top', scrub: true },
     });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
-    $$('.chapter:not(.chapter--hero):not(.chapter--living):not(.chapter--finale)').forEach((sec) => {
-      const panel = $('.panel', sec);
-      const fromX = sec.querySelector('.sticky--right') ? 60 : -60;
+    $$('.chapter [data-ch]').forEach((ch) => {
+      const sec = ch.closest('.chapter');
+      const title = $('.stitle', ch);
+      const parts = [...ch.children].filter((c) => c !== title);
+      const cards = $$('.glass', ch);
       gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 } })
-        .fromTo(panel, { autoAlpha: 0, x: fromX, y: 20 }, { autoAlpha: 1, x: 0, y: 0, duration: 0.22, ease: 'power2.out' })
-        .to(panel, { duration: 0.58 })
-        .to(panel, { autoAlpha: 0, y: -30, duration: 0.2, ease: 'power1.in' });
+        .fromTo(title, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0)
+        .fromTo(parts, { autoAlpha: 0, y: 50 }, { autoAlpha: 1, y: 0, duration: 0.2, ease: 'power2.out' }, 0.04)
+        .fromTo(cards, { y: 40 }, { y: 0, duration: 0.24, ease: 'power2.out' }, 0.06)
+        .to(ch, { duration: 0.56 })
+        .to(ch, { autoAlpha: 0, y: -40, duration: 0.2, ease: 'power1.in' });
     });
 
     // Living history: horizontal walk through the re-creations
@@ -157,12 +163,12 @@
       .to(track, { x: () => -dist(), ease: 'none' }, 0);
     gsap.fromTo(head, { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, ease: 'power2.out', scrollTrigger: { trigger: living, start: 'top 70%', end: 'top 10%', scrub: true } });
     gsap.fromTo(track, { autoAlpha: 0 }, { autoAlpha: 1, scrollTrigger: { trigger: living, start: 'top 60%', end: 'top 10%', scrub: true } });
-    $$('.card-img img', track).forEach((img) => {
+    $$('.tcard img', track).forEach((img) => {
       gsap.to(img, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: living, start: 'top top', end: 'bottom bottom', scrub: true } });
     });
 
     // Finale
-    gsap.fromTo('.finale > *', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.1, ease: 'power2.out', scrollTrigger: { trigger: '#finale', start: 'top 60%', end: 'top top', scrub: 0.6 } });
+    gsap.fromTo(['.finale__title', '.finale__form > *'], { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, stagger: 0.06, ease: 'power2.out', scrollTrigger: { trigger: '#finale', start: 'top 60%', end: 'top top', scrub: 0.6 } });
 
     // Content reveals
     $$('.section .reveal').forEach((el) => {
@@ -172,22 +178,44 @@
     $$('.reveal').forEach((el) => { el.style.opacity = 1; el.style.transform = 'none'; });
   }
 
-  // Estate list: scroll walks you through each place; hover/focus also works
-  const estateItems = $$('.estate-list li');
-  const preview = $('.estate-preview img');
-  const setEstate = (idx) => {
-    estateItems.forEach((li, i) => li.classList.toggle('is-active', i === idx));
-    const next = estateItems[idx]?.dataset.img;
-    if (preview && next && !preview.src.endsWith(next)) {
-      gsap.to(preview, { opacity: 0, duration: 0.2, onComplete: () => { preview.src = next; gsap.to(preview, { opacity: 1, duration: 0.35 }); } });
-    }
+  // Five reasons: scroll steps through each reason; the photo stack follows
+  const reasons = $$('[data-reasons] li');
+  const stackCards = $$('[data-stack] .scard');
+  const rNum = $('[data-reason-num]');
+  const rBar = $('[data-reason-bar]');
+  let rIdx = -1;
+  const setReason = (idx) => {
+    if (idx === rIdx) return;
+    rIdx = idx;
+    reasons.forEach((li, i) => li.classList.toggle('is-active', i === idx));
+    stackCards.forEach((c, i) => { const o = i - idx; c.dataset.o = o < 0 ? 'p' : o > 2 ? 'h' : String(o); });
+    rNum.textContent = String(idx + 1).padStart(2, '0');
+    rBar.style.width = ((idx + 1) / reasons.length) * 100 + '%';
   };
-  setEstate(0);
+  setReason(0);
   ScrollTrigger.create({
-    trigger: '#estate', start: 'top top', end: 'bottom bottom',
-    onUpdate: (self) => setEstate(Math.min(estateItems.length - 1, Math.floor(self.progress * 1.25 * estateItems.length))),
+    trigger: '#explore', start: 'top top', end: 'bottom bottom',
+    onUpdate: (self) => setReason(Math.min(reasons.length - 1, Math.max(0, Math.floor(((self.progress - 0.04) / 0.78) * reasons.length)))),
   });
-  estateItems.forEach((li, i) => { li.tabIndex = 0; li.addEventListener('mouseenter', () => setEstate(i)); li.addEventListener('focus', () => setEstate(i)); });
+  reasons.forEach((li, i) => li.addEventListener('mouseenter', () => setReason(i)));
+
+  // The House: the photograph changes as you scroll
+  const swapImgs = $$('[data-swap] img');
+  const swapLabels = $$('.swap-labels li');
+  let sIdx = 0;
+  ScrollTrigger.create({
+    trigger: '#house', start: 'top top', end: 'bottom bottom',
+    onUpdate: (self) => {
+      const idx = Math.min(swapImgs.length - 1, Math.floor(self.progress * 1.3 * swapImgs.length));
+      if (idx === sIdx) return;
+      sIdx = idx;
+      swapImgs.forEach((im, i) => im.classList.toggle('is-on', i === idx));
+      swapLabels.forEach((l, i) => l.classList.toggle('is-on', i === idx));
+    },
+  });
+
+  // Finale grade
+  ScrollTrigger.create({ trigger: '#finale', start: 'top 40%', end: 'max', onToggle: (st) => document.body.classList.toggle('is-finale', st.isActive) });
 
   /* ---------------------------------------------------------------
      5. Nav, menu and dock
@@ -201,7 +229,7 @@
     menu.hidden = open;
   });
 
-  const navMap = { visit: '#visit', 'whats-on': '#whats-on', house: '#house', estate: '#house', gardens: '#house', 'living-history': '#house', groups: '#groups', membership: '#membership' };
+  const navMap = { visit: '#visit', 'whats-on': '#whats-on', explore: '#explore', house: '#explore', gardens: '#explore', 'living-history': '#explore', groups: '#groups', membership: '#membership' };
   Object.keys(navMap).forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
@@ -213,6 +241,18 @@
       },
     });
   });
+
+  // Nav turns to glass once we leave the gates
+  const nav = $('[data-nav]');
+  ScrollTrigger.create({ trigger: '#top', start: '30% top', end: 'max', onToggle: (st) => nav.classList.toggle('is-solid', st.isActive) });
+
+  // Chapter rail
+  const railLinks = $$('[data-rail] a');
+  railLinks.forEach((a) => {
+    const el = $(a.getAttribute('href'));
+    ScrollTrigger.create({ trigger: el, start: 'top 50%', end: 'bottom 50%', onToggle: (st) => { if (st.isActive) railLinks.forEach((x) => x.toggleAttribute('aria-current', x === a)); } });
+  });
+  railLinks[0].setAttribute('aria-current', 'true');
 
   const dock = $('[data-dock]');
   ScrollTrigger.create({ trigger: '#top', start: '35% top', end: 'max', onToggle: (s) => dock.classList.toggle('is-on', s.isActive) });
@@ -362,6 +402,34 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+
+  /* ---------------------------------------------------------------
+     9b. Stories carousel
+  --------------------------------------------------------------- */
+  const car = $('[data-carousel]');
+  const ctrack = $('[data-ctrack]', car);
+  const slides = $$('.story', ctrack);
+  const dotsEl = $('[data-dots]', car);
+  let cIdx = 0;
+  dotsEl.innerHTML = slides.map((_, i) => `<button type="button" aria-label="Show story ${i + 1}"></button>`).join('');
+  const dots = $$('button', dotsEl);
+  const goTo = (i) => {
+    cIdx = (i + slides.length) % slides.length;
+    const sl = slides[cIdx];
+    ctrack.style.transform = `translateX(${car.clientWidth / 2 - (sl.offsetLeft + sl.offsetWidth / 2)}px)`;
+    slides.forEach((x, j) => { x.classList.toggle('is-active', j === cIdx); x.setAttribute('aria-hidden', String(j !== cIdx)); });
+    dots.forEach((d, j) => d.toggleAttribute('aria-current', j === cIdx));
+  };
+  $('[data-prev]', car).addEventListener('click', () => goTo(cIdx - 1));
+  $('[data-next]', car).addEventListener('click', () => goTo(cIdx + 1));
+  dots.forEach((d, i) => d.addEventListener('click', () => goTo(i)));
+  slides.forEach((sl, i) => sl.addEventListener('click', () => { if (i !== cIdx) goTo(i); }));
+  car.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') goTo(cIdx + 1); if (e.key === 'ArrowLeft') goTo(cIdx - 1); });
+  let sx = null;
+  car.addEventListener('touchstart', (e) => { sx = e.touches[0].clientX; }, { passive: true });
+  car.addEventListener('touchend', (e) => { if (sx === null) return; const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 40) goTo(cIdx + (dx < 0 ? 1 : -1)); sx = null; });
+  addEventListener('resize', () => goTo(cIdx));
+  goTo(0);
 
   /* ---------------------------------------------------------------
      10. Forms (front-end only in this prototype)

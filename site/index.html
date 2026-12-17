@@ -22,6 +22,7 @@
     <video class="stage__video" muted playsinline preload="auto" poster="assets/video/poster-hero.webp"
       data-src-desktop="assets/video/kentwell-desktop.mp4" data-src-mobile="assets/video/kentwell-mobile.mp4"></video>
     <div class="stage__grade"></div>
+    <div class="stage__finale"></div>
     <div class="stage__veil"></div>
   </div>
 
@@ -33,12 +34,12 @@
 
   <!-- Navigation -->
   <header class="nav" data-nav>
-    <div class="nav__inner glass">
+    <div class="nav__inner">
       <a class="nav__logo" href="#top" aria-label="Kentwell Hall, back to top"><span class="logo-mark" role="img" aria-hidden="true"></span></a>
       <nav class="nav__links" aria-label="Primary">
         <a href="#visit">Visit</a>
         <a href="#whats-on">What's On</a>
-        <a href="#house">Explore</a>
+        <a href="#explore">Explore</a>
         <a href="#groups">Schools &amp; Groups</a>
         <a href="#membership">Membership</a>
       </nav>
@@ -47,117 +48,171 @@
         <span></span><span></span><span class="sr-only">Menu</span>
       </button>
     </div>
-    <div class="mobile-menu glass" id="mobile-menu" hidden>
+    <div class="mobile-menu glass-strong" id="mobile-menu" hidden>
       <a href="#visit">Plan your visit</a>
       <a href="#whats-on">What's On</a>
-      <a href="#house">Explore Kentwell</a>
+      <a href="#explore">Explore Kentwell</a>
       <a href="#groups">Schools, Groups &amp; Venue Hire</a>
       <a href="#membership">Membership</a>
     </div>
   </header>
 
+  <!-- Chapter rail: where you are in the film -->
+  <nav class="rail" aria-label="Film chapters" data-rail>
+    <a href="#top" aria-label="The gates"><span>The gates</span></a>
+    <a href="#explore" aria-label="Five reasons to visit"><span>Five reasons</span></a>
+    <a href="#house" aria-label="The House"><span>The House</span></a>
+    <a href="#gardens" aria-label="The Gardens"><span>The Gardens</span></a>
+    <a href="#living-history" aria-label="Living history"><span>Living history</span></a>
+  </nav>
+
   <main id="main">
 
-    <!-- 01 · HERO · film 0.0s to 5.4s : the gates and the Avenue -->
+    <!-- 01 · HERO · film 1.0s to 5.4s : the gates and the Avenue -->
     <section class="chapter chapter--hero" id="top" data-v="1.0,5.35" data-veil="0" aria-labelledby="hero-title">
       <div class="sticky">
         <div class="hero">
-          <p class="eyebrow hero__eyebrow"><span>Long Melford, Suffolk</span><span class="dot"></span><span>Built c.1490</span></p>
-          <h1 class="hero__title" id="hero-title">
-            <span class="line"><span>Step through the gates</span></span>
-            <span class="line"><span>of <em>Tudor England</em></span></span>
-          </h1>
-          <p class="hero__lede">A moated Tudor manor, award-winning gardens and living history, cared for by one family for over fifty years.</p>
-          <div class="hero__actions">
-            <button class="btn btn--brick btn--lg" type="button" data-open="book">Book tickets</button>
-            <a class="btn btn--glass btn--lg" href="#whats-on">See what's on</a>
+          <p class="hero__eyebrow">Long Melford <i></i> Suffolk <i></i> Built c.1490</p>
+          <h1 class="hero__title" id="hero-title"><span class="sr-only">Kentwell Hall: step through the gates of Tudor England</span><span class="hero__word" aria-hidden="true">Kentwell</span></h1>
+          <div class="hero__tag" aria-hidden="true"><span>Step through the gates of Tudor England</span><i></i></div>
+          <div class="hero__cards">
+            <a class="hcard glass" href="#visit">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-6.1-6.5-11A6.5 6.5 0 0 1 18.5 10c0 4.9-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.2"/></svg>
+              <span><b>Plan your visit</b><small>Opening, tickets, travel <em aria-hidden="true">→</em></small></span>
+            </a>
+            <a class="hcard glass" href="#whats-on">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5.5" width="16" height="14" rx="1.5"/><path d="M4 10h16M9 3.5v4M15 3.5v4"/></svg>
+              <span><b>What's on</b><small>Events through the year <em aria-hidden="true">→</em></small></span>
+            </a>
+            <a class="hcard glass" href="#groups">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9.5 12 5l9 4.5-9 4.5-9-4.5Z"/><path d="M7 11.6V16c0 1.3 2.2 2.5 5 2.5s5-1.2 5-2.5v-4.4"/></svg>
+              <span><b>Schools &amp; groups</b><small>Tudor days and private tours <em aria-hidden="true">→</em></small></span>
+            </a>
           </div>
         </div>
+        <ul class="hero__social" aria-label="Follow Kentwell">
+          <li><a href="https://www.instagram.com/kentwellhall" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="https://www.facebook.com/KentwellHall" target="_blank" rel="noopener">Facebook</a></li>
+          <li><a href="https://www.tiktok.com/@kentwell_hall" target="_blank" rel="noopener">TikTok</a></li>
+        </ul>
         <div class="hero__foot">
           <a class="award-chip glass" href="#gardens">
-            <img src="assets/img/award-garden-of-the-year-2026.png" alt="" width="44" height="35">
+            <img src="assets/img/award-garden-of-the-year-2026.png" alt="" width="40" height="32">
             <span><strong>Garden of the Year</strong>Historic Houses · Judges' Choice 2026</span>
           </a>
-          <div class="scroll-cue" aria-hidden="true"><span>Scroll to walk the Avenue</span><i></i></div>
+          <div class="scroll-cue" aria-hidden="true"><i></i><span>Scroll to walk the Avenue</span></div>
         </div>
       </div>
     </section>
 
-    <!-- 02 · THE HOUSE · film 5.4s to 8.5s : the west front with wisteria -->
-    <section class="chapter" id="house" data-v="5.45,8.5" data-veil="0" aria-labelledby="house-title">
-      <div class="sticky sticky--left">
-        <article class="panel glass reveal">
-          <p class="eyebrow"><span class="num">01</span>The House</p>
-          <h2 id="house-title">One of England's earliest brick houses, and still a family home.</h2>
-          <p>Built by the Clopton family between about 1490 and 1530, Kentwell keeps its Tudor layout behind an exterior that has barely changed. Inside, Gothic rooms of 1825 meet fifty years of the Phillips family's own, wonderfully idiosyncratic additions.</p>
-          <dl class="facts">
-            <div><dt>c.1490</dt><dd>Built by John Clopton</dd></div>
-            <div><dt>1825</dt><dd>Thomas Hopper's Gothic interiors</dd></div>
-            <div><dt>1971</dt><dd>The Phillips family begin restoring</dd></div>
-          </dl>
-          <div class="thumbs">
-            <figure><img src="assets/img/interior-dining-sm.webp" alt="The Gothic dining room with red walls and carved panelling" loading="lazy"></figure>
-            <figure><img src="assets/img/interior-library-sm.webp" alt="The library with a billiard table and book-lined walls" loading="lazy"></figure>
-            <figure><img src="assets/img/house-doorway-sm.webp" alt="A Tudor doorway with stone steps beneath mullioned windows" loading="lazy"></figure>
+    <!-- 02 · FIVE REASONS · film 5.4s to 8.5s : the west front with wisteria -->
+    <section class="chapter chapter--reasons" id="explore" data-v="5.45,8.5" data-veil="0" aria-labelledby="reasons-title">
+      <div class="sticky">
+        <div class="ch reasons" data-ch>
+          <h2 class="stitle" id="reasons-title">Five reasons to visit Kentwell</h2>
+          <div class="frame">
+            <div class="reasons__text glass">
+              <p class="kicker">A day in Tudor England</p>
+              <ol class="reasons__list" data-reasons>
+                <li class="is-active"><b>A Tudor house, still lived in</b><span>Built c.1490 by the Clopton family, with Gothic rooms of 1825 and fifty years of the Phillips family's own touches.</span></li>
+                <li><b>History you can talk to</b><span>On Re-creation days up to 200 living historians cook, brew and work as people of 1553.</span></li>
+                <li><b>Moats older than the Hall</b><span>Brick-lined in the 1480s, wrapping the Hall, the Walled Garden and the rare 15th-century Moat House.</span></li>
+                <li><b>Garden of the Year</b><span>Historic Houses Judges' Choice 2026, with the Pied Piper hedge clipped by hand for over thirty years.</span></li>
+                <li><b>A rare breed farm</b><span>Oak-framed barns, spring lambs and piglets, and Percy the Peacock patrolling his kingdom.</span></li>
+              </ol>
+              <div class="reasons__foot">
+                <button class="btn btn--brick" type="button" data-open="book">Book tickets</button>
+                <p class="count" aria-hidden="true"><b data-reason-num>01</b> / 05</p>
+              </div>
+            </div>
+            <div class="reasons__media">
+              <div class="stack" data-stack aria-hidden="true">
+                <figure class="scard"><img src="assets/img/interior-dining-sm.webp" alt=""></figure>
+                <figure class="scard"><img src="assets/img/tudor-kitchen-sm.webp" alt=""></figure>
+                <figure class="scard"><img src="assets/img/house-bridge-sm.webp" alt=""></figure>
+                <figure class="scard"><img src="assets/img/garden-door-sm.webp" alt=""></figure>
+                <figure class="scard"><img src="assets/img/farm-sm.webp" alt=""></figure>
+              </div>
+              <div class="progress" aria-hidden="true"><i data-reason-bar></i></div>
+            </div>
           </div>
-        </article>
+        </div>
       </div>
     </section>
 
-    <!-- 03 · THE ESTATE · film 8.5s to 11.5s : aerial over the moat -->
-    <section class="chapter" id="estate" data-v="8.55,11.45" data-veil="0" aria-labelledby="estate-title">
-      <div class="sticky sticky--right">
-        <article class="panel glass reveal">
-          <p class="eyebrow"><span class="num">02</span>The Estate</p>
-          <h2 id="estate-title">A moat older than the house it guards.</h2>
-          <ul class="estate-list" role="list">
-            <li data-img="assets/img/moat-house-sm.webp"><span class="estate-list__k">15th century</span><span class="estate-list__v">The Moat House</span><span class="estate-list__d">A rare service building rising sheer from the water, with a working dairy, bakery, brewhouse and stillroom.</span></li>
-            <li data-img="assets/img/moat-reflection-sm.webp"><span class="estate-list__k">1480s</span><span class="estate-list__v">The Moats</span><span class="estate-list__d">Brick-lined in the 1480s and alive with fish, they still wrap the Hall and the Walled Garden.</span></li>
-            <li data-img="assets/img/farm-sm.webp"><span class="estate-list__k">Rare breeds</span><span class="estate-list__v">The Farm</span><span class="estate-list__d">Oak-framed farm buildings, spring lambs and piglets, and Percy the Peacock patrolling his kingdom.</span></li>
-            <li data-img="assets/img/walled-garden-sm.webp"><span class="estate-list__k">30+ acres</span><span class="estate-list__v">Gardens &amp; Parkland</span><span class="estate-list__d">Avenues, a walled garden, an ice house and a cedar lawn planted in 1800.</span></li>
-          </ul>
-          <figure class="estate-preview" aria-hidden="true"><img src="assets/img/moat-house-sm.webp" alt=""></figure>
-        </article>
+    <!-- 03 · THE HOUSE · film 8.5s to 11.5s : aerial over the moat -->
+    <section class="chapter" id="house" data-v="8.55,11.45" data-veil="0" aria-labelledby="house-title">
+      <div class="sticky">
+        <div class="ch about" data-ch>
+          <h2 class="stitle" id="house-title">The House</h2>
+          <div class="about__grid">
+            <div class="about__media">
+              <figure class="about__img" data-swap>
+                <img class="is-on" src="assets/img/interior-dining.webp" alt="The Gothic dining room with red walls and carved panelling" loading="lazy">
+                <img src="assets/img/interior-library.webp" alt="The library with a billiard table and book-lined walls" loading="lazy">
+                <img src="assets/img/moat-house.webp" alt="The 15th-century Moat House rising from the water" loading="lazy">
+              </figure>
+              <ul class="swap-labels" aria-hidden="true"><li class="is-on">Dining room</li><li>Library</li><li>Moat House</li></ul>
+            </div>
+            <article class="about__card glass">
+              <h3>One of England's earliest brick houses, and still a family home.</h3>
+              <p>Kentwell keeps its Tudor layout behind an exterior that has barely changed in five centuries. Inside, Thomas Hopper's Gothic rooms of 1825 meet the Phillips family's wonderfully idiosyncratic additions. Across the moat, the Moat House still has a working dairy, bakery, brewhouse and stillroom.</p>
+              <a class="btn btn--brick btn--sm" href="#visit">Plan your visit</a>
+              <dl class="stats">
+                <div><dt>c.1490</dt><dd>Built</dd></div>
+                <div><dt>1480s</dt><dd>Moats lined</dd></div>
+                <div><dt>1825</dt><dd>Gothic rooms</dd></div>
+                <div><dt>1971</dt><dd>Restoration</dd></div>
+              </dl>
+            </article>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- 04 · THE GARDENS · film 11.5s to 14.8s : the Pied Piper topiary -->
     <section class="chapter" id="gardens" data-v="11.5,14.72" data-veil="0" aria-labelledby="gardens-title">
-      <div class="sticky sticky--left">
-        <article class="panel glass reveal">
-          <p class="eyebrow"><span class="num">03</span>The Award-Winning Gardens</p>
-          <h2 id="gardens-title">Garden of the Year. Clipped by hand for over thirty years.</h2>
-          <p>Behind you is the Pied Piper hedge, designed, created and still clipped by Judith Phillips. Ancient yews and cedars, a Greek temple-inspired rose garden and surprises at almost every turn earned Kentwell the Historic Houses Garden of the Year, Judges' Choice 2026.</p>
-          <div class="seasons" role="list" aria-label="The gardens through the year">
-            <div role="listitem"><span>Feb</span>Snowdrops &amp; aconites</div>
-            <div role="listitem"><span>Mar</span>Daffodils &amp; new lambs</div>
-            <div role="listitem"><span>May</span>Bluebells &amp; cowslips</div>
-            <div role="listitem"><span>Jun</span>Roses on the Moat Wall</div>
+      <div class="sticky">
+        <div class="ch why" data-ch>
+          <h2 class="stitle stitle--rule" id="gardens-title">The Gardens</h2>
+          <div class="why__grid">
+            <article class="why__card glass">
+              <p class="kicker">Garden of the Year · Judges' Choice 2026</p>
+              <h3>Clipped by hand for over thirty years.</h3>
+              <p>Behind you is the Pied Piper hedge, designed, created and still clipped by Judith Phillips. Ancient yews and cedars, a Greek temple-inspired rose garden and surprises at almost every turn.</p>
+              <div class="seasons" role="list" aria-label="The gardens through the year">
+                <div role="listitem"><span>Feb</span>Snowdrops</div>
+                <div role="listitem"><span>Mar</span>Daffodils</div>
+                <div role="listitem"><span>May</span>Bluebells</div>
+                <div role="listitem"><span>Jun</span>Roses</div>
+              </div>
+              <a class="btn btn--brick btn--sm" href="#whats-on">See the season</a>
+            </article>
+            <figure class="why__img">
+              <img src="assets/img/walled-garden.webp" alt="The Walled Garden with an urn among lavender and clipped hedges" loading="lazy">
+              <img class="why__award" src="assets/img/award-garden-of-the-year-2026.png" alt="Historic Houses Garden of the Year Award, Judges' Choice 2026" width="84" height="67" loading="lazy">
+            </figure>
           </div>
-          <div class="award-inline">
-            <img src="assets/img/award-garden-of-the-year-2026.png" alt="Historic Houses Garden of the Year Award, Judges' Choice 2026" width="92" height="74" loading="lazy">
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <!-- 05 · LIVING HISTORY · film 14.8s to 17.6s : the Temple rose garden -->
-    <section class="chapter chapter--living" id="living-history" data-v="14.8,17.55" data-veil="0.15" aria-labelledby="living-title">
+    <section class="chapter chapter--living" id="living-history" data-v="14.8,17.55" data-veil="0" aria-labelledby="living-title">
       <div class="sticky">
         <div class="living">
-          <header class="living__head glass reveal">
-            <p class="eyebrow"><span class="num">04</span>Living History</p>
-            <h2 id="living-title">Not actors. A whole Tudor community.</h2>
-            <p>On Re-creation days, up to 200 living historians fill the house, gardens and farm. They talk, cook, brew and work as people of their time, and they will answer any question you have about life in 1553.</p>
+          <header class="living__head">
+            <h2 class="stitle stitle--left" id="living-title">Living history</h2>
+            <p class="living__lede glass">Not actors. A whole Tudor community of up to 200 living historians who will answer any question about life in 1553.</p>
           </header>
           <div class="living__track" data-track>
-            <figure class="card-img card-img--tall"><img src="assets/img/tudor-kitchen.webp" alt="A cook in Tudor dress works in the Great Kitchen as sunlight streams through the window" loading="lazy"><figcaption>The Great Kitchen</figcaption></figure>
-            <figure class="card-img"><img src="assets/img/recreation-courtyard.webp" alt="Costumed gentry stroll across the courtyard in front of the Hall" loading="lazy"><figcaption>Gentry in the courtyard</figcaption></figure>
-            <figure class="card-img card-img--tall"><img src="assets/img/tudor-archer-sm.webp" alt="A Tudor archer draws his longbow" loading="lazy"><figcaption>Archery on the green</figcaption></figure>
-            <figure class="card-img"><img src="assets/img/tudor-gossip-sm.webp" alt="Tudor women share food and conversation around a table" loading="lazy"><figcaption>Village gossip</figcaption></figure>
-            <figure class="card-img card-img--tall"><img src="assets/img/tudor-horse.webp" alt="A woman leads a horse and young rider along the drive with the Hall behind" loading="lazy"><figcaption>Life on the manor</figcaption></figure>
-            <figure class="card-img"><img src="assets/img/tudor-hands-on-sm.webp" alt="A living historian shows a child how to work with wool" loading="lazy"><figcaption>Hands-on crafts</figcaption></figure>
-            <figure class="card-img card-img--tall"><img src="assets/img/craft-wood-sm.webp" alt="A woodworker carves at his bench" loading="lazy"><figcaption>The craftsman's bench</figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-kitchen.webp" alt="A cook in Tudor dress works in the Great Kitchen as sunlight streams through the window" loading="lazy"><figcaption><span><b>The Great Kitchen</b><small>Tudor Midsummer</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/recreation-courtyard.webp" alt="Costumed gentry stroll across the courtyard in front of the Hall" loading="lazy"><figcaption><span><b>Gentry in the courtyard</b><small>Through the Ages</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-archer.webp" alt="A Tudor archer draws his longbow" loading="lazy"><figcaption><span><b>Archery on the green</b><small>Hands-On History</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-gossip.webp" alt="Tudor women share food and conversation around a table" loading="lazy"><figcaption><span><b>Village gossip</b><small>Tudor Michaelmas</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-horse.webp" alt="A woman leads a horse and young rider along the drive with the Hall behind" loading="lazy"><figcaption><span><b>Life on the manor</b><small>Tudor Midsummer</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/tudor-hands-on.webp" alt="A living historian shows a child how to work with wool" loading="lazy"><figcaption><span><b>Hands-on crafts</b><small>Schools' Tudor Days</small></span><i aria-hidden="true">→</i></figcaption></figure>
+            <figure class="tcard"><img src="assets/img/craft-wood.webp" alt="A woodworker carves at his bench" loading="lazy"><figcaption><span><b>The craftsman's bench</b><small>Hands-On History</small></span><i aria-hidden="true">→</i></figcaption></figure>
             <blockquote class="living__quote glass">
               <p>“There is nothing that I could have done in the classroom that could have brought history to life like this visit.”</p>
               <cite>A visiting teacher</cite>
@@ -171,8 +226,8 @@
     <section class="section" id="whats-on" data-v="17.55,17.55" data-veil="1" aria-labelledby="whatson-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <p class="eyebrow"><span class="num">05</span>What's On</p>
-          <h2 id="whatson-title">A year of reasons to come back.</h2>
+          <h2 class="stitle stitle--rule stitle--center" id="whatson-title">What's on</h2>
+          <p class="section__sub">A year of reasons to come back.</p>
           <p class="section__lede">From snowdrop walks to a Dickensian Christmas. Filter by month or by the kind of day you're after.</p>
         </header>
 
@@ -196,8 +251,8 @@
     <section class="section" id="visit" data-v="17.55,17.55" data-veil="1" aria-labelledby="visit-title">
       <div class="wrap visit">
         <header class="section__head reveal">
-          <p class="eyebrow"><span class="num">06</span>Plan your visit</p>
-          <h2 id="visit-title">Everything you need, in one place.</h2>
+          <h2 class="stitle stitle--rule stitle--center" id="visit-title">Plan your visit</h2>
+          <p class="section__sub">Everything you need, in one place.</p>
         </header>
         <div class="visit__grid">
           <div class="tabs glass reveal">
@@ -274,11 +329,9 @@
     <!-- 08 · MEMBERSHIP -->
     <section class="section" id="membership" data-v="17.55,17.55" data-veil="1" aria-labelledby="member-title">
       <div class="wrap">
-        <header class="section__head section__head--split reveal">
-          <div>
-            <p class="eyebrow"><span class="num">07</span>Membership</p>
-            <h2 id="member-title">Come back all year.</h2>
-          </div>
+        <header class="section__head reveal">
+            <h2 class="stitle stitle--rule stitle--center" id="member-title">Membership</h2>
+          <p class="section__sub">Come back all year.</p>
           <div class="seg glass" role="radiogroup" aria-label="Membership type" data-seg>
             <button type="button" role="radio" aria-checked="true" data-value="single">Single</button>
             <button type="button" role="radio" aria-checked="false" data-value="joint">Joint</button>
@@ -322,8 +375,8 @@
     <section class="section" id="groups" data-v="17.55,17.55" data-veil="1" aria-labelledby="groups-title">
       <div class="wrap">
         <header class="section__head reveal">
-          <p class="eyebrow"><span class="num">08</span>Schools, Groups &amp; Venue Hire</p>
-          <h2 id="groups-title">Bring your people.</h2>
+          <h2 class="stitle stitle--rule stitle--center" id="groups-title">Schools, groups &amp; venue hire</h2>
+          <p class="section__sub">Bring your people.</p>
         </header>
         <div class="audiences">
           <article class="aud glass reveal">
@@ -366,22 +419,54 @@
       </div>
     </section>
 
-    <!-- 10 · FINALE · film 17.6s to 20.0s : rising aerial over the parterre -->
+    <!-- 10 · STORIES FROM THE ESTATE · carousel -->
+    <section class="section" id="stories" data-v="17.55,17.55" data-veil="1" aria-labelledby="stories-title">
+      <div class="wrap">
+        <header class="section__head reveal">
+          <h2 class="stitle stitle--rule stitle--center" id="stories-title">Stories from the estate</h2>
+        </header>
+        <div class="carousel reveal" data-carousel aria-roledescription="carousel" aria-label="Stories from the estate">
+          <button class="carousel__arrow carousel__arrow--prev" type="button" aria-label="Previous story" data-prev>←</button>
+          <div class="carousel__viewport">
+            <div class="carousel__track" data-ctrack>
+              <article class="story glass" aria-roledescription="slide" aria-label="1 of 5">
+                <img src="assets/img/moat-house-sm.webp" alt="A peacock on the lawn in front of the Moat House" loading="lazy">
+                <div><h3>Percy the Peacock</h3><p class="kicker">The Moat House lawn</p><p>Percy treats the lawns by the 15th-century Moat House as his own kingdom, and visitors as his loyal subjects.</p></div>
+              </article>
+              <article class="story glass" aria-roledescription="slide" aria-label="2 of 5">
+                <img src="assets/img/lambs-sm.webp" alt="A lamb among spring daffodils" loading="lazy">
+                <div><h3>Lambing season</h3><p class="kicker">Every spring</p><p>Newborn lambs fill the paddocks in March. Come at the right moment and you might see one being born.</p></div>
+              </article>
+              <article class="story glass" aria-roledescription="slide" aria-label="3 of 5">
+                <img src="assets/img/herb-garden-sm.webp" alt="Raised herb beds with white Tudor tents behind" loading="lazy">
+                <div><h3>The Tudor herb garden</h3><p class="kicker">Walled Garden</p><p>Herbs grown as a Tudor household would have used them, for the kitchen, the stillroom and medicine.</p></div>
+              </article>
+              <article class="story glass" aria-roledescription="slide" aria-label="4 of 5">
+                <img src="assets/img/tearoom-sm.webp" alt="A scone with jam, cream and strawberries on a garden table" loading="lazy">
+                <div><h3>Tea in the Paddocks</h3><p class="kicker">Tea Garden &amp; Tearoom</p><p>A seasonal menu and speciality teas, looking out across the parkland. Or bring a picnic to the front gates.</p></div>
+              </article>
+              <article class="story glass" aria-roledescription="slide" aria-label="5 of 5">
+                <img src="assets/img/dickensian-sm.webp" alt="Costumed Victorians at a frosted window" loading="lazy">
+                <div><h3>A Dickensian Christmas</h3><p class="kicker">December</p><p>Back to 1869 with Father Christmas, carols, readings of A Christmas Carol and mulled wine in the Tavern.</p></div>
+              </article>
+            </div>
+          </div>
+          <button class="carousel__arrow carousel__arrow--next" type="button" aria-label="Next story" data-next>→</button>
+          <div class="carousel__dots" data-dots></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 11 · FINALE · film 17.6s to 20.0s : rising aerial over the parterre -->
     <section class="chapter chapter--finale" id="finale" data-v="17.6,20" data-veil="0" aria-labelledby="finale-title">
       <div class="sticky">
         <div class="finale">
-          <h2 id="finale-title" class="finale__title reveal">Your visit begins<br>at the end of the <em>Avenue</em>.</h2>
-          <form class="newsletter glass reveal" novalidate data-newsletter>
-            <div>
-              <h3>Be first to hear about new dates</h3>
-              <p>Event announcements and seasonal highlights, a few times a year.</p>
-            </div>
-            <div class="newsletter__row">
-              <label class="sr-only" for="nl-email">Email address</label>
-              <input id="nl-email" name="email" type="email" autocomplete="email" placeholder="Your email address" required>
-              <button class="btn btn--brick" type="submit">Sign up</button>
-            </div>
-            <p class="form-msg" role="status"></p>
+          <h2 id="finale-title" class="finale__title">Be first<br>to hear<br>about new<br>dates</h2>
+          <form class="finale__form" novalidate data-newsletter>
+            <p class="finale__lede">Event announcements and seasonal highlights, a few times a year.</p>
+            <div class="line-field"><label for="nl-name">Name</label><input id="nl-name" name="name" autocomplete="name"></div>
+            <div class="line-field"><label for="nl-email">Email</label><input id="nl-email" name="email" type="email" autocomplete="email" required></div>
+            <div class="finale__actions"><button class="btn btn--light" type="submit">Sign up</button><p class="form-msg" role="status"></p></div>
           </form>
         </div>
       </div>
