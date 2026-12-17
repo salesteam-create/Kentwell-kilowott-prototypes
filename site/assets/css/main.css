@@ -254,6 +254,17 @@ main { position: relative; z-index: 1; }
 .hero__strip a { display: inline-flex; align-items: center; gap: 10px; min-height: 44px; font-size: 12px; font-weight: 700; letter-spacing: .18em; text-transform: uppercase; text-decoration: none; color: rgba(255, 255, 255, .86); text-shadow: 0 1px 12px rgba(20, 8, 6, .45); transition: color .3s; }
 .hero__strip a:hover { color: #fff; }
 .hero__strip svg { width: 19px; height: 19px; fill: none; stroke: currentColor; stroke-width: 1.3; }
+/* Icon hover: each icon gets its own small, playful motion */
+.hero__strip svg { transform-origin: 50% 90%; overflow: visible; }
+.hero__strip a:nth-child(1):is(:hover, :focus-visible) svg { animation: ic-pin .8s cubic-bezier(.3, .7, .2, 1); }
+.hero__strip a:nth-child(2):is(:hover, :focus-visible) svg { transform-origin: 50% 20%; animation: ic-cal .7s ease-in-out; }
+.hero__strip a:nth-child(3):is(:hover, :focus-visible) svg { transform-origin: 50% 70%; animation: ic-cap .8s cubic-bezier(.3, .7, .2, 1); }
+.hero__award img { transition: transform .5s var(--ease); }
+.hero__award:is(:hover, :focus-visible) img { transform: scale(1.08) rotate(-4deg); }
+@keyframes ic-pin { 0% { transform: none; } 30% { transform: translateY(-6px) scale(1.04, .96); } 55% { transform: translateY(0) scale(1.08, .9); } 72% { transform: translateY(-2px); } 100% { transform: none; } }
+@keyframes ic-cal { 0%, 100% { transform: none; } 20% { transform: rotate(-10deg); } 45% { transform: rotate(8deg); } 70% { transform: rotate(-4deg); } 85% { transform: rotate(2deg); } }
+@keyframes ic-cap { 0% { transform: none; } 35% { transform: translateY(-7px) rotate(-14deg); } 65% { transform: translateY(0) rotate(4deg); } 82% { transform: rotate(-2deg); } 100% { transform: none; } }
+@media (prefers-reduced-motion: reduce) { .hero__strip a svg, .hero__award img { animation: none !important; transition: none !important; } }
 .hero__award { gap: 12px; padding-left: clamp(20px, 3.6vw, 52px); border-left: 1px solid rgba(255, 255, 255, .35); }
 .hero__award img { width: 34px; height: auto; filter: brightness(0) invert(1); opacity: .9; }
 .hero__award span { display: block; text-align: left; font-size: 11px; font-weight: 500; letter-spacing: .06em; text-transform: none; line-height: 1.35; }
