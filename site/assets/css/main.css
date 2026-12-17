@@ -67,10 +67,23 @@ em { font-style: italic; }
   border-radius: var(--r);
 }
 .glass-strong { background: var(--glass-strong-bg); }
-.glass--smoke { background: var(--smoke-bg); border-color: var(--smoke-border); color: #fff; box-shadow: none; }
+/* Light smoky glass: a soft warm shade over the film, not a dark card */
+.glass--smoke {
+  --ink: #fffdf8; --ink-2: rgba(255, 252, 246, .86); --ink-3: rgba(255, 250, 242, .66); --line: rgba(255, 255, 255, .2);
+  background: linear-gradient(180deg, rgba(52, 32, 27, .2), rgba(40, 24, 20, .3));
+  border-color: rgba(255, 255, 255, .26);
+  color: var(--ink);
+  box-shadow: 0 24px 48px -30px rgba(20, 8, 6, .5), inset 0 1px 0 rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
+  text-shadow: 0 1px 12px rgba(20, 8, 6, .25);
+}
+.glass--smoke .kicker, .glass--smoke .reasons__list li.is-active::before, .glass--smoke .reasons__list li.is-active b { color: #F2C3B3; }
+.glass--smoke .btn { text-shadow: none; }
+.glass--smoke .btn--glass { background: rgba(255, 255, 255, .16); border-color: rgba(255, 255, 255, .3); color: #fff; }
+.glass--smoke .btn--glass:hover { background: rgba(255, 255, 255, .28); }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
   .glass { background: rgba(248, 245, 240, .94); }
-  .glass--smoke { background: rgba(46, 30, 26, .72); }
+  .glass--smoke { background: rgba(46, 30, 26, .78); }
 }
 
 /* ---------- Stage (fixed film) ---------- */
@@ -665,3 +678,6 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .living__track { overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 12px; }
   .tcard, .living__quote { scroll-snap-align: start; }
 }
+.glass--smoke .seasons div { background: rgba(255, 255, 255, .08); }
+.glass--smoke .seasons span { color: #F2C3B3; }
+.hg__counter.glass--smoke { background: rgba(42, 25, 21, .52); }
