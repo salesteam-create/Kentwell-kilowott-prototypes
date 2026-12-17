@@ -649,5 +649,34 @@
     });
   });
 
+
+  // Visit photo follows the hovered (or open) topic with a soft cinematic crossfade
+  const vPhotos = $('[data-photos]');
+  const vAcc = $('[data-acc]');
+  if (vPhotos && vAcc) {
+    const pics = $$('[data-photo]', vPhotos), caps = $$('[data-cap]', vPhotos);
+    const btns = $$('.acc__btn', vAcc);
+    let shown = 0;
+    const show = (n) => {
+      if (n === shown || n < 0) return;
+      shown = n;
+      pics.forEach((im, i) => im.classList.toggle('is-on', i === n));
+      caps.forEach((c, i) => c.classList.toggle('is-on', i === n));
+    };
+    const openIdx = () => btns.findIndex((b) => b.getAttribute('aria-expanded') === 'true');
+    btns.forEach((b, i) => {
+      b.addEventListener('mouseenter', () => show(i));
+      b.addEventListener('focus', () => show(i));
+      b.addEventListener('click', () => requestAnimationFrame(() => show(openIdx() < 0 ? i : openIdx())));
+    });
+    vAcc.addEventListener('mouseleave', () => { const o = openIdx(); if (o >= 0) show(o); });
+    // Warm the other photos once the section is near, so swaps are instant
+    const warm = () => pics.forEach((im) => { im.loading = 'eager'; });
+    if ('IntersectionObserver' in window) {
+      const wo = new IntersectionObserver((en) => { if (en.some((e) => e.isIntersecting)) { warm(); wo.disconnect(); } }, { rootMargin: '600px' });
+      wo.observe(vPhotos);
+    } else warm();
+  }
+
   addEventListener('load', () => ScrollTrigger.refresh());
 })();

@@ -963,3 +963,39 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .living__track .tcard:hover { scale: 1.045; z-index: 2; box-shadow: 0 40px 70px -30px rgba(0, 0, 0, .7); }
 }
 @media (prefers-reduced-motion: reduce) { .living__track .tcard:hover { scale: 1; } }
+
+/* Visit photo: stacked, graded photos that crossfade with the hovered topic */
+.visit__photo img {
+  opacity: 0; scale: 1.08; filter: blur(10px) saturate(1.25) contrast(1.1) brightness(.96);
+  transition: opacity 1.1s ease, scale 1.6s var(--spring), filter 1.1s ease;
+}
+.visit__photo img.is-on { opacity: 1; scale: 1; filter: blur(0) saturate(1.25) contrast(1.1) brightness(.96); animation: kenburns 14s ease-out both; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.07); } }
+.visit__photo:hover img { transform: none; }
+.visit__photo::after {
+  background:
+    radial-gradient(120% 90% at 50% 40%, rgba(0, 0, 0, 0) 55%, rgba(10, 6, 4, .45) 100%),
+    linear-gradient(180deg, rgba(40, 20, 10, .12) 0%, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, .62) 100%);
+}
+.visit__photo::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: linear-gradient(160deg, rgba(255, 170, 90, .12), rgba(0, 0, 0, 0) 45%, rgba(40, 70, 120, .1)); mix-blend-mode: soft-light; }
+.visit__photo figcaption { display: grid; }
+.vcap { grid-area: 1 / 1; }
+.vcap b { display: block; font-family: var(--serif); font-weight: 400; font-size: 1.6rem; line-height: 1.1; letter-spacing: -.015em; }
+.vcap small { font-size: 12.5px; opacity: .82; }
+.vcap b, .vcap small { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .8s var(--spring); }
+.vcap.is-on b, .vcap.is-on small { opacity: 1; transform: none; transition-delay: .25s; }
+.vcap.is-on small { transition-delay: .35s; }
+@media (prefers-reduced-motion: reduce) {
+  .visit__photo img { transition: opacity .3s; filter: saturate(1.25) contrast(1.1) brightness(.96); scale: 1; }
+  .visit__photo img.is-on { animation: none; }
+}
+.visit__photo .vcap { font-family: var(--sans, inherit); font-size: inherit; }
+.visit__photo .vcap small { display: block; font-family: inherit; font-size: 12.5px; }
+.visit__photo .vcap b, .visit__photo .vcap small { opacity: 0; }
+.visit__photo .vcap.is-on b { opacity: 1; }
+.visit__photo .vcap.is-on small { opacity: .82; }
+
+/* Living history card titles: larger, no tracking */
+.tcard b { font-size: 16px; letter-spacing: 0; line-height: 1.25; }
+.tcard small { font-size: 11px; letter-spacing: 0; margin-top: 4px; }
+.visit__photo .vcap small { margin-top: 6px; line-height: 1.4; }

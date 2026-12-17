@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=5.5">
+  <link rel="stylesheet" href="assets/css/main.css?v=5.7">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -312,9 +312,19 @@
               </div>
             </div>
           </div>
-          <figure class="visit__photo reveal">
-            <img src="assets/img/food-sm.webp" alt="Fresh bread, fruit and salad laid out on a table by a leaded window" loading="lazy">
-            <figcaption><span>The Paddocks Tearoom</span><small>Seasonal menu, every open day</small></figcaption>
+          <figure class="visit__photo reveal" data-photos>
+            <img src="assets/img/moat-house-golden.webp" alt="The moated Moat House in warm evening light, its brick bridge over the water" loading="lazy" data-photo="0" class="is-on">
+            <img src="assets/img/aerial.webp" alt="Kentwell Hall and its moat seen from above" loading="lazy" data-photo="1">
+            <img src="assets/img/garden-door.webp" alt="An old wooden door opening onto a grassy garden path between brick walls" loading="lazy" data-photo="2">
+            <img src="assets/img/food.webp" alt="Fresh bread, fruit and salad laid out on a table by a leaded window" loading="lazy" data-photo="3">
+            <img src="assets/img/farm.webp" alt="Two children watch a longhorn cow grazing on the rare breed farm" loading="lazy" data-photo="4">
+            <figcaption aria-live="polite">
+              <span class="vcap is-on" data-cap="0"><b>The Moat House</b><small>Older than the Hall itself</small></span>
+              <span class="vcap" data-cap="1"><b>Kentwell from above</b><small>Long Melford, Suffolk CO10 9BA</small></span>
+              <span class="vcap" data-cap="2"><b>The garden paths</b><small>Hard paths wind through most of the gardens</small></span>
+              <span class="vcap" data-cap="3"><b>The Paddocks Tearoom</b><small>Seasonal menu, every open day</small></span>
+              <span class="vcap" data-cap="4"><b>The rare breed farm</b><small>Cattle, sheep and spring lambs</small></span>
+            </figcaption>
           </figure>
         </div>
       </div>
@@ -546,6 +556,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=5.5" defer></script>
+  <script src="assets/js/main.js?v=5.7" defer></script>
 </body>
 </html>
