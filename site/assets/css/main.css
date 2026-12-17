@@ -1080,3 +1080,19 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   -webkit-backdrop-filter: none; backdrop-filter: none;
 }
 .hg__counter.glass--smoke .hg__arrow { color: var(--ink); }
+
+/* House gallery counter: below the cards (never over them), compact, with a soft shadow */
+.hg { display: flex; flex-direction: column; }
+.hg .hg__track { flex: 1 1 auto; height: auto; min-height: 0; }
+.hg .hg__counter {
+  position: relative; top: auto; right: auto; order: 2; align-self: center;
+  margin-top: 12px; padding: 2px 6px; gap: 2px; border-radius: 999px;
+  box-shadow: 0 10px 26px -10px rgba(20, 8, 6, .45), 0 2px 6px rgba(20, 8, 6, .12);
+}
+.hg .hg__counter p { min-width: 130px; font-size: 12.5px; line-height: 1; }
+.hg .hg__arrow .arw { width: 30px; height: 30px; }
+.hg .hg__arrow .arw svg { width: 18px; height: 18px; }
+@media (max-width: 820px) {
+  .hg .hg__counter { margin-top: 10px; }
+  .hg .hg__counter p { min-width: 70px; }
+}
