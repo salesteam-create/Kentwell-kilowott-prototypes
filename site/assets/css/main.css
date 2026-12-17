@@ -1096,3 +1096,13 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
   .hg .hg__counter { margin-top: 10px; }
   .hg .hg__counter p { min-width: 70px; }
 }
+
+/* Plan your visit -> Membership sideways slide (desktop only; JS adds .has-hpan) */
+.has-hpan .hpan { overflow: hidden; position: relative; }
+.has-hpan .hpan__track { display: flex; width: 200vw; align-items: stretch; will-change: transform; }
+.has-hpan .hpan__track > .section {
+  flex: 0 0 100vw; width: 100vw; min-height: 100vh;
+  padding-top: calc(var(--nav-h) + 34px); padding-bottom: 34px;
+  display: flex; flex-direction: column; justify-content: center;
+}
+.has-hpan .hpan__track > .section > .wrap { width: 100%; transform-origin: 50% 50%; }

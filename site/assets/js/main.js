@@ -66,6 +66,12 @@
   const scrollToTarget = (target) => {
     const el = typeof target === 'string' ? $(target) : target;
     if (!el) return;
+    // Inside the sideways slide, go to the matching point of the slide
+    if (hpanST && (el.id === 'visit' || el.id === 'membership')) {
+      const y = el.id === 'visit' ? hpanST.start : hpanST.end;
+      if (lenis) lenis.scrollTo(y, { duration: 1.6 }); else scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
+      return;
+    }
     if (lenis) lenis.scrollTo(el, { offset: 0, duration: 1.6 });
     else el.scrollIntoView({ behavior: reduced ? 'auto' : 'smooth' });
   };
@@ -350,6 +356,8 @@
   Object.keys(navMap).forEach((id) => {
     const el = document.getElementById(id);
     if (!el) return;
+    // Plan your visit and Membership share one sideways slide; it sets their links itself
+    if ((id === 'visit' || id === 'membership') && el.closest('[data-hpan]') && !reduced && matchMedia('(min-width: 1024px) and (min-height: 680px)').matches) return;
     ScrollTrigger.create({
       trigger: el, start: 'top 50%', end: 'bottom 50%',
       onToggle: (self) => {
@@ -523,6 +531,51 @@
       else if (!e.shiftKey && document.activeElement === f[f.length - 1]) { e.preventDefault(); f[0].focus(); }
     }
   });
+
+  /* ---------------------------------------------------------------
+     9a. Plan your visit -> Membership: the page slides sideways
+  --------------------------------------------------------------- */
+  let hpanST = null;
+  const hpan = $('[data-hpan]');
+  const hpanTrack = $('[data-hpan-track]');
+  if (hpan && !reduced && matchMedia('(min-width: 1024px) and (min-height: 680px)').matches) {
+    document.documentElement.classList.add('has-hpan');
+    const [panA, panB] = $$(':scope > .section', hpanTrack);
+    let panNav = '';
+    const setPanNav = (self) => {
+      const want = self.progress >= 1 ? '#membership' : self.isActive ? (self.progress < 0.5 ? '#visit' : '#membership') : '';
+      if (want === panNav) return;
+      panNav = want;
+      $$('.nav__links a').forEach((a) => a.toggleAttribute('aria-current', false));
+      if (want) $('.nav__links a[href="' + want + '"]')?.setAttribute('aria-current', 'true');
+    };
+    // Short screens: shrink each panel's content so the whole panel fits in the window
+    const fitPan = () => {
+      const avail = innerHeight - (parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--nav-h')) || 76) - 72;
+      [panA, panB].forEach((sec) => {
+        const w = sec.firstElementChild;
+        w.style.zoom = 1;
+        w.style.zoom = Math.max(0.72, Math.min(1, avail / w.offsetHeight)).toFixed(3);
+      });
+    };
+    fitPan();
+    ScrollTrigger.addEventListener('refreshInit', fitPan);
+    const tl = gsap.timeline({
+      scrollTrigger: {
+        trigger: hpan,
+        start: () => (hpan.offsetHeight > innerHeight + 2 ? 'bottom bottom' : 'top top'),
+        end: () => '+=' + innerWidth * 1.1,
+        pin: true, scrub: 0.9, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => setPanNav(self),
+        onToggle: (self) => setPanNav(self),
+      },
+    });
+    tl.to(hpanTrack, { x: () => -innerWidth, ease: 'power2.inOut', duration: 1 }, 0)
+      .fromTo(panA.firstElementChild, { scale: 1, opacity: 1 }, { scale: 0.94, opacity: 0.35, ease: 'power1.in', duration: 1 }, 0)
+      .fromTo(panB.firstElementChild, { xPercent: 12 }, { xPercent: 0, ease: 'power2.out', duration: 1 }, 0);
+    hpanST = tl.scrollTrigger;
+    ScrollTrigger.sort();
+  }
 
   /* ---------------------------------------------------------------
      9b. Stories carousel
