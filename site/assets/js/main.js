@@ -262,7 +262,7 @@
     // Cinematic footer: the Hall settles from a slight zoom with gentle depth; the crest and columns rise in
     const fImg = $('.fscene__img');
     if (fImg) {
-      gsap.fromTo(fImg, { scale: 1.16, yPercent: -8 }, { scale: 1, yPercent: 4, ease: 'none',
+      gsap.fromTo(fImg, { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 0, ease: 'none',
         scrollTrigger: { trigger: '.footer--scene', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
       gsap.fromTo('.fscene__quote > *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.12, ease: 'power2.out',
         scrollTrigger: { trigger: '.footer--scene', start: 'top 70%', end: 'top 15%', scrub: 0.6 } });
