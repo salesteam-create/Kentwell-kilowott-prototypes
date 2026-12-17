@@ -207,20 +207,53 @@
   });
   reasons.forEach((li, i) => li.addEventListener('mouseenter', () => setReason(i)));
 
-  // The House: the photograph changes as you scroll
-  const swapImgs = $$('[data-swap] img');
-  const swapLabels = $$('.swap-labels li');
-  let sIdx = 0;
-  ScrollTrigger.create({
-    trigger: '#house', start: 'top top', end: 'bottom bottom',
-    onUpdate: (self) => {
-      const idx = Math.min(swapImgs.length - 1, Math.floor(self.progress * 1.3 * swapImgs.length));
-      if (idx === sIdx) return;
-      sIdx = idx;
-      swapImgs.forEach((im, i) => im.classList.toggle('is-on', i === idx));
-      swapLabels.forEach((l, i) => l.classList.toggle('is-on', i === idx));
-    },
-  });
+  // The House: vertical scroll walks a horizontal gallery of rooms
+  const hgTrack = $('[data-hg-track]');
+  const hgPanels = $$('.hp', hgTrack);
+  const hgNum = $('[data-hg-num]');
+  const hgLabel = $('[data-hg-label]');
+  const hgPrev = $('[data-hg-prev]');
+  const hgNext = $('[data-hg-next]');
+  const houseSec = $('#house');
+  const hgDist = () => Math.max(0, hgTrack.scrollWidth - innerWidth);
+  let hgIdx = -1;
+  const hgSet = (idx) => {
+    if (idx === hgIdx) return;
+    hgIdx = idx;
+    hgNum.textContent = String(idx + 1).padStart(2, '0');
+    hgLabel.textContent = hgPanels[idx].dataset.label;
+    hgPrev.disabled = idx === 0;
+    hgNext.disabled = idx === hgPanels.length - 1;
+  };
+  // which panel sits nearest the middle of the screen for a given track offset
+  const hgActive = (x) => {
+    const mid = innerWidth / 2 - x;
+    let best = 0, bd = Infinity;
+    hgPanels.forEach((p, i) => { const d = Math.abs(p.offsetLeft + p.offsetWidth / 2 - mid); if (d < bd) { bd = d; best = i; } });
+    return best;
+  };
+  hgSet(0);
+  if (!reduced) {
+    gsap.to(hgTrack, {
+      x: () => -hgDist(), ease: 'none',
+      scrollTrigger: {
+        trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true,
+        onUpdate: (self) => hgSet(hgActive(-hgDist() * self.progress)),
+      },
+    });
+    gsap.fromTo('[data-hg]', { autoAlpha: 0, x: () => innerWidth * 0.12 }, { autoAlpha: 1, x: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
+    $$('.hp img', hgTrack).forEach((img) => gsap.fromTo(img, { xPercent: 3 }, { xPercent: -3, ease: 'none', scrollTrigger: { trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: true } }));
+  }
+  const hgGo = (i) => {
+    i = Math.max(0, Math.min(hgPanels.length - 1, i));
+    const p = hgPanels[i];
+    const want = Math.min(hgDist(), Math.max(0, p.offsetLeft + p.offsetWidth / 2 - innerWidth / 2));
+    const prog = hgDist() ? want / hgDist() : 0;
+    const y = houseSec.offsetTop + prog * (houseSec.offsetHeight - innerHeight);
+    if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: 'smooth' });
+  };
+  hgPrev.addEventListener('click', () => hgGo(hgIdx - 1));
+  hgNext.addEventListener('click', () => hgGo(hgIdx + 1));
 
   // Finale grade
   ScrollTrigger.create({ trigger: '#finale', start: 'top 40%', end: 'max', onToggle: (st) => document.body.classList.toggle('is-finale', st.isActive) });

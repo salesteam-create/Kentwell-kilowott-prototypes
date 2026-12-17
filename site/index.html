@@ -12,7 +12,7 @@
   <link rel="preload" href="assets/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/video/poster-hero.webp" as="image">
   <link rel="stylesheet" href="assets/vendor/lenis.css">
-  <link rel="stylesheet" href="assets/css/main.css?v=2.7">
+  <link rel="stylesheet" href="assets/css/main.css?v=2.9">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
@@ -133,31 +133,72 @@
       </div>
     </section>
 
-    <!-- 03 · THE HOUSE · film 8.5s to 11.5s : aerial over the moat -->
-    <section class="chapter" id="house" data-v="8.55,11.45" data-veil="0" aria-labelledby="house-title">
+    <!-- 03 · THE HOUSE · film 8.5s to 11.5s : horizontal gallery, scroll walks you through the rooms -->
+    <section class="chapter chapter--house" id="house" data-v="8.55,11.45" data-veil="0" aria-labelledby="house-title">
       <div class="sticky">
-        <div class="ch about" data-ch>
-          <h2 class="stitle" id="house-title">The House</h2>
-          <div class="about__grid">
-            <div class="about__media">
-              <figure class="about__img" data-swap>
-                <img class="is-on" src="assets/img/interior-dining.webp" alt="The Gothic dining room with red walls and carved panelling" loading="lazy">
-                <img src="assets/img/interior-library.webp" alt="The library with a billiard table and book-lined walls" loading="lazy">
-                <img src="assets/img/moat-house.webp" alt="The 15th-century Moat House rising from the water" loading="lazy">
-              </figure>
-              <ul class="swap-labels" aria-hidden="true"><li class="is-on">Dining room</li><li>Library</li><li>Moat House</li></ul>
-            </div>
-            <article class="about__card glass">
-              <h3>One of England's earliest brick houses, and still a family home.</h3>
-              <p>Kentwell keeps its Tudor layout behind an exterior that has barely changed in five centuries. Inside, Thomas Hopper's Gothic rooms of 1825 meet the Phillips family's wonderfully idiosyncratic additions. Across the moat, the Moat House still has a working dairy, bakery, brewhouse and stillroom.</p>
-              <a class="btn btn--brick btn--sm" href="#visit">Plan your visit</a>
-              <dl class="stats">
-                <div><dt>c.1490</dt><dd>Built</dd></div>
-                <div><dt>1480s</dt><dd>Moats lined</dd></div>
-                <div><dt>1825</dt><dd>Gothic rooms</dd></div>
-                <div><dt>1971</dt><dd>Restoration</dd></div>
-              </dl>
+        <div class="hg" data-hg>
+          <div class="hg__counter glass-strong" aria-hidden="false">
+            <button type="button" class="hg__arrow" data-hg-prev aria-label="Previous room">‹</button>
+            <p><b data-hg-num>01</b> / 05 <span data-hg-label>The House</span></p>
+            <button type="button" class="hg__arrow" data-hg-next aria-label="Next room">›</button>
+          </div>
+          <div class="hg__track" data-hg-track>
+
+            <article class="hp hp--image hp--wide" data-label="The House">
+              <img src="assets/img/hall-front.webp" alt="The red-brick front of Kentwell Hall across the moat, with wisteria on the porch" loading="lazy">
+              <div class="hp__over">
+                <p class="hp__kicker">01 · The House</p>
+                <h2 class="hp__title" id="house-title">One of England's earliest brick houses</h2>
+                <p class="hp__lead">Still a family home, five centuries on.</p>
+                <div class="hp__actions"><a class="btn btn--light btn--sm" href="#visit">Plan your visit</a><span class="hp__hint">Scroll to step inside <i aria-hidden="true">→</i></span></div>
+              </div>
             </article>
+
+            <article class="hp hp--paper" data-label="History">
+              <div class="hp__text">
+                <p class="hp__kicker">02 · History</p>
+                <h3 class="hp__title">Built by the Cloptons, saved by the Phillips</h3>
+                <p class="hp__lead">A Tudor layout behind an exterior that has barely changed.</p>
+              </div>
+              <div class="hp__aside">
+                <figure class="hp__thumb"><img src="assets/img/house-doorway-sm.webp" alt="A Tudor doorway with stone steps beneath mullioned windows" loading="lazy"><figcaption>The garden doorway, west front.</figcaption></figure>
+                <dl class="hp__rows">
+                  <div><dt>c.1490</dt><dd>Built by John Clopton.</dd></div>
+                  <div><dt>1480s</dt><dd>The moats are lined in brick.</dd></div>
+                  <div><dt>1825</dt><dd>Thomas Hopper's Gothic rooms.</dd></div>
+                  <div><dt>1971</dt><dd>The Phillips family begin restoring.</dd></div>
+                </dl>
+              </div>
+            </article>
+
+            <article class="hp hp--image" data-label="Dining room">
+              <img src="assets/img/interior-dining-full.webp" alt="The Gothic dining room with red walls, carved panelling and a great fireplace" loading="lazy">
+              <div class="hp__over">
+                <p class="hp__kicker">03 · Dining room</p>
+                <h3 class="hp__title">Hopper's Gothic, 1825</h3>
+                <p class="hp__lead">Carved panelling, red damask and a fireplace built to impress.</p>
+              </div>
+            </article>
+
+            <article class="hp hp--dark" data-label="Library">
+              <figure class="hp__photo"><img src="assets/img/interior-library-full.webp" alt="The library with a billiard table, red leather chair and book-lined walls" loading="lazy"></figure>
+              <div class="hp__text">
+                <p class="hp__kicker">04 · Library</p>
+                <h3 class="hp__title">Books, billiards and a family's taste</h3>
+                <p class="hp__lead">Lived in, not roped off. The rooms carry fifty years of the Phillips family's own touches.</p>
+              </div>
+            </article>
+
+            <article class="hp hp--paper hp--moat" data-label="Moat House">
+              <figure class="hp__photo"><img src="assets/img/moat-house-golden.webp" alt="The Moat House and its brick bridge in golden evening light" loading="lazy"></figure>
+              <div class="hp__text">
+                <p class="hp__kicker">05 · Moat House</p>
+                <h3 class="hp__title">A working Tudor service house</h3>
+                <ul class="hp__tags" role="list"><li>Dairy</li><li>Bakery</li><li>Brewhouse</li><li>Stillroom</li></ul>
+                <a class="btn btn--brick btn--sm" href="#visit">Plan your visit</a>
+              </div>
+            </article>
+
           </div>
         </div>
       </div>
@@ -545,6 +586,6 @@
   <script src="assets/vendor/gsap.min.js" defer></script>
   <script src="assets/vendor/ScrollTrigger.min.js" defer></script>
   <script src="assets/vendor/lenis.min.js" defer></script>
-  <script src="assets/js/main.js?v=2.7" defer></script>
+  <script src="assets/js/main.js?v=2.9" defer></script>
 </body>
 </html>
