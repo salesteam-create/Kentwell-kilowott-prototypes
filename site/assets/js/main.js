@@ -264,6 +264,11 @@
     if (fImg) {
       gsap.fromTo(fImg, { scale: 1.12, yPercent: -3 }, { scale: 1, yPercent: 0, ease: 'none',
         scrollTrigger: { trigger: '.footer--scene', start: 'top bottom', end: 'bottom bottom', scrub: 0.8 } });
+      // Liquid glass sheet: starts inset with round shoulders, opens to full bleed as it reaches the top
+      if (/Chrome\//.test(navigator.userAgent)) document.documentElement.classList.add('has-lens');
+      const fs = $('.footer--scene'); const mob = matchMedia('(max-width: 820px)').matches;
+      gsap.fromTo(fs, { '--gi': mob ? '3.5vw' : '5vw', '--gr': mob ? '28px' : '46px', '--gg': 1 }, { '--gi': '0vw', '--gr': '0px', '--gg': 0.35, ease: 'power1.inOut',
+        scrollTrigger: { trigger: fs, start: 'top bottom', end: 'top top', scrub: 0.8 } });
       gsap.fromTo('.fscene__quote > *', { autoAlpha: 0, y: 30 }, { autoAlpha: 1, y: 0, stagger: 0.12, ease: 'power2.out',
         scrollTrigger: { trigger: '.footer--scene', start: 'top 70%', end: 'top 15%', scrub: 0.6 } });
       gsap.fromTo(['.footer__row > *', '.footer--scene .footer__base'], { autoAlpha: 0, y: 26 }, { autoAlpha: 1, y: 0, stagger: 0.07, ease: 'power2.out',
