@@ -230,7 +230,7 @@ main { position: relative; z-index: 1; }
 .hero__haze i:nth-child(1), .hero__haze i:nth-child(2) { display: none; }
 .hero__haze i:nth-child(3) {
   -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
-  background: linear-gradient(180deg, rgba(30, 14, 10, 0) 25%, rgba(30, 14, 10, .16) 100%);
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0) 15%, rgba(0, 0, 0, .18) 50%, rgba(0, 0, 0, .36) 100%);
   -webkit-mask: radial-gradient(var(--shape), transparent 74%, #000 100%); mask: radial-gradient(var(--shape), transparent 74%, #000 100%);
 }
 .hero__title { margin: 0; line-height: 1; }
