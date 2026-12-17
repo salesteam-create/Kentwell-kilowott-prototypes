@@ -181,6 +181,18 @@
         .to(ch, { y: -40, duration: 0.2, ease: 'power1.in' }, 'out');
     });
 
+    // Dark chapter haze fades with its chapter. It fades by its own opacity (never a parent's),
+    // and is re-mounted on the way back in, since Chrome can skip repainting a re-shown backdrop blur.
+    $$('.chaze').forEach((hz) => {
+      const sec = hz.closest('.chapter');
+      const repaint = () => { hz.style.display = 'none'; void hz.offsetHeight; hz.style.display = ''; };
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6,
+        onEnterBack: repaint, onLeaveBack: repaint } })
+        .fromTo(hz, { opacity: 0.001 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0.02)
+        .to(hz, { duration: 0.64 })
+        .to(hz, { opacity: 0.001, duration: 0.2, ease: 'power1.in' });
+    });
+
     // Living history: horizontal walk through the re-creations
     const track = $('[data-track]');
     const living = $('#living-history');

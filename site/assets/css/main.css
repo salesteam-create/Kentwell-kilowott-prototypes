@@ -185,7 +185,7 @@ main { position: relative; z-index: 1; }
 .stitle {
   display: flex; align-items: center; justify-content: center; gap: 28px; text-align: center;
   font-family: var(--sans); font-size: clamp(1rem, 1.55vw, 1.4rem); font-weight: 500; line-height: 1.3;
-  letter-spacing: .34em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(20, 8, 6, .45), 0 2px 26px rgba(20, 8, 6, .55);
+  letter-spacing: .34em; text-transform: uppercase; color: #fff; text-shadow: 0 1px 2px rgba(20, 8, 6, .6), 0 2px 18px rgba(20, 8, 6, .6), 0 0 44px rgba(20, 8, 6, .45);
 }
 .stitle--left { justify-content: flex-start; text-align: left; }
 .stitle--rule::before { content: ""; flex: 0 1 220px; height: 1px; background: currentColor; opacity: .6; }
@@ -201,6 +201,14 @@ main { position: relative; z-index: 1; }
 .chapter--living { height: 420vh; }
 .chapter--finale { height: 200vh; }
 .sticky { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; justify-content: center; padding: calc(var(--nav-h) + 20px) var(--pad) 36px; overflow: hidden; }
+/* Dark U-shaped haze for chapters over busy film: blurred and shaded from the bottom and sides,
+   clear at top centre. One masked layer, so it stays cheap. */
+.chaze { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  -webkit-backdrop-filter: blur(10px) saturate(1.05); backdrop-filter: blur(10px) saturate(1.05);
+  background: linear-gradient(0deg, rgba(24, 12, 9, .58) 0%, rgba(24, 12, 9, .38) 45%, rgba(24, 12, 9, .12) 75%, rgba(24, 12, 9, 0) 92%);
+  -webkit-mask: radial-gradient(ellipse 78% 62% at 50% 0%, transparent 38%, #000 96%);
+  mask: radial-gradient(ellipse 78% 62% at 50% 0%, transparent 38%, #000 96%); }
+.sticky > .ch { position: relative; z-index: 1; }
 .ch { width: 100%; max-width: 1160px; margin: 0 auto; display: flex; flex-direction: column; gap: clamp(22px, 3.4vh, 40px); }
 .ch h3 { font-size: clamp(1.6rem, 2.2vw, 2.1rem); line-height: 1.12; margin-bottom: 14px; }
 .ch article p:not(.kicker) { color: var(--ink-2); font-size: 15px; }
@@ -252,7 +260,7 @@ main { position: relative; z-index: 1; }
 .hero__award b { display: block; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: #fff; }
 
 /* Five reasons: outlined frame, text card, stacked photographs */
-.frame { position: relative; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(22px, 3vw, 36px); border: 1px solid rgba(255, 255, 255, .6); border-radius: var(--r); }
+.frame { position: relative; display: grid; grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr); align-items: center; gap: clamp(24px, 4vw, 56px); padding: clamp(22px, 3vw, 36px); border-radius: var(--r); }
 .reasons__text { padding: clamp(24px, 2.6vw, 34px); }
 .reasons__list { list-style: none; margin: 0; padding: 0; counter-reset: r; }
 .reasons__list li { counter-increment: r; display: grid; grid-template-columns: 34px 1fr; padding: 11px 0; border-top: 1px solid var(--line); }
@@ -266,7 +274,7 @@ main { position: relative; z-index: 1; }
 .count b { font-family: var(--serif); font-size: 1.6rem; letter-spacing: 0; color: var(--ink); font-weight: 400; }
 .reasons__media { position: relative; height: clamp(320px, 50vh, 480px); margin: -60px 0; }
 .stack { position: relative; height: 100%; }
-.scard { position: absolute; top: 50%; left: 50%; width: 52%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; border-radius: var(--r); box-shadow: 0 30px 60px -28px rgba(20, 8, 6, .6); border: 1px solid rgba(255, 255, 255, .4); opacity: 0; transform: translate(-50%, -50%) translateX(40%) scale(.8); transition: transform .9s var(--ease), opacity .7s var(--ease), filter .7s; }
+.scard { position: absolute; top: 50%; left: 50%; width: 52%; aspect-ratio: 3 / 4; margin: 0; overflow: hidden; border-radius: var(--r); box-shadow: 0 30px 60px -28px rgba(20, 8, 6, .6); opacity: 0; transform: translate(-50%, -50%) translateX(40%) scale(.8); transition: transform .9s var(--ease), opacity .7s var(--ease), filter .7s; }
 .scard img { width: 100%; height: 100%; object-fit: cover; }
 .scard[data-o="0"] { opacity: 1; z-index: 3; transform: translate(-50%, -50%) translateX(-14%); }
 .scard[data-o="1"] { opacity: 1; z-index: 2; transform: translate(-50%, -50%) translateX(24%) scale(.86); filter: brightness(.85); }
@@ -670,3 +678,4 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 .glass--smoke .seasons div { background: rgba(255, 255, 255, .08); }
 .glass--smoke .seasons span { color: #F2C3B3; }
 .hg__counter.glass--smoke { background: rgba(42, 25, 21, .52); }
+.reasons__text.glass { border-color: transparent; }
