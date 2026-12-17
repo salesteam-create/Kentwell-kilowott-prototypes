@@ -738,13 +738,14 @@ input[aria-invalid="true"], select[aria-invalid="true"] { border-color: #B3261E;
 /* ---- Plan your visit: smoky glass, vertical tabs, photo tile ---- */
 .visit__grid { grid-template-columns: 1.75fr 1fr; gap: 16px; align-items: stretch; }
 .section .tabs.glass--smoke, .section .visit__glance.glass--smoke {
-  background: linear-gradient(160deg, rgba(30, 22, 19, .5), rgba(14, 10, 9, .62));
-  border-color: rgba(255, 255, 255, .14);
-  box-shadow: 0 30px 60px -36px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .1);
-  -webkit-backdrop-filter: blur(22px) saturate(1.1); backdrop-filter: blur(22px) saturate(1.1);
+  /* Same light smoky glass as the Gardens card */
+  background: linear-gradient(180deg, rgba(52, 32, 27, .2), rgba(40, 24, 20, .3));
+  border-color: rgba(255, 255, 255, .26);
+  box-shadow: 0 24px 48px -30px rgba(20, 8, 6, .5), inset 0 1px 0 rgba(255, 255, 255, .14);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2); backdrop-filter: blur(18px) saturate(1.2);
 }
 .tabs { display: grid; grid-template-columns: 230px 1fr; padding: 0; min-height: 580px; overflow: hidden; }
-.tabs__list { flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 18px 0; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .1); }
+.tabs__list { flex-direction: column; flex-wrap: nowrap; gap: 0; padding: 18px 0; border-bottom: 0; border-right: 1px solid rgba(255, 255, 255, .18); }
 .tabs__list button {
   position: relative; display: flex; align-items: center; gap: 14px; width: 100%;
   min-height: 56px; padding: 0 22px 0 26px; border-radius: 0; text-align: left;
