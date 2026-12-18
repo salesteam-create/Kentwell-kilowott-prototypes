@@ -1533,3 +1533,18 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
   @media (max-width: 820px) and (min-height: 701px) and (max-height: 800px) { #gardens .why__img { height: 31dvh; } }
   @media (max-width: 820px) and (max-height: 700px) { #gardens .why__img { height: 30dvh; } }
 }
+/* Phones: the footer photo is sized by the screen height, and the tower tops sit 37% down it.
+   The quote is placed from that, so it always lands in the sky above the towers on every phone. */
+@media (max-width: 820px) {
+  .fscene { min-height: 46svh; }
+  .fscene__quote { top: max(18px, calc(46svh * .37 - 84px)); }
+  .fscene__quote blockquote { font-size: clamp(1.7rem, 7.4vw, 2.2rem); }
+  .fscene__quote figcaption { font-size: 11.5px; margin-top: 4px; }
+  .footer__panel::before { height: 7vh; }
+}
+@supports (height: 100dvh) {
+  @media (max-width: 820px) {
+    .fscene { min-height: 46dvh; }
+    .fscene__quote { top: max(18px, calc(46dvh * .37 - 84px)); }
+  }
+}
