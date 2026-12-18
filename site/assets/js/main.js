@@ -657,7 +657,23 @@
   let hpanST = null;
   const hpan = $('[data-hpan]');
   const hpanTrack = $('[data-hpan-track]');
-  if (hpan && !reduced && matchMedia('(min-width: 1024px) and (min-height: 680px)').matches) {
+  const hpanMQ = matchMedia('(min-width: 1024px) and (min-height: 680px)');
+  let hpanTL = null, hpanFit = null, hpanFitHooked = false;
+  // The slide is for large screens only. It is set up and taken down as the window changes
+  // size (a rotated tablet, a resized window), so a phone-sized screen never keeps the
+  // sideways layout with its panels hidden under the bottom buttons.
+  const hpanOff = () => {
+    if (!hpanTL) return;
+    hpanTL.scrollTrigger && hpanTL.scrollTrigger.kill(true);
+    hpanTL.kill(); hpanTL = null; hpanST = null;
+    document.documentElement.classList.remove('has-hpan');
+    gsap.set(hpanTrack, { clearProps: 'transform' });
+    $$(':scope > .section', hpanTrack).forEach((sec) => { gsap.set(sec.firstElementChild, { clearProps: 'transform,opacity,scale' }); sec.firstElementChild.style.zoom = ''; });
+    $$('.nav__links a').forEach((a) => a.toggleAttribute('aria-current', false));
+    ScrollTrigger.refresh();
+  };
+  const hpanOn = () => {
+    if (hpanTL || !hpan || reduced || !hpanMQ.matches) return;
     document.documentElement.classList.add('has-hpan');
     const [panA, panB] = $$(':scope > .section', hpanTrack);
     let panNav = '';
@@ -678,7 +694,8 @@
       });
     };
     fitPan();
-    ScrollTrigger.addEventListener('refreshInit', fitPan);
+    hpanFit = fitPan;
+    if (!hpanFitHooked) { ScrollTrigger.addEventListener('refreshInit', () => { if (hpanTL && hpanFit) hpanFit(); }); hpanFitHooked = true; }
     const tl = gsap.timeline({
       scrollTrigger: {
         trigger: hpan,
@@ -693,8 +710,11 @@
       .fromTo(panA.firstElementChild, { scale: 1, opacity: 1 }, { scale: 0.94, opacity: 0.35, ease: 'power1.in', duration: 1 }, 0)
       .fromTo(panB.firstElementChild, { xPercent: 12 }, { xPercent: 0, ease: 'power2.out', duration: 1 }, 0);
     hpanST = tl.scrollTrigger;
+    hpanTL = tl;
     ScrollTrigger.sort();
-  }
+  };
+  hpanOn();
+  hpanMQ.addEventListener('change', () => { if (hpanMQ.matches) { hpanOn(); ScrollTrigger.refresh(); } else hpanOff(); });
 
   /* ---------------------------------------------------------------
      9b. Stories carousel

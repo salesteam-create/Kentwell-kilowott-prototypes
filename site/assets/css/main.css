@@ -1555,3 +1555,8 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
   .chapter--hero { height: 300vh; }
   @media (max-width: 820px) { .chapter.chapter--hero { height: 270vh; } }
 }
+
+/* Phones: every section ends clear of the fixed "Plan visit / Book tickets" bar */
+@media (max-width: 1023px) {
+  .section { padding-bottom: max(clamp(80px, 9vw, 140px), calc(96px + env(safe-area-inset-bottom))); }
+}
