@@ -1521,3 +1521,15 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
   #gardens .why__img { height: 31svh; }
   #gardens .ch article p.why__lede { -webkit-line-clamp: 2; }
 }
+/* Real phones: size every section to the live screen height (dvh), which follows the address bar
+   as it hides and shows. With svh the sections were sized for the bar-showing height, so on a real
+   phone they came up short: smaller cards and a gap above the bottom buttons. */
+@supports (height: 100dvh) {
+  .sticky { height: 100dvh; }
+  .footer--scene { min-height: 100dvh; }
+  @media (max-width: 820px) {
+    #gardens .why__img { height: clamp(190px, 40dvh, 460px); }
+  }
+  @media (max-width: 820px) and (min-height: 701px) and (max-height: 800px) { #gardens .why__img { height: 31dvh; } }
+  @media (max-width: 820px) and (max-height: 700px) { #gardens .why__img { height: 30dvh; } }
+}

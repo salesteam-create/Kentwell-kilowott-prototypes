@@ -356,12 +356,23 @@
   };
   hgSet(0);
   if (!reduced) {
-    gsap.to(hgTrack, {
-      x: () => -hgDist(), ease: 'none',
-      scrollTrigger: {
-        trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true,
-        onUpdate: (self) => hgSet(hgActive(-hgDist() * self.progress)),
-      },
+    // Desktop: the track glides continuously. Phones: each card settles centred and holds for a
+    // stretch of scroll, then glides to the next, so the screen never rests between two cards.
+    const hgPhone = () => matchMedia('(max-width: 820px)').matches;
+    const hgCentre = (i) => { const p = hgPanels[i]; return Math.min(hgDist(), Math.max(0, p.offsetLeft + p.offsetWidth / 2 - innerWidth / 2)); };
+    const hgX = (pr) => {
+      if (!hgPhone()) return hgDist() * pr;
+      const n = hgPanels.length - 1, u = Math.min(Math.max(pr, 0), 1) * n;
+      const i = Math.min(Math.floor(u), n - 1), f = u - i;
+      const a = 0.28, t = Math.min(Math.max((f - a) / (1 - 2 * a), 0), 1);
+      const e = t * t * (3 - 2 * t);
+      return hgCentre(i) + (hgCentre(i + 1) - hgCentre(i)) * e;
+    };
+    const hgProx = { p: 0 };
+    const hgApply = () => { const x = hgX(hgProx.p); gsap.set(hgTrack, { x: -x }); hgSet(hgActive(-x)); };
+    gsap.to(hgProx, {
+      p: 1, ease: 'none', onUpdate: hgApply,
+      scrollTrigger: { trigger: houseSec, start: 'top top', end: 'bottom bottom', scrub: 0.8, invalidateOnRefresh: true, onRefresh: hgApply },
     });
     gsap.fromTo('[data-hg]', { x: () => innerWidth * 0.12 }, { x: 0, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
     gsap.fromTo(['.hg__counter', ...hgPanels], { autoAlpha: 0 }, { autoAlpha: 1, ease: 'power2.out', immediateRender: false, scrollTrigger: { trigger: houseSec, start: 'top 85%', end: 'top top', scrub: 0.6 } });
@@ -371,7 +382,7 @@
     i = Math.max(0, Math.min(hgPanels.length - 1, i));
     const p = hgPanels[i];
     const want = Math.min(hgDist(), Math.max(0, p.offsetLeft + p.offsetWidth / 2 - innerWidth / 2));
-    const prog = hgDist() ? want / hgDist() : 0;
+    const prog = matchMedia('(max-width: 820px)').matches ? i / (hgPanels.length - 1) : (hgDist() ? want / hgDist() : 0);
     const y = houseSec.offsetTop + prog * (houseSec.offsetHeight - innerHeight);
     if (lenis) lenis.scrollTo(y, { duration: 1.2 }); else scrollTo({ top: y, behavior: 'smooth' });
   };
