@@ -46,7 +46,7 @@
       video.src = src; // stream as a fallback
     }
     video.load();
-    video.addEventListener('loadeddata', () => { video.currentTime = 2.0; finishLoader(); }, { once: true });
+    video.addEventListener('loadeddata', () => { video.currentTime = 3.6; finishLoader(); }, { once: true });
   }
   loadFilm();
   setTimeout(finishLoader, 9000); // never hold visitors at the gate for long
@@ -87,7 +87,7 @@
   /* ---------------------------------------------------------------
      3. Scroll drives the film. Each section owns a slice of it.
   --------------------------------------------------------------- */
-  let target = 2.0, current = 2.0;
+  let target = 3.6, current = 3.6;
   const sections = $$('[data-v]');
   sections.forEach((sec, i) => {
     const [a, b] = sec.dataset.v.split(',').map(Number);
@@ -235,22 +235,25 @@
     // re-mounting the layer when we scroll back into the hero forces a fresh paint.
     // The hero copy fades while the film walks up to the gates. The Hall front cuts in while the copy
     // is still clearly there (about 40%), and the last of it fades over the front, all within the hero
-    // (hero film runs 2.0s to 8.3s while pinned; the cut lands with the copy at about 40%)
+    // (hero film runs 3.6s to 8.3s while pinned; the cut lands with the copy at about 60%)
     const heroGateEnd = () => {
       const top = $('#top');
       const pinned = top.offsetHeight - innerHeight;
-      return 'top+=' + Math.round(pinned * ((CUTS[0] - 2.0) / (8.3 - 2.0)) * 1.62) + ' top';
+      return 'top+=' + Math.round(pinned * ((CUTS[0] - 3.6) / (8.3 - 3.6)) * 2.5) + ' top';
     };
     const haze = $('.hero__haze');
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
-    gsap.fromTo(haze, { opacity: 1 }, { opacity: 0.001, ease: 'none', scrollTrigger: {
+    // Two steps: the copy stays crisp and readable (about 75%) until the Hall front
+    // has cut in, then softens and lifts away over the facade.
+    gsap.timeline({ scrollTrigger: {
       trigger: '#top', start: '4% top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true,
       onEnterBack: repaintHaze, onLeaveBack: repaintHaze,
-    } });
-    gsap.to('.hero, .hero__strip', {
-      y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true },
-    });
+    } })
+      .fromTo(haze, { opacity: 1 }, { opacity: 0.7, ease: 'none', duration: 0.4 })
+      .to(haze, { opacity: 0.001, ease: 'none', duration: 0.6 });
+    gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true } })
+      .fromTo('.hero, .hero__strip', { y: 0, autoAlpha: 1, filter: 'blur(0px)' }, { y: -24, autoAlpha: 0.78, filter: 'blur(0px)', ease: 'none', duration: 0.42 })
+      .to('.hero, .hero__strip', { y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'power1.in', duration: 0.58 });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
     $$('.chapter [data-ch]').forEach((ch) => {
