@@ -46,7 +46,7 @@
       video.src = src; // stream as a fallback
     }
     video.load();
-    video.addEventListener('loadeddata', () => { video.currentTime = 1.0; finishLoader(); }, { once: true });
+    video.addEventListener('loadeddata', () => { video.currentTime = 2.0; finishLoader(); }, { once: true });
   }
   loadFilm();
   setTimeout(finishLoader, 9000); // never hold visitors at the gate for long
@@ -87,7 +87,7 @@
   /* ---------------------------------------------------------------
      3. Scroll drives the film. Each section owns a slice of it.
   --------------------------------------------------------------- */
-  let target = 1.0, current = 1.0;
+  let target = 2.0, current = 2.0;
   const sections = $$('[data-v]');
   sections.forEach((sec, i) => {
     const [a, b] = sec.dataset.v.split(',').map(Number);
@@ -234,12 +234,12 @@
     // Chrome can drop a backdrop blur after it has been faded out over the film;
     // re-mounting the layer when we scroll back into the hero forces a fresh paint.
     // The hero copy fades while the film walks up to the gates. The Hall front cuts in while the copy
-    // is still faintly there (about 20%), and the last of it fades over the front, all within the hero
-    // (hero film runs 1.0s to 8.3s while pinned)
+    // is still clearly there (about 40%), and the last of it fades over the front, all within the hero
+    // (hero film runs 2.0s to 8.3s while pinned; the cut lands with the copy at about 40%)
     const heroGateEnd = () => {
       const top = $('#top');
       const pinned = top.offsetHeight - innerHeight;
-      return 'top+=' + Math.round(pinned * ((CUTS[0] - 1.0) / (8.3 - 1.0)) * 1.26) + ' top';
+      return 'top+=' + Math.round(pinned * ((CUTS[0] - 2.0) / (8.3 - 2.0)) * 1.62) + ' top';
     };
     const haze = $('.hero__haze');
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
