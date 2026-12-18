@@ -169,10 +169,17 @@
         const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
         c = 0.493 + (0.467 - 0.493) * k;
       } else if (t < CUTS[1]) c = 0.47;
-      const Wr = Math.max(vw, W);            // rendered width of the film (object-fit: cover)
-      const d = (c - 0.5) * Wr;               // how far the subject sits from the screen centre
-      const sc = Math.max(1, vw / (Wr - 2 * Math.abs(d)));
-      const tf = Math.abs(d) < 0.5 ? '' : `translate3d(${(-sc * d).toFixed(1)}px,0,0) scale(${sc.toFixed(4)})`;
+      const hall = t >= CUTS[0] && t < CUTS[1];
+      const Wc = Math.max(vw, W);             // film size inside the element (object-fit: cover)
+      // Use the crop first (object-position), then shift what is left with a transform
+      const px = Wc > vw + 1 ? Math.min(Math.max((c * Wc - vw / 2) / (Wc - vw), 0), 1) : 0.5;
+      const d = c * Wc - px * (Wc - vw) - vw / 2; // subject's remaining offset from the centre
+      const sc = Math.abs(d) < 0.5 ? 1 : vw / (vw - 2 * Math.abs(d));
+      // Hall front: show the top of the frame, and use the extra height from the scale to drop it
+      // further, so the gable tops clear the navigation bar
+      const ty = hall ? (sc - 1) * vh / 2 : 0;
+      pos = (px * 100).toFixed(2) + '% ' + (hall ? '0%' : '50%');
+      const tf = (Math.abs(d) < 0.5 && ty < 0.5) ? '' : `translate3d(${(-sc * d).toFixed(1)}px,${ty.toFixed(1)}px,0) scale(${sc.toFixed(4)})`;
       if (gatePos !== pos) { gatePos = pos; video.style.objectPosition = pos; }
       if (tf !== aimT) { aimT = tf; if (!(fx.k > 0.001)) video.style.transform = tf; }
       return;
