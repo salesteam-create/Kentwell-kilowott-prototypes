@@ -108,6 +108,7 @@
      The film's cuts (found by scene detection) sit on the section boundaries. When the
      scroll asks for a different shot, the film is held on its current shot while it blurs
      and hazes over, the jump happens fully blurred, then the new shot sharpens in. */
+  let aimT = ''; // desktop centring transform, set by aimGates below
   const CUTS = [5.4, 8.36, 11.48, 14.44, 17.72, 20.52];
   const shotOf = (t) => CUTS.filter((c) => t >= c).length;
   const shotRange = (n) => [n ? CUTS[n - 1] + 0.005 : 0, n < CUTS.length ? CUTS[n] - 0.06 : 99];
@@ -116,7 +117,7 @@
   const applyFx = () => {
     const k = fx.k;
     video.style.filter = k > 0.001 ? `contrast(1.1) blur(${(k * 22).toFixed(2)}px) brightness(${(1 + k * 0.08).toFixed(3)})` : '';
-    video.style.transform = k > 0.001 ? `scale(${(1 + k * 0.05).toFixed(4)})` : '';
+    video.style.transform = k > 0.001 ? `${aimT} scale(${(1 + k * 0.05).toFixed(4)})` : aimT;
     if (mist) mist.style.opacity = (k * 0.42).toFixed(3);
   };
   let shown = shotOf(target);
@@ -160,19 +161,23 @@
     // Only portrait and near-square screens crop enough to need aiming. On desktop the frame
     // stays centred and still, so the Hall never slides sideways as you scroll.
     if (vw / vh >= 1.2) {
-      // The Hall's door sits 47% across the frame: use what little crop there is to centre it.
-      // It is one fixed value for the whole shot, so nothing slides while you scroll.
-      if (W > vw + 1 && t < CUTS[0]) {
-        // Gates: follow their measured centre so the opening stays in the middle
+      // Desktop: the gate opening (49.3% drifting to 46.7% across the frame) and the Hall's door
+      // (47%) sit a little left of centre. Shift the film to centre them, scaling up only as much
+      // as that shift needs so no edge ever shows. The door's value is fixed for the whole shot.
+      let c = 0.5;
+      if (t < CUTS[0]) {
         const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
-        const c = 0.493 + (0.467 - 0.493) * k;
-        pos = (Math.min(Math.max((c * W - vw / 2) / (W - vw), 0), 1) * 100).toFixed(2) + '% 50%';
-      } else if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
-        pos = (Math.min(Math.max((0.47 * W - vw / 2) / (W - vw), 0), 1) * 100).toFixed(2) + '% 50%';
-      }
+        c = 0.493 + (0.467 - 0.493) * k;
+      } else if (t < CUTS[1]) c = 0.47;
+      const Wr = Math.max(vw, W);            // rendered width of the film (object-fit: cover)
+      const d = (c - 0.5) * Wr;               // how far the subject sits from the screen centre
+      const sc = Math.max(1, vw / (Wr - 2 * Math.abs(d)));
+      const tf = Math.abs(d) < 0.5 ? '' : `translate3d(${(-sc * d).toFixed(1)}px,0,0) scale(${sc.toFixed(4)})`;
       if (gatePos !== pos) { gatePos = pos; video.style.objectPosition = pos; }
+      if (tf !== aimT) { aimT = tf; if (!(fx.k > 0.001)) video.style.transform = tf; }
       return;
     }
+    if (aimT) { aimT = ''; if (!(fx.k > 0.001)) video.style.transform = ''; }
     if (W > vw + 1 && t < CUTS[0]) {
       const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
       const c = 0.493 + (0.467 - 0.493) * k;
