@@ -46,7 +46,7 @@
       video.src = src; // stream as a fallback
     }
     video.load();
-    video.addEventListener('loadeddata', () => { video.currentTime = 3.6; finishLoader(); }, { once: true });
+    video.addEventListener('loadeddata', () => { video.currentTime = 3.2; finishLoader(); }, { once: true });
   }
   loadFilm();
   setTimeout(finishLoader, 9000); // never hold visitors at the gate for long
@@ -87,7 +87,7 @@
   /* ---------------------------------------------------------------
      3. Scroll drives the film. Each section owns a slice of it.
   --------------------------------------------------------------- */
-  let target = 3.6, current = 3.6;
+  let target = 3.2, current = 3.2;
   const sections = $$('[data-v]');
   sections.forEach((sec, i) => {
     const [a, b] = sec.dataset.v.split(',').map(Number);
@@ -109,7 +109,7 @@
      scroll asks for a different shot, the film is held on its current shot while it blurs
      and hazes over, the jump happens fully blurred, then the new shot sharpens in. */
   let aimT = ''; // desktop centring transform, set by aimGates below
-  const CUTS = [5.4, 8.36, 11.48, 14.44, 17.72, 20.52];
+  const CUTS = [6.48, 10.88, 15.56, 18.52, 21.8, 24.6];
   const shotOf = (t) => CUTS.filter((c) => t >= c).length;
   const shotRange = (n) => [n ? CUTS[n - 1] + 0.005 : 0, n < CUTS.length ? CUTS[n] - 0.06 : 99];
   const mist = $('.stage__mist');
@@ -262,12 +262,12 @@
     // re-mounting the layer when we scroll back into the hero forces a fresh paint.
     // The hero copy fades while the film walks up to the gates. The Hall front cuts in while the copy
     // is still clearly there (about 40%), and the last of it fades over the front, all within the hero
-    // (hero film runs 3.6s to 10.0s: gates, Hall front, then the drone shot before the reasons panel)
-    const heroGateEnd = () => {
-      const top = $('#top');
-      const span = top.offsetHeight; // film runs over the whole hero, 'top top' to 'bottom top'
-      return 'top+=' + Math.round(span * ((CUTS[0] - 3.6) / (10.0 - 3.6)) / 0.42) + ' top';
-    };
+        // Hero copy: crisp to the gates -> Hall cut, then gone a little before the drone shot
+    const [hvA, hvB] = $('#top').dataset.v.split(',').map(Number);
+    const hfr = (x) => (x - hvA) / (hvB - hvA);
+    const hFadeEnd = hfr(CUTS[1]) - 0.1;
+    const hStep = Math.min(0.8, Math.max(0.2, hfr(CUTS[0]) / hFadeEnd));
+    const heroGateEnd = () => 'top+=' + Math.round($('#top').offsetHeight * hFadeEnd) + ' top';
     const haze = $('.hero__haze');
     const hazeOff = () => { haze.style.visibility = (+getComputedStyle(haze).opacity < 0.02) ? 'hidden' : ''; };
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
@@ -277,12 +277,12 @@
       trigger: '#top', start: '4% top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true,
       onEnterBack: repaintHaze, onLeaveBack: repaintHaze, onUpdate: hazeOff,
     } })
-      .fromTo(haze, { opacity: 1 }, { opacity: 0.7, ease: 'none', duration: 0.4 })
-      .to(haze, { opacity: 0, ease: 'none', duration: 0.6 });
+      .fromTo(haze, { opacity: 1 }, { opacity: 0.7, ease: 'none', duration: hStep })
+      .to(haze, { opacity: 0, ease: 'none', duration: 1 - hStep });
     gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true } })
       // Opacity and movement only: an animated blur over the moving film made the Hall shot stutter
-      .fromTo('.hero, .hero__strip', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0.78, ease: 'none', duration: 0.42 })
-      .to('.hero, .hero__strip', { y: -80, autoAlpha: 0, ease: 'power1.in', duration: 0.58 });
+      .fromTo('.hero, .hero__strip', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0.78, ease: 'none', duration: hStep })
+      .to('.hero, .hero__strip', { y: -80, autoAlpha: 0, ease: 'power1.in', duration: 1 - hStep });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
     $$('.chapter [data-ch]').forEach((ch) => {
