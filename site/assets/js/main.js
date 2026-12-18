@@ -146,7 +146,25 @@
     if (Math.abs(video.currentTime - current) > 0.012 && !video.seeking) {
       video.currentTime = Math.min(current, video.duration - 0.05);
     }
+    aimGates(current);
   });
+
+  /* Portrait screens crop the sides of the film. During the opening shot the gates drift from
+     49.3% to 46.7% across the frame (measured), so the crop follows them to keep the gates centred. */
+  let gatePos = '';
+  function aimGates(t) {
+    const vw = video.clientWidth, vh = video.clientHeight;
+    const ar = (video.videoWidth && video.videoHeight) ? video.videoWidth / video.videoHeight : 16 / 9;
+    const W = vh * ar;
+    let pos = '50% 50%';
+    if (W > vw + 1 && t < CUTS[0]) {
+      const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
+      const c = 0.493 + (0.467 - 0.493) * k;
+      const x = Math.min(Math.max((c * W - vw / 2) / (W - vw), 0), 1);
+      pos = (x * 100).toFixed(2) + '% 50%';
+    }
+    if (pos !== gatePos) { video.style.objectPosition = pos; gatePos = pos; }
+  }
 
   /* Veil: clear for film chapters, soft frosted cream for content */
   let veilState = -1;
