@@ -1552,8 +1552,8 @@ h3, .ch h3, .event h3, .aud h3, .aud__body h3, .story h3, .tabs__panel h3, .why_
 /* Hero now carries two shots: the gates, then the whole Hall front. A longer scroll gives the
    facade time on screen after the hero text has cleared. */
 @media (prefers-reduced-motion: no-preference) {
-  .chapter--hero { height: 460vh; }
-  @media (max-width: 820px) { .chapter.chapter--hero { height: 410vh; } }
+  .chapter--hero { height: 535vh; }
+  @media (max-width: 820px) { .chapter.chapter--hero { height: 480vh; } }
 }
 
 /* Phones: every section ends clear of the fixed "Plan visit / Book tickets" bar */
