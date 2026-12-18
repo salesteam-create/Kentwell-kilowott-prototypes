@@ -233,15 +233,22 @@
     // Hero copy lifts away as we walk through the gates
     // Chrome can drop a backdrop blur after it has been faded out over the film;
     // re-mounting the layer when we scroll back into the hero forces a fresh paint.
+    // The hero copy fades out exactly while the film walks up to the gates: it is fully gone at the
+    // scroll point where the film cuts to the Hall front (hero film runs 1.0s to 8.3s while pinned)
+    const heroGateEnd = () => {
+      const top = $('#top');
+      const pinned = top.offsetHeight - innerHeight;
+      return 'top+=' + Math.round(pinned * ((CUTS[0] - 1.0) / (8.3 - 1.0)) * 0.97) + ' top';
+    };
     const haze = $('.hero__haze');
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
     gsap.fromTo(haze, { opacity: 1 }, { opacity: 0.001, ease: 'none', scrollTrigger: {
-      trigger: '#top', start: '8% top', end: '34% top', scrub: true,
+      trigger: '#top', start: '4% top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true,
       onEnterBack: repaintHaze, onLeaveBack: repaintHaze,
     } });
     gsap.to('.hero, .hero__strip', {
       y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: '34% top', scrub: true },
+      scrollTrigger: { trigger: '#top', start: 'top top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true },
     });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
