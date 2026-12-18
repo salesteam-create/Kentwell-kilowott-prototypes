@@ -149,7 +149,7 @@
     }
   });
 
-  /* Portrait screens crop the sides of the film (this also pans the Hall front, below). During the opening shot the gates drift from
+  /* Portrait screens crop the sides of the film (the Hall front is held on its door, below). During the opening shot the gates drift from
      49.3% to 46.7% across the frame (measured), so the crop follows them to keep the gates centred. */
   let gatePos = '';
   function aimGates(t) {
@@ -163,11 +163,10 @@
       const x = Math.min(Math.max((c * W - vw / 2) / (W - vw), 0), 1);
       pos = (x * 100).toFixed(2) + '% 50%';
     } else if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
-      // The Hall front: too wide for a portrait screen, so the view glides from one wing to the
-      // other as the hero scrolls (the real footage, panned, not zoomed)
-      const k = Math.min(Math.max((t - CUTS[0]) / (CUTS[1] - 0.06 - CUTS[0]), 0), 1);
-      const e = k * k * (3 - 2 * k);
-      pos = (6 + 88 * e).toFixed(2) + '% 50%';
+      // The Hall front: the crop holds still on the front door and the path (47% across the frame,
+      // measured), so the view runs straight at the house with no sideways drift
+      const x = Math.min(Math.max((0.47 * W - vw / 2) / (W - vw), 0), 1);
+      pos = (x * 100).toFixed(2) + '% 50%';
     }
     if (pos !== gatePos) { video.style.objectPosition = pos; gatePos = pos; }
   }
