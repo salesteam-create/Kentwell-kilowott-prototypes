@@ -160,6 +160,11 @@
     // Only portrait and near-square screens crop enough to need aiming. On desktop the frame
     // stays centred and still, so the Hall never slides sideways as you scroll.
     if (vw / vh >= 1.2) {
+      // The Hall's door sits 47% across the frame: use what little crop there is to centre it.
+      // It is one fixed value for the whole shot, so nothing slides while you scroll.
+      if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
+        pos = (Math.min(Math.max((0.47 * W - vw / 2) / (W - vw), 0), 1) * 100).toFixed(2) + '% 50%';
+      }
       if (gatePos !== pos) { gatePos = pos; video.style.objectPosition = pos; }
       return;
     }
