@@ -247,18 +247,20 @@
       return 'top+=' + Math.round(span * ((CUTS[0] - 3.6) / (10.0 - 3.6)) / 0.42) + ' top';
     };
     const haze = $('.hero__haze');
+    const hazeOff = () => { haze.style.visibility = (+getComputedStyle(haze).opacity < 0.02) ? 'hidden' : ''; };
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
     // Two steps: the copy stays crisp and readable (about 75%) until the Hall front
     // has cut in, then softens and lifts away over the facade.
     gsap.timeline({ scrollTrigger: {
       trigger: '#top', start: '4% top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true,
-      onEnterBack: repaintHaze, onLeaveBack: repaintHaze,
+      onEnterBack: repaintHaze, onLeaveBack: repaintHaze, onUpdate: hazeOff,
     } })
       .fromTo(haze, { opacity: 1 }, { opacity: 0.7, ease: 'none', duration: 0.4 })
-      .to(haze, { opacity: 0.001, ease: 'none', duration: 0.6 });
+      .to(haze, { opacity: 0, ease: 'none', duration: 0.6 });
     gsap.timeline({ scrollTrigger: { trigger: '#top', start: 'top top', end: heroGateEnd, scrub: true, invalidateOnRefresh: true } })
-      .fromTo('.hero, .hero__strip', { y: 0, autoAlpha: 1, filter: 'blur(0px)' }, { y: -24, autoAlpha: 0.78, filter: 'blur(0px)', ease: 'none', duration: 0.42 })
-      .to('.hero, .hero__strip', { y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'power1.in', duration: 0.58 });
+      // Opacity and movement only: an animated blur over the moving film made the Hall shot stutter
+      .fromTo('.hero, .hero__strip', { y: 0, autoAlpha: 1 }, { y: -24, autoAlpha: 0.78, ease: 'none', duration: 0.42 })
+      .to('.hero, .hero__strip', { y: -80, autoAlpha: 0, ease: 'power1.in', duration: 0.58 });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
     $$('.chapter [data-ch]').forEach((ch) => {
