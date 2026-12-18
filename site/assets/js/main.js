@@ -157,6 +157,12 @@
     const ar = (video.videoWidth && video.videoHeight) ? video.videoWidth / video.videoHeight : 16 / 9;
     const W = vh * ar;
     let pos = '50% 50%';
+    // Only portrait and near-square screens crop enough to need aiming. On desktop the frame
+    // stays centred and still, so the Hall never slides sideways as you scroll.
+    if (vw / vh >= 1.2) {
+      if (gatePos !== pos) { gatePos = pos; video.style.objectPosition = pos; }
+      return;
+    }
     if (W > vw + 1 && t < CUTS[0]) {
       const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
       const c = 0.493 + (0.467 - 0.493) * k;
