@@ -162,7 +162,12 @@
     if (vw / vh >= 1.2) {
       // The Hall's door sits 47% across the frame: use what little crop there is to centre it.
       // It is one fixed value for the whole shot, so nothing slides while you scroll.
-      if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
+      if (W > vw + 1 && t < CUTS[0]) {
+        // Gates: follow their measured centre so the opening stays in the middle
+        const k = (Math.min(Math.max(t, 1), 5.3) - 1) / 4.3;
+        const c = 0.493 + (0.467 - 0.493) * k;
+        pos = (Math.min(Math.max((c * W - vw / 2) / (W - vw), 0), 1) * 100).toFixed(2) + '% 50%';
+      } else if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
         pos = (Math.min(Math.max((0.47 * W - vw / 2) / (W - vw), 0), 1) * 100).toFixed(2) + '% 50%';
       }
       if (gatePos !== pos) { gatePos = pos; video.style.objectPosition = pos; }
