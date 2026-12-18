@@ -96,7 +96,7 @@
       trigger: sec,
       start: 'top top',
       // The hero (gates, then the Hall front) plays while it is pinned, then holds on the facade
-      end: (isLast || sec.id === 'top') ? 'bottom bottom' : 'bottom top',
+      end: isLast ? 'bottom bottom' : 'bottom top',
       onUpdate: (self) => { target = a + (b - a) * self.progress; },
       onEnter: () => { target = a; },
       onEnterBack: () => { target = b; },
@@ -165,7 +165,7 @@
     } else if (W > vw + 1 && t >= CUTS[0] && t < CUTS[1]) {
       // The Hall front: too wide for a portrait screen, so the view glides from one wing to the
       // other as the hero scrolls (the real footage, panned, not zoomed)
-      const k = Math.min(Math.max((t - CUTS[0]) / (8.3 - CUTS[0]), 0), 1);
+      const k = Math.min(Math.max((t - CUTS[0]) / (CUTS[1] - 0.06 - CUTS[0]), 0), 1);
       const e = k * k * (3 - 2 * k);
       pos = (6 + 88 * e).toFixed(2) + '% 50%';
     }
@@ -196,7 +196,7 @@
     const v = parseFloat(sec.dataset.veil);
     const prev = i ? parseFloat(veilSecs[i - 1].dataset.veil) : 0;
     ScrollTrigger.create({
-      trigger: sec, start: v > 0.9 ? 'top 92%' : v > 0 ? 'top 70%' : 'top 55%',
+      trigger: sec, start: sec.id === 'explore' ? 'top 15%' : v > 0.9 ? 'top 92%' : v > 0 ? 'top 70%' : 'top 55%',
       onEnter: () => setVeil(v),
       onLeaveBack: () => setVeil(prev),
       onRefresh: (self) => { if (self.progress > 0 || self.scroll() > self.start) setVeil(v); },
@@ -235,11 +235,11 @@
     // re-mounting the layer when we scroll back into the hero forces a fresh paint.
     // The hero copy fades while the film walks up to the gates. The Hall front cuts in while the copy
     // is still clearly there (about 40%), and the last of it fades over the front, all within the hero
-    // (hero film runs 3.6s to 8.3s while pinned; the cut lands with the copy at about 60%)
+    // (hero film runs 3.6s to 10.0s: gates, Hall front, then the drone shot before the reasons panel)
     const heroGateEnd = () => {
       const top = $('#top');
-      const pinned = top.offsetHeight - innerHeight;
-      return 'top+=' + Math.round(pinned * ((CUTS[0] - 3.6) / (8.3 - 3.6)) * 2.5) + ' top';
+      const span = top.offsetHeight; // film runs over the whole hero, 'top top' to 'bottom top'
+      return 'top+=' + Math.round(span * ((CUTS[0] - 3.6) / (10.0 - 3.6)) / 0.42) + ' top';
     };
     const haze = $('.hero__haze');
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
@@ -263,7 +263,8 @@
       // stops Chrome blurring the film behind the glass, so the blur would vanish early.
       const leaves = [...ch.children].filter((c) => c !== title).flatMap((c) => [...c.children]);
       const cards = leaves.filter((el) => el.classList.contains('glass'));
-      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6 } })
+      // The reasons panel waits until the drone shot has had the screen to itself
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: sec.id === 'explore' ? 'top 15%' : 'top 75%', end: 'bottom bottom', scrub: 0.6 } })
         .fromTo(title, { autoAlpha: 0, y: 24 }, { autoAlpha: 1, y: 0, duration: 0.14, ease: 'power2.out' }, 0)
         .fromTo(leaves, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: 'power2.out' }, 0.04)
         .fromTo(ch, { y: 50 }, { y: 0, duration: 0.2, ease: 'power2.out' }, 0.04)
@@ -279,7 +280,7 @@
     $$('.chaze').forEach((hz) => {
       const sec = hz.closest('.chapter');
       const repaint = () => { hz.style.display = 'none'; void hz.offsetHeight; hz.style.display = ''; };
-      gsap.timeline({ scrollTrigger: { trigger: sec, start: 'top 75%', end: 'bottom bottom', scrub: 0.6,
+      gsap.timeline({ scrollTrigger: { trigger: sec, start: sec.id === 'explore' ? 'top 15%' : 'top 75%', end: 'bottom bottom', scrub: 0.6,
         onEnterBack: repaint, onLeaveBack: repaint } })
         .fromTo(hz, { opacity: 0.001 }, { opacity: 1, duration: 0.2, ease: 'power2.out' }, 0.02)
         .to(hz, { duration: 0.64 })
