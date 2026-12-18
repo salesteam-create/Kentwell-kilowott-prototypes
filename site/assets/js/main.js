@@ -95,7 +95,8 @@
     ScrollTrigger.create({
       trigger: sec,
       start: 'top top',
-      end: isLast ? 'bottom bottom' : 'bottom top',
+      // The hero (gates, then the Hall front) plays while it is pinned, then holds on the facade
+      end: (isLast || sec.id === 'top') ? 'bottom bottom' : 'bottom top',
       onUpdate: (self) => { target = a + (b - a) * self.progress; },
       onEnter: () => { target = a; },
       onEnterBack: () => { target = b; },
@@ -107,7 +108,7 @@
      The film's cuts (found by scene detection) sit on the section boundaries. When the
      scroll asks for a different shot, the film is held on its current shot while it blurs
      and hazes over, the jump happens fully blurred, then the new shot sharpens in. */
-  const CUTS = [5.4, 8.52, 11.48, 14.76, 17.56];
+  const CUTS = [5.4, 8.36, 11.48, 14.44, 17.72, 20.52];
   const shotOf = (t) => CUTS.filter((c) => t >= c).length;
   const shotRange = (n) => [n ? CUTS[n - 1] + 0.005 : 0, n < CUTS.length ? CUTS[n] - 0.06 : 99];
   const mist = $('.stage__mist');
@@ -229,12 +230,12 @@
     const haze = $('.hero__haze');
     const repaintHaze = () => { haze.style.display = 'none'; void haze.offsetHeight; haze.style.display = ''; };
     gsap.fromTo(haze, { opacity: 1 }, { opacity: 0.001, ease: 'none', scrollTrigger: {
-      trigger: '#top', start: '10% top', end: '45% top', scrub: true,
+      trigger: '#top', start: '8% top', end: '34% top', scrub: true,
       onEnterBack: repaintHaze, onLeaveBack: repaintHaze,
     } });
     gsap.to('.hero, .hero__strip', {
       y: -80, autoAlpha: 0, filter: 'blur(6px)', ease: 'none',
-      scrollTrigger: { trigger: '#top', start: 'top top', end: '45% top', scrub: true },
+      scrollTrigger: { trigger: '#top', start: 'top top', end: '34% top', scrub: true },
     });
 
     // Film chapters: glass panel glides in, holds, then steps aside for the film
