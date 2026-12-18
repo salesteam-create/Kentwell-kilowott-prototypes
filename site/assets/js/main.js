@@ -146,7 +146,6 @@
     if (Math.abs(video.currentTime - current) > 0.012 && !video.seeking) {
       video.currentTime = Math.min(current, video.duration - 0.05);
     }
-    aimGates(current);
   });
 
   /* Portrait screens crop the sides of the film. During the opening shot the gates drift from
@@ -165,6 +164,14 @@
     }
     if (pos !== gatePos) { video.style.objectPosition = pos; gatePos = pos; }
   }
+  // Aim from the frame actually on screen, not the scroll target, so the crop never runs ahead of a seek
+  if ('requestVideoFrameCallback' in HTMLVideoElement.prototype) {
+    const onFrame = (_, meta) => { aimGates(meta.mediaTime); video.requestVideoFrameCallback(onFrame); };
+    video.requestVideoFrameCallback(onFrame);
+  } else {
+    video.addEventListener('seeked', () => aimGates(video.currentTime));
+  }
+  addEventListener('resize', () => { gatePos = ''; aimGates(video.currentTime); });
 
   /* Veil: clear for film chapters, soft frosted cream for content */
   let veilState = -1;
